@@ -48,6 +48,14 @@ trimming and vCPU throttling); once the run returns, the app requires a
 relaunch ([architecture](../docs/architecture.md#guest-lifecycle)). Launch
 defaults live in `Kernarium/Kernarium/EmulatorConfiguration.swift`.
 
+An Android-only device build can set `KERNARIUM_COMPANION_RUNTIME=UmlArm64Aot`
+when using an Android runtime that links the matching AOT carrier. This embeds
+that framework in the Linux runtime's place. The setting changes packaging
+only. The emulator still checks the guest release before using translated code.
+A Debug build can set `KERNARIUM_DEBUG_ROOTFS` to the initial bundle filename.
+A saved selection takes precedence.
+Both iOS apps declare Game Mode support. The system decides when to engage it.
+
 ## Memory
 
 Guest RAM bounds, defaults, and the fixed launch GPU budget are owned by
