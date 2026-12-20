@@ -1128,6 +1128,9 @@ final class AppModel {
     /// The device application reads it from the staged release; nothing else
     /// sets it.
     var rootAvailable = false
+    #if DEBUG
+    var debugRootFirstBoot = false
+    #endif
     /// The alert that asks before root is turned on is up (`Model+Root.swift`).
     var rootWarningShowing = false
     /// The release this copy carries turns the host's safe-mode argument into
@@ -2776,7 +2779,14 @@ final class AppModel {
             // Whether this start asks for the Magisk ramdisk. Nothing of it is
             // saved: which ramdisk a boot used is the runtime's record of that
             // boot (`SessionRecord.ramdisk`).
-            let rooted = guest?.bootsRooted(
+            #if DEBUG
+            var bootGuest = guest
+            // Keep the stored choice, recovery, pause and fallback rules intact.
+            if bootRun == 0 && debugRootFirstBoot { bootGuest?.root.on = true }
+            #else
+            let bootGuest = guest
+            #endif
+            let rooted = bootGuest?.bootsRooted(
                 mode: mode, releaseCarriesRoot: rootAvailable, withoutRootOnce: withoutRoot) ?? false
             let reading = clock()
             slowStart.begin(at: reading, kind: kind, firstBootPending: bootStartedUnfinished, rooted: rooted)

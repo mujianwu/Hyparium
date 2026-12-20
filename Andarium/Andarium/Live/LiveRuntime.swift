@@ -1228,6 +1228,13 @@ final class LiveRuntime: RuntimeDriver {
                                 // The engine this start runs on, stated either way: the JIT
                                 // once its memory is prepared, the gadgets otherwise.
                                 request.use_jit = extras.engine.statement
+                                #if DEBUG
+                                if ProcessInfo.processInfo.environment["ANDARIUM_LOCAL_CHECK"] == "1" {
+                                    print(
+                                        "LocalBoot engine=\(request.use_jit) aotDisabled=\(request.android_aot_disabled)"
+                                            + " cpu=\(processorCount) memory=\(memoryMiB)")
+                                }
+                                #endif
                                 // The guest's stylus, on a device that has an Apple Pencil.
                                 request.stylus = stylus ? 1 : 0
                                 // The release's Magisk-patched ramdisk, or its own.
@@ -1345,6 +1352,28 @@ final class LiveRuntime: RuntimeDriver {
         default: .interrupted
         }
     }
+
+    #if DEBUG
+    /// Only fixed tokens cross into the host log, even with an untrusted guest.
+    private func checkGuestBoot() {
+        let mark = runMark
+        Task { @MainActor [weak self] in
+            let probe = """
+                [ "$(getprop sys.boot_completed)" = 1 ] && echo boot
+                [ "$(getenforce)" = Enforcing ] && echo enforcing
+                [ "$(settings --user current get secure user_setup_complete)" = 1 ] && echo setup
+                pidof com.android.systemui >/dev/null && echo systemui
+                """
+            guard let self, self.runActive, self.runMark == mark, !self.androidIsGoingDown,
+                let result = try? await self.runtimeShell(probe, limit: .seconds(15)),
+                self.runActive, self.runMark == mark, !self.androidIsGoingDown
+            else { return }
+            let flags = Set(result.text.split(whereSeparator: { $0.isWhitespace }).map(String.init))
+            let found = ["boot", "enforcing", "setup", "systemui"].filter { flags.contains($0) }
+            print("LocalBoot check " + found.joined(separator: " "))
+        }
+    }
+    #endif
 
     // MARK: Android operations
 
@@ -1745,6 +1774,11 @@ final class LiveRuntime: RuntimeDriver {
             edgesMarkerArmedAfterCompletion = false
         }
         if bootCompleted {
+            #if DEBUG
+            if !reachedBootCompleted && ProcessInfo.processInfo.environment["ANDARIUM_LOCAL_CHECK"] == "1" {
+                checkGuestBoot()
+            }
+            #endif
             reachedBootCompleted = true
             androidIsGoingDown = false
             clipboard?.guestDidBoot()
