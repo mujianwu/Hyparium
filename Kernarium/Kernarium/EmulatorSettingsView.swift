@@ -8,6 +8,9 @@ struct EmulatorSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var microphone = MicrophoneSetting.shared
 
+    #if DEBUG
+    @State private var magisk: Bool
+    #endif
     @State private var configuration: EmulatorConfiguration
     @State private var backgroundMode: BackgroundMode
 
@@ -53,6 +56,9 @@ struct EmulatorSettingsView: View {
                 loaded.rootfsFilename
             ) ? availableRootfsFilenames : [loaded.rootfsFilename] + availableRootfsFilenames
         _configuration = State(initialValue: loaded)
+        #if DEBUG
+        _magisk = State(initialValue: defaults.bool(forKey: AndroidGuestLaunch.rootKey(loaded.rootfsFilename)))
+        #endif
         let background = BackgroundSettings(defaults: defaults)
         _backgroundMode = State(
             initialValue: background.mode(forGuest: loaded.rootfsFilename)
@@ -192,6 +198,15 @@ struct EmulatorSettingsView: View {
                             }
                         }
                         .accessibilityIdentifier("androidBootModePicker")
+                        #if DEBUG
+                        let image = documentsDirectory.appendingPathComponent(configuration.rootfsFilename)
+                            .appendingPathComponent(AndroidGuestLaunch.bootImage)
+                        if magisk || FileManager.default.fileExists(atPath: image.path) {
+                            Toggle("Magisk Root", isOn: $magisk)
+                            Text("Applies to this guest on its next normal boot. Only grant root to trusted apps.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                        }
+                        #endif
                     }
 
                     Text(
@@ -216,6 +231,9 @@ struct EmulatorSettingsView: View {
                 }
                 .onChange(of: configuration.rootfsFilename) { _, filename in
                     let background = BackgroundSettings(defaults: defaults)
+                    #if DEBUG
+                    magisk = defaults.bool(forKey: AndroidGuestLaunch.rootKey(filename))
+                    #endif
                     backgroundMode = background.mode(forGuest: filename)
                 }
 
@@ -243,6 +261,11 @@ struct EmulatorSettingsView: View {
 
     private func save() {
         configuration.save(defaults: defaults)
+        #if DEBUG
+        if androidBundleSelected {
+            defaults.set(magisk, forKey: AndroidGuestLaunch.rootKey(configuration.rootfsFilename))
+        }
+        #endif
         let background = BackgroundSettings(defaults: defaults)
         background.setMode(
             backgroundMode,

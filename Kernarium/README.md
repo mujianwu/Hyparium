@@ -190,7 +190,20 @@ AOT disable (`android_aot_disabled`), root/safe-mode boot selection
 (`android_display_edges` / `set_android_display_edges`, validated via
 `uml::android::checkDisplayEdges`, invalid values dropped with a log line).
 See `Kernarium/Runtime/KernariumRuntime.h` for request fields and defaults;
-Kernarium sends none of the Andarium-only options.
+Kernarium's Release build uses the runtime defaults for these options.
+
+Debug builds accept Android-only launch requests. `VMTEST_JIT_DEBUGGER=1`
+requests an already prepared JIT. `KERNARIUM_DISABLE_AOT=1` leaves translated
+code out. A per-boot `VMTEST_ADB_PUBLIC_KEY` is passed only with the single
+`KERNARIUM_HOST_FORWARD=tcp:127.0.0.1:15557-5555` rule. Keep ADB authentication
+enabled and supply only the public key's base64 field.
+
+Magisk Root is opt-in per bundle filename in Debug settings. Use a distinct
+name for each guest. A harness may instead ask for one run with
+`VMTEST_MAGISK=1` and an explicit matching `KERNARIUM_ROOTFS`. The app checks
+the declared stock init_boot digest and the bundled patched ramdisk against
+the supported pair before requesting root. An incompatible pair stops that
+launch. Recovery keeps its own ramdisk.
 
 ## Devices and display
 
