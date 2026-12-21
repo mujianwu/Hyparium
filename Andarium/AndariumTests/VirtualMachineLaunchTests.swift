@@ -313,6 +313,22 @@ final class VirtualMachineLaunchTests {
         #expect(hub.store === cache)
     }
 
+    #if DEBUG
+    @Test func temporaryRootRequiresAnExplicitMatchingInstance() {
+        let instance = "test-" + UUID().uuidString
+        let folder = AppEntry.guestDirectory(instance: instance)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let isolated = entry(["ANDARIUM_GUEST_INSTANCE": instance])
+        var request = ["VMTEST_MAGISK": "1"]
+        #expect(!isolated.makeModel(environment: request).debugRootFirstBoot)
+        request["ANDARIUM_GUEST_INSTANCE"] = "other"
+        #expect(!isolated.makeModel(environment: request).debugRootFirstBoot)
+        request["ANDARIUM_GUEST_INSTANCE"] = instance
+        #expect(!entry().makeModel(environment: request).debugRootFirstBoot)
+        #expect(isolated.makeModel(environment: request).debugRootFirstBoot)
+    }
+    #endif
+
     @Test func anIsolatedInstancesModelIsIsolatedForTheSystemAndKeepsItsRecordsInItsFolder() throws {
         let instance = "vmtest-\(UUID().uuidString.prefix(8).lowercased())"
         let folder = AppEntry.guestDirectory(instance: instance)

@@ -429,7 +429,16 @@ enum RootfsImage {
     /// The accepted KDE desktop image (tools/rootfs/desktop/images.json),
     /// which carries its own session setup. It applies only while the
     /// settings store no name: a stored name, `rootfs.erofs` included, is kept.
-    static let defaultFilename = "kde-20260929-r2.erofs"
+    static var defaultFilename: String {
+        #if DEBUG
+        if let name = Bundle.main.object(forInfoDictionaryKey: "KernariumDebugRootfs") as? String,
+            let validated = validatedFilename(name)
+        {
+            return validated
+        }
+        #endif
+        return "kde-20260929-r2.erofs"
+    }
     static let environmentKey = "KERNARIUM_ROOTFS"
 
     nonisolated static var documentsDirectory: URL {

@@ -84,8 +84,18 @@ struct AppEntry {
     private static func processResolution() -> Resolution {
         if let resolved = resolvedForProcess { return resolved }
         let info = ProcessInfo.processInfo
+        var environment = info.environment
+        #if DEBUG
+        let key = LaunchOverrides.environmentName(.instance)
+        if environment[key] == nil,
+            let name = Bundle.main.object(forInfoDictionaryKey: "AndariumDebugGuestInstance") as? String,
+            !name.isEmpty
+        {
+            environment[key] = name
+        }
+        #endif
         let resolved = resolve(
-            environment: info.environment, defaults: .standard, store: VirtualMachineStore.standard(),
+            environment: environment, defaults: .standard, store: VirtualMachineStore.standard(),
             processorCount: GuestProcessorLimit.vCPUs(physicalProcessorCount: info.activeProcessorCount))
         resolvedForProcess = resolved
         return resolved
@@ -361,6 +371,17 @@ struct AppEntry {
         // harness launch keeps them out of its run (`ANDARIUM_AOT=0`).
         model.translatedLibrariesAvailable = Acknowledgements.carries(Acknowledgements.aotFramework)
         model.translatedLibrariesKeptOut = TranslatedLibrariesLaunch.keptOut(in: environment)
+        #if DEBUG
+        if let instance = launch.instance {
+            if instance == bundle.object(forInfoDictionaryKey: "AndariumDebugGuestInstance") as? String {
+                model.translatedLibrariesKeptOut = true
+            }
+            // Only a harness that explicitly names the resolved guest can ask for root.
+            model.debugRootFirstBoot =
+                environment["VMTEST_MAGISK"] == "1"
+                && environment[LaunchOverrides.environmentName(.instance)] == instance
+        }
+        #endif
         model.printsStatistics = launch.statistics == true
         // The JIT turns on by itself when a debugger the person attached
         // prepares it; a harness launch states its engine

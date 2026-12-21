@@ -673,6 +673,17 @@ FEEDBACK_ADDRESS=feedback@example.com FOLLOW_X_HANDLE=example_handle`,
 `andarium-core-localization-sync` tooling test checks `AndariumCore`'s table.
 Verify new screens under Xcode's Accented Pseudolanguage.
 
+## Isolated development builds
+
+A Debug build can set `ANDARIUM_DEBUG_GUEST_INSTANCE` to keep icon launches
+on one isolated test guest with translated libraries off. A launch's explicit
+`ANDARIUM_GUEST_INSTANCE` takes precedence. Only a Debug launch naming an
+isolated instance explicitly can request `VMTEST_MAGISK=1` for its first
+start. This leaves the stored Root choice, pause and recovery rules intact.
+`ANDARIUM_LOCAL_CHECK=1` reports the requested engine and a bounded,
+read-only boot check over the guest's existing ADB channel. The log includes
+only known status tokens from the check.
+
 ## Automation
 
 Harness launches (`xcrun devicectl device process launch` with `DEVICECTL_CHILD_`

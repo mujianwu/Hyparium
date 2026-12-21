@@ -846,9 +846,35 @@ private func runGuest(
         request.android_data_disk_path = paths[2]
         request.android_release_path = paths[3]
         request.android_data_gib = boot.androidDataGiB
-        return withUnsafePointer(to: &request) { pointer in
-            kernarium_runtime_loader_run(view, pointer)
+        func run() -> Int32 {
+            withUnsafePointer(to: &request) { pointer in
+                kernarium_runtime_loader_run(view, pointer)
+            }
         }
+        #if DEBUG
+        if let path = request.android_release_path {
+            let folder = URL(fileURLWithPath: String(cString: path))
+            let launch = AndroidGuestLaunch(
+                bundle: folder, recovery: boot.androidBootMode == .recovery,
+                defaults: .standard, environment: ProcessInfo.processInfo.environment)
+            if launch.requestJIT { request.use_jit = UInt32(KERNARIUM_RUNTIME_ENGINE_JIT) }
+            if launch.disableAOT { request.android_aot_disabled = 1 }
+            if launch.requestRoot {
+                guard AndroidGuestLaunch.acceptsBootImage(in: folder) else {
+                    print("Kernarium: incompatible Magisk boot image. Disable Magisk Root to boot normally.")
+                    return -1
+                }
+                request.android_root = 1
+            }
+            if let key = launch.adbKey {
+                return key.withCString { value in
+                    request.android_adb_public_key = value
+                    return run()
+                }
+            }
+        }
+        #endif
+        return run()
     }
 }
 
