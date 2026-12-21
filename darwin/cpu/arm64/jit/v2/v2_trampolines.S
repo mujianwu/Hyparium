@@ -112,6 +112,8 @@
  * The caller's d8-d15 first, when the unit held the guest's vectors. */
 	.macro	V2_LEAVE
 	ldr	x9, [sp, #UML_V2_SLOT_FLAGS]
+	ldr	x10, [sp, #UML_V2_SLOT_CTX]
+	str	x9, [x10, #UML_V2_CTX_FLAGS]
 	tbnz	x9, #UML_V2_STREAMING_BIT, 0f
 	tbz	x9, #0, 1f
 0:

@@ -133,13 +133,13 @@ private:
 	{
 		return static_cast<std::size_t>(
 			((target ^ (target >> indirect_fold_shift)) >> indirect_index_shift) &
-			(2U * indirect_entry_count - 1U));
+			(2U * indirect_set_count - 1U));
 	}
 
-	std::array<Entry, indirect_entry_count> replica_{};
-	std::array<Entry, 2U * indirect_entry_count> wide_{};
-	std::array<Entry, 2U * indirect_entry_count> two_{};
-	std::array<std::uint8_t, indirect_entry_count> toggle_{};
+	std::array<Entry, indirect_set_count> replica_{};
+	std::array<Entry, 2U * indirect_set_count> wide_{};
+	std::array<Entry, 2U * indirect_set_count> two_{};
+	std::array<std::uint8_t, indirect_set_count> toggle_{};
 	std::unordered_map<std::uint64_t, UnitId> every_;
 };
 

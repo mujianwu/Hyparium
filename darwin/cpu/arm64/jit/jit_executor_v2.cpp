@@ -662,11 +662,13 @@ void JitExecutor::Implementation::v2_prepare_entry(
       /* Any unit but one that only a dispatch may enter: the unit tests
        * what it needs of the dispatch at its own entry. */
 #if UML_JIT_MEASUREMENT
+      const auto set_base =
+          v2::IndirectTable::index_of(translation_key_pc(block_key)) *
+          v2::indirect_ways;
       const auto key_before =
-          links.indirect
-              .entries()[v2::IndirectTable::index_of(
-                  translation_key_pc(block_key))]
-              .key;
+          links.indirect.entries()[set_base].key == 0
+              ? std::uint64_t{0}
+              : links.indirect.entries()[set_base + 1U].key;
 #endif
       if (!links.patches.dispatch_only(unit) &&
           links.indirect.train(translation_key_pc(block_key),
@@ -861,6 +863,9 @@ void JitExecutor::Implementation::prepare_v2_fp_state(CpuState &cpu,
   measuring = nullptr;
 #endif
   debug_check_host_streaming_state(host_capabilities_);
+  if (reconcile && (v2_context_->flags >> 32U) != 0U &&
+      (cpu.svcr & svcr_sm) == 0U && cpu.fp_loaded)
+    v2_vectors_warm_ = v2_vector_window;
   const auto [event, retired] = unpack_jit_result(result);
   executed = retired;
 #if UML_JIT_MEASUREMENT

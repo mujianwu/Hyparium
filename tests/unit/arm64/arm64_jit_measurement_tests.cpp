@@ -632,13 +632,13 @@ constexpr std::uint64_t other_tag = v2::indirect_tag_bits(2, 0);
  * same, and the second flip leaves its thirteenth bit, which the wide table
  * indexes with, the same too; the first flip changes that bit. */
 constexpr std::uint64_t target_a = 0x7f00'1230ULL;
-constexpr std::uint64_t target_same_set = target_a ^ 0x4004U;
-constexpr std::uint64_t target_same_slot = target_a ^ 0x8008U;
+constexpr std::uint64_t target_same_set = target_a ^ 0x2004U;
+constexpr std::uint64_t target_same_slot = target_a ^ 0x4008U;
 
 /* The real table the dispatcher keeps, as a model: one entry per index, the
  * key it names. A training reports the key it found there. */
 struct RealTable final {
-	std::array<std::uint64_t, v2::indirect_entry_count> key{};
+	std::array<std::uint64_t, v2::indirect_set_count> key{};
 	v2::ProbeShadow shadow;
 
 	v2::ProbeShadow::Verdict train(std::uint64_t target, std::uint64_t tag,
@@ -661,7 +661,7 @@ void the_shadows_agree_on_where_the_three_targets_collide()
 	const auto wide = [](std::uint64_t target) {
 		return ((target ^ (target >> v2::indirect_fold_shift)) >>
 			v2::indirect_index_shift) &
-		       (2U * v2::indirect_entry_count - 1U);
+		       (2U * v2::indirect_set_count - 1U);
 	};
 	require(wide(target_a) != wide(target_same_set) &&
 		wide(target_a) == wide(target_same_slot),

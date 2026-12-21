@@ -55,19 +55,41 @@ bool IndirectTable::train(std::uint64_t target, std::uint64_t tag_bits,
 	if ((target >> 48U) != 0 || (target & 3U) != 0 || tag_bits == 0 ||
 	    host_entry == nullptr || owner == no_unit)
 		return false;
-	const auto index = index_of(target);
-	entries_[index] = {.key = target | tag_bits,
-			   .entry = reinterpret_cast<std::uint64_t>(host_entry)};
-	owners_[index] = owner;
-	auto &flags = listed_[index / 8U];
-	const auto bit = static_cast<std::uint8_t>(1U << (index % 8U));
-	if ((flags & bit) == 0) {
-		if (dirty_count_ < indirect_dirty_capacity) {
-			flags |= bit;
-			dirty_[dirty_count_++] = static_cast<std::uint16_t>(index);
-		} else {
-			overflow_ = true;
+	const auto mark_dirty = [this](std::size_t slot) noexcept {
+		auto &flags = listed_[slot / 8U];
+		const auto bit = static_cast<std::uint8_t>(1U << (slot % 8U));
+		if ((flags & bit) == 0) {
+			if (dirty_count_ < indirect_dirty_capacity) {
+				flags |= bit;
+				dirty_[dirty_count_++] =
+					static_cast<std::uint16_t>(slot);
+			} else {
+				overflow_ = true;
+			}
 		}
+	};
+	const auto base = index_of(target) * indirect_ways;
+	const auto key = target | tag_bits;
+	const auto entry = reinterpret_cast<std::uint64_t>(host_entry);
+	if (entries_[base].key == key) {
+		entries_[base].entry = entry;
+		owners_[base] = owner;
+		mark_dirty(base);
+	} else if (owners_[base] == no_unit) {
+		if (entries_[base + 1U].key == key) {
+			entries_[base + 1U] = {};
+			owners_[base + 1U] = no_unit;
+		}
+		entries_[base] = {.key = key, .entry = entry};
+		owners_[base] = owner;
+		mark_dirty(base);
+	} else {
+		entries_[base + 1U] = entries_[base];
+		owners_[base + 1U] = owners_[base];
+		mark_dirty(base + 1U);
+		entries_[base] = {.key = key, .entry = entry};
+		owners_[base] = owner;
+		mark_dirty(base);
 	}
 	return true;
 }

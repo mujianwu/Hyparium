@@ -211,8 +211,8 @@ void UnitBuilder::link_exit(ExitKind kind, std::uint32_t index,
 		exhaust();
 }
 
-static_assert(sizeof(IndirectEntry) == 16,
-	      "the probe scales the index by 16, the size of an entry");
+static_assert(sizeof(IndirectEntry) * indirect_ways == 32,
+	      "the probe scales the set index by 32, the size of a 2-way set");
 
 void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 				unsigned host) noexcept
@@ -241,6 +241,7 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 	 * trained; an entry that was never trained or was cleared is zero, and
 	 * the tag is not. No instruction here sets the flags. */
 	std::size_t high;
+	std::size_t way1;
 	std::size_t differs;
 #if UML_JIT_MEASUREMENT
 	/* A hit counts itself in the context (a measurement build): `base` and
@@ -255,7 +256,7 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		emit(encode::store_w(work, base, UML_V2_CTX_PROBE_HITS));
 	};
 #endif
-	/* The entry's index of the target in `source`, in `dest`: the same function
+	/* The set index of the target in `source`, in `dest`: the same function
 	 * as indirect_index_of (v2_abi.hpp), from the same three constants, and the
 	 * only place that emits it. */
 	const auto emit_index = [this](unsigned dest, unsigned source) noexcept {
@@ -275,8 +276,20 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		emit(encode::load_pair(scratch1, scratch2, 31, UML_V2_SLOT_ITAB));
 		emit(encode::orr_x(scratch2, scratch2, scratch0));
 		emit_index(scratch0, scratch0);
-		emit(encode::add_shifted(scratch1, scratch1, scratch0, 4));
-		emit(encode::load_pair(scratch0, scratch1, scratch1, 0));
+		emit(encode::add_shifted(scratch1, scratch1, scratch0, 5));
+		/* Way 0 (straight-line hit). */
+		emit(encode::load_x(scratch0, scratch1, 0));
+		emit(encode::eor_shifted_right(scratch0, scratch0, scratch2, 0));
+		way1 = emit_forward(encode::compare_nonzero(scratch0),
+				    FixupKind::condition19);
+		emit(encode::load_x(scratch1, scratch1, 8));
+#if UML_JIT_MEASUREMENT
+		count_hit(scratch0, scratch2, true);
+#endif
+		emit(encode::branch_register(scratch1));
+		/* Way 1 (same cache line). */
+		bind_forward(way1);
+		emit(encode::load_pair(scratch0, scratch1, scratch1, 16));
 		emit(encode::eor_shifted_right(scratch0, scratch0, scratch2, 0));
 		differs = emit_forward(encode::compare_nonzero(scratch0),
 				       FixupKind::condition19);
@@ -293,9 +306,21 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		high = emit_forward(encode::compare_nonzero(scratch1),
 				    FixupKind::condition19);
 		emit_index(scratch1, host);
-		emit(encode::add_shifted(scratch0, scratch0, scratch1, 4));
+		emit(encode::add_shifted(scratch0, scratch0, scratch1, 5));
 		emit(encode::orr_x(scratch2, scratch2, host));
-		emit(encode::load_pair(scratch1, scratch0, scratch0, 0));
+		/* Way 0 (straight-line hit). */
+		emit(encode::load_x(scratch1, scratch0, 0));
+		emit(encode::eor_shifted_right(scratch1, scratch1, scratch2, 0));
+		way1 = emit_forward(encode::compare_nonzero(scratch1),
+				    FixupKind::condition19);
+		emit(encode::load_x(scratch0, scratch0, 8));
+#if UML_JIT_MEASUREMENT
+		count_hit(scratch1, scratch2, false);
+#endif
+		emit(encode::branch_register(scratch0));
+		/* Way 1 (same cache line). */
+		bind_forward(way1);
+		emit(encode::load_pair(scratch1, scratch0, scratch0, 16));
 		emit(encode::eor_shifted_right(scratch1, scratch1, scratch2, 0));
 		differs = emit_forward(encode::compare_nonzero(scratch1),
 				       FixupKind::condition19);
@@ -494,6 +519,9 @@ void UnitBuilder::finish(bool streaming) noexcept
 		words_[charge_words] =
 			encode::load_w(scratch1, 31, UML_V2_SLOT_FLAGS);
 		words_[charge_words + 1] = encode::test_bit_zero_w(scratch1, bit);
+		if (vectors_)
+			words_[charge_words + 2] = encode::store_w(
+				scratch1, 31, UML_V2_SLOT_FLAGS + 4U);
 		if (!fixups_.add({.word = charge_words + 1,
 				  .kind = FixupKind::test14, .external = false,
 				  .target = static_cast<std::uint32_t>(stub)})) {

@@ -103,31 +103,31 @@ void change_code(unsigned long generation, std::uint64_t address,
 	darwin_uml_static_vm_invalidate_code(address);
 }
 
-/* The entry of a target as the rows' model computes it, written out here
+/* The set of a target as the rows' model computes it, written out here
  * rather than taken from the table, so that a change of the function is a
  * change of this row too. */
 [[nodiscard]] constexpr std::size_t model_index(std::uint64_t target) noexcept
 {
-	return ((target ^ (target >> 12U)) >> 2U) & 0xfffU;
+	return ((target ^ (target >> 11U)) >> 2U) & 0x7ffU;
 }
 
-/* The index folds bits 25:14 of a target into bits 13:2: two targets a
- * multiple of 16 KiB apart, which shared an entry when only bits 13:2 chose
- * it, do not, and a target 4 KiB apart never did. The oracle is the formula
- * itself, spelled out, so that a change to the constants is seen here. */
+/* The index folds bits 23:13 of a target into bits 12:2: two targets a
+ * multiple of 8 KiB apart do not share a set, and a target 4 KiB apart never
+ * did. The oracle is the formula itself, spelled out, so that a change to the
+ * constants is seen here. */
 void the_index_folds_the_bits_above_the_span_of_the_entry()
 {
 	for (std::uint64_t target = at(0x1000); target < at(0x10'0000);
 	     target += 0x1004) {
 		require(v2::IndirectTable::index_of(target) == model_index(target));
 		require(v2::indirect_index_of(target) == model_index(target));
-		require(model_index(target) < v2::indirect_entry_count);
-		/* One page and 16 KiB apart: distinct entries. */
+		require(model_index(target) < v2::indirect_set_count);
+		/* One page and 8 KiB apart: distinct sets. */
 		require(model_index(target) != model_index(target + 0x1000));
-		require(model_index(target) != model_index(target ^ 0x4000));
-		/* The partner that shares the entry: bit 14 and bit 2 both flipped
+		require(model_index(target) != model_index(target ^ 0x2000));
+		/* The partner that shares the set: bit 13 and bit 2 both flipped
 		 * leave the xor of the two fields as it was. */
-		require(model_index(target) == model_index(target ^ 0x4004));
+		require(model_index(target) == model_index(target ^ 0x2004));
 		/* Bits 63:48 never move the index: they are not part of any entry's
 		 * target. */
 		require(v2::IndirectTable::index_of(target | (0xffffULL << 48U)) ==
@@ -146,9 +146,9 @@ void the_index_folds_the_bits_above_the_span_of_the_entry()
 	for (unsigned bit = 2; bit < 48; ++bit) {
 		const auto target = std::uint64_t{1} << bit;
 		require(v2::indirect_index_of(target) == model_index(target));
-		/* The bits of the fold (25:14) and of the entry's own span (13:2)
-		 * move the index; the bits above 25 do not. */
-		require((bit <= 25U) == (v2::indirect_index_of(target) != 0));
+		/* The bits of the fold (23:13) and of the set's own span (12:2)
+		 * move the index; the bits above 23 do not. */
+		require((bit <= 23U) == (v2::indirect_index_of(target) != 0));
 	}
 }
 
@@ -320,29 +320,44 @@ void the_probe_and_the_trainer_agree_on_every_entry()
 							 : std::array{0U, 1U, 2U})
 			target.push_back(base + 0x4000U * step_16k);
 		if (group < 6)
-			target.push_back(base ^ 0x4004U);
+			target.push_back(base ^ 0x2004U);
 	}
 	Image image;
 	image.put(0, {branch_register(1)});
 	for (const auto each : target)
 		put_function(image, each, 1);
-	/* The model: the target each entry holds, which a miss trains. */
-	std::array<std::size_t, v2::indirect_entry_count> holder{};
-	holder.fill(target.size());
+	/* The model: the two ways each set holds, which a miss trains (MRU in way 0). */
+	std::array<std::array<std::size_t, v2::indirect_ways>, v2::indirect_set_count>
+		holder{};
+	for (auto &set : holder)
+		set.fill(target.size());
+	const auto train_model = [&](std::size_t set_idx, std::size_t item) noexcept {
+		auto &set = holder[set_idx];
+		if (set[0] == item)
+			return;
+		if (set[0] == target.size()) {
+			if (set[1] == item)
+				set[1] = target.size();
+			set[0] = item;
+		} else {
+			set[1] = set[0];
+			set[0] = item;
+		}
+	};
 	for (std::size_t item = 0; item < target.size(); ++item)
-		holder[model_index(target[item])] = item;
+		train_model(model_index(target[item]), item);
 	std::vector<bool> expect_hit(target.size());
 	std::size_t expected_misses = 0;
 	for (std::size_t item = 0; item < target.size(); ++item) {
-		auto &entry = holder[model_index(target[item])];
-		expect_hit[item] = entry == item;
+		const auto set_idx = model_index(target[item]);
+		const auto &set = holder[set_idx];
+		expect_hit[item] = set[0] == item || set[1] == item;
 		expected_misses += expect_hit[item] ? 0U : 1U;
-		entry = item;
+		if (!expect_hit[item])
+			train_model(set_idx, item);
 	}
-	/* The twelve targets of the six pairs that the fold does not separate
-	 * miss at the second pass, each displacing its partner; the other thirty
-	 * hit. */
-	require(expected_misses == 12);
+	/* With 2-way sets, every pair of colliding targets fits in the two ways. */
+	require(expected_misses == 0);
 	Machine machine{next_generation++, image.words, data_pages, true, 16};
 	auto executor = make_with();
 	for (const auto each : target) {

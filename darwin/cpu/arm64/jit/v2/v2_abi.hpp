@@ -155,12 +155,15 @@ inline constexpr std::int64_t tracked_budget_offset = std::int64_t{1} << 62;
 }
 
 /* A unit that holds SIMD&FP words (UnitBuilder::reserve_entry_test) follows
- * its charge with `ldr w27, [sp, #UML_V2_SLOT_FLAGS]` and a `tbz` of the bit
- * of the flag it needs, which leaves for the budget exit when the dispatch did
- * not set it up. A unit that computes in floating point tests the native
- * flag, which is set only with the vectors', and the others test the
- * vectors'. A link or an indirect hit to the unit tests nothing. */
-inline constexpr unsigned entry_test_words = 2;
+ * its charge with `ldr w27, [sp, #UML_V2_SLOT_FLAGS]`, a `tbz` of the bit
+ * of the flag it needs (which leaves for the budget exit when the dispatch did
+ * not set it up), and for non-streaming vector units a `str w27, [sp, #UML_V2_SLOT_FLAGS + 4]`
+ * recording in the upper half of the slot that a vector unit ran during the
+ * dispatch so the executor can renew its warm vector window even when the
+ * dispatch began at an integer unit. A unit that computes in floating point
+ * tests the native flag, which is set only with the vectors', and the others
+ * test the vectors'. A link or an indirect hit to the unit tests nothing. */
+inline constexpr unsigned entry_test_words = 3;
 inline constexpr unsigned vectors_flag_bit = 0;
 inline constexpr unsigned native_fp_flag_bit = 1;
 static_assert((1U << vectors_flag_bit) == UML_V2_FLAG_VECTORS);
@@ -319,31 +322,36 @@ struct ExitRow final {
 /* An entry of the table of indirect targets that an indirect branch probes:
  * its key is the guest target with the dispatch's tag (a nonzero value in the
  * bits above 47, which no guest address has), and the unit's host entry. The
- * entries are 16 bytes each. */
+ * entries are 16 bytes each, organized as 2-way sets (32 bytes per set, so
+ * both ways sit in one host cache line). */
 struct alignas(16) IndirectEntry final {
 	std::uint64_t key{};
 	std::uint64_t entry{};
 };
+inline constexpr std::size_t indirect_ways = 2;
 inline constexpr std::size_t indirect_entry_count = 4096;
+inline constexpr std::size_t indirect_set_count =
+	indirect_entry_count / indirect_ways;
 static_assert(sizeof(IndirectEntry) == 16);
+static_assert(indirect_entry_count == indirect_set_count * indirect_ways);
 
-/* The index of a target: its bits 13:2 xor-ed with its bits 25:14, so that
- * targets a multiple of 16 KiB apart (the span of bits 13:2 alone) do not
- * share an entry unless the bits above 13 cancel. The probe a unit holds and
- * the trainer both take it from here. A probe's index only picks the entry:
- * the comparison of the whole key decides a hit, so two targets that share an
- * entry cost a miss, never a wrong jump. */
+/* The set index of a target: its bits 12:2 xor-ed with its bits 23:13, so that
+ * targets a multiple of 8 KiB apart do not share a set unless the upper bits
+ * cancel. The probe a unit holds and the trainer both take it from here. A
+ * probe's index only picks the set: the comparison of the whole key decides a
+ * hit, so two targets that share a set occupy the two ways or cost a miss,
+ * never a wrong jump. */
 inline constexpr unsigned indirect_index_shift = 2;
-inline constexpr unsigned indirect_index_bits = 12;
-inline constexpr unsigned indirect_fold_shift = 12;
-static_assert(indirect_entry_count == (std::size_t{1} << indirect_index_bits));
+inline constexpr unsigned indirect_index_bits = 11;
+inline constexpr unsigned indirect_fold_shift = 11;
+static_assert(indirect_set_count == (std::size_t{1} << indirect_index_bits));
 
 [[nodiscard]] constexpr std::size_t indirect_index_of(
 	std::uint64_t target) noexcept
 {
 	return static_cast<std::size_t>(
 		((target ^ (target >> indirect_fold_shift)) >> indirect_index_shift) &
-		(indirect_entry_count - 1U));
+		(indirect_set_count - 1U));
 }
 
 /* A table that names no target, which a context that has no links probes. */
