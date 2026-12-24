@@ -263,7 +263,7 @@ struct SlowStartScreenTests {
         let shown = try #require(alert, "Stop did not present an alert")
         #expect(shown.preferredStyle == .alert)
         #expect(shown.title == "Stop the virtual machine?")
-        #expect(shown.message == "To start it again, close Andarium in the App Switcher and open it again.")
+        #expect(shown.message == "To start it again, close Hyparium in the App Switcher and open it again.")
         #expect(shown.actions.map(\.title) == ["Stop", "Cancel"])
         #expect(shown.actions.map(\.style) == [.destructive, .cancel])
         // Cancel leaves the start as it was.

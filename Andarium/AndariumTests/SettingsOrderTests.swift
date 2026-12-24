@@ -235,7 +235,7 @@ struct SettingsOrderTests {
 
     private let cools = "Games run at a lower frame rate while this device is hot."
     private let warning =
-        "This device gets hotter, the battery drains faster, and iOS may close Andarium."
+        "This device gets hotter, the battery drains faster, and iOS may close Hyparium."
     private let hotLimited = "This device is hot. The frame rate is limited until it cools."
     private let hotUnlimited = "This device is hot. The frame rate is not limited."
 

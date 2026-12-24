@@ -162,7 +162,7 @@ enum ProfileWords {
             comment: "The title of a card on Home: the first argument is an app's name, the second a profile's.")
     }
     static func chooseThenReopen(_ name: String) -> String {
-        String(localized: "Choose \u{201C}\(name)\u{201D} for the next start, then close and reopen Andarium.")
+        String(localized: "Choose \u{201C}\(name)\u{201D} for the next start, then close and reopen Hyparium.")
     }
     static func choose(_ name: String) -> String { String(localized: "Choose \u{201C}\(name)\u{201D}") }
     static var chooseForNextStart: String {
@@ -179,7 +179,7 @@ enum ProfileWords {
     /// the title that names the app and the profile (`isElsewhere`). The card
     /// has no button then, so it says what is left: to reopen.
     static var alreadyChosen: String {
-        String(localized: "Already chosen for the next start. Close and reopen Andarium.")
+        String(localized: "Already chosen for the next start. Close and reopen Hyparium.")
     }
     /// The question before a snapshot of another profile is deleted: the
     /// snapshot's name (or its date where it has none), then the profile's.

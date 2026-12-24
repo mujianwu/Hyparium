@@ -30,7 +30,7 @@ enum SnapshotWords {
     static let take = String(localized: "Take snapshot")
     static let none = String(localized: "None yet")
     static let spaceLink = String(localized: "How snapshots use space")
-    static let needsNewerApp = String(localized: "Needs a newer Andarium")
+    static let needsNewerApp = String(localized: "Needs a newer Hyparium")
     static let cannotBeRestored = String(localized: "Can\u{2019}t be restored")
     static let damaged = String(localized: "Damaged")
 
@@ -241,7 +241,7 @@ enum SnapshotWords {
     /// is a way back, when there is one.
     static func blockedText(_ reason: StartBlock, hasOlderSnapshot: Bool) -> String {
         guard reason == .olderAndroid, hasOlderSnapshot else { return reason.explanation }
-        return String(localized: "It last ran with a newer Andarium. Install a newer version, restore an older snapshot, or erase the virtual machine to start over.")
+        return String(localized: "It last ran with a newer Hyparium. Install a newer version, restore an older snapshot, or erase the virtual machine to start over.")
     }
 
     /// Backup's note says snapshots are not in a backup, when there are some.
@@ -281,7 +281,7 @@ enum SnapshotWords {
     static func unfinishedReason(_ kind: UnfinishedRestoreKind) -> String {
         switch kind {
         case .named: String(localized: "A restore did not finish. Starting finishes it.")
-        case .unreadable: String(localized: "A snapshot restore did not finish, and Andarium cannot read which one.")
+        case .unreadable: String(localized: "A snapshot restore did not finish, and Hyparium cannot read which one.")
         case .lost: String(localized: "A snapshot restore did not finish, and its snapshot is missing or damaged.")
         }
     }
@@ -326,11 +326,11 @@ enum SnapshotWords {
             return String(localized: "This \(device) is out of space. Free up some in Settings \u{203A} General \u{203A} \(device) Storage.")
         case .newerAndroid:
             if let snapshot {
-                return String(localized: "It\u{2019}s from \(revision(of: snapshot.releaseID)), newer than this app\u{2019}s \(appRevision). Update Andarium to restore it.")
+                return String(localized: "It\u{2019}s from \(revision(of: snapshot.releaseID)), newer than this app\u{2019}s \(appRevision). Update Hyparium to restore it.")
             }
-            return String(localized: "It\u{2019}s from a release newer than this app\u{2019}s \(appRevision). Update Andarium to restore it.")
+            return String(localized: "It\u{2019}s from a release newer than this app\u{2019}s \(appRevision). Update Hyparium to restore it.")
         case .olderDataLayout:
-            return String(localized: "Restoring it needs a newer Andarium.")
+            return String(localized: "Restoring it needs a newer Hyparium.")
         case .differentSystem:
             return String(localized: "This app version can\u{2019}t restore it: it\u{2019}s from another system image.")
         case .diskSizeNotAccepted(let gib):

@@ -50,7 +50,7 @@ enum AppUpdateFixture {
         let opener = opener ?? Opener()
         return UpdateNotice(
             configuration: configuration,
-            app: UpdateNotice.App(name: "Andarium", installedBuild: 15, installedLabel: "1.0 (15)"),
+            app: UpdateNotice.App(name: "Hyparium", installedBuild: 15, installedLabel: "1.0 (15)"),
             store: store, fetcher: NoRead(), host: host, os: UpdateOSVersion(major: 27),
             canOpen: { url in url.scheme.map(installed.contains) ?? false },
             open: { opener.urls.append($0) })
@@ -171,13 +171,13 @@ struct AppUpdateNoticeTests {
         let lease = try await HostWindow.take()
         defer { lease.give() }
         let controller = hostHome(model, in: lease)
-        try await drawn(["Update available", "iOS closed Andarium"], in: controller.view)
+        try await drawn(["Update available", "iOS closed Hyparium"], in: controller.view)
         let spoken = labels(in: controller.view)
         let card = try #require(spoken.firstIndex { $0.contains("Update available") }, "\(spoken)")
-        let other = try #require(spoken.firstIndex { $0.contains("iOS closed Andarium") }, "\(spoken)")
+        let other = try #require(spoken.firstIndex { $0.contains("iOS closed Hyparium") }, "\(spoken)")
         #expect(card < other, "the update card comes before the other notices: \(spoken)")
         // A version and its build stay on one line: a no-break space joins them.
-        #expect(spoken[card].contains("Andarium 1.1\u{A0}(16) is out. You have 1.0\u{A0}(15)."), "\(spoken[card])")
+        #expect(spoken[card].contains("Hyparium 1.1\u{A0}(16) is out. You have 1.0\u{A0}(15)."), "\(spoken[card])")
         // The card is one element whose action is Get Update, as every Home card with a button is.
         let element = try #require(nodes(in: controller.view).first { $0.accessibilityLabel == spoken[card] })
         #expect(element.accessibilityCustomActions?.map(\.name) == ["Get Update"])

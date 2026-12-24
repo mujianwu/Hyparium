@@ -92,7 +92,7 @@ enum CameraWords {
     static func hint(for access: CameraAccess) -> String {
         switch access {
         case .denied:
-            String(localized: "Andarium is not allowed to use the camera. Turning this on offers to open Settings.")
+            String(localized: "Hyparium is not allowed to use the camera. Turning this on offers to open Settings.")
         case .restricted:
             String(localized: "The camera is restricted on this device. Turning this on explains why.")
         case .unavailable, .notDetermined, .authorized:
@@ -115,7 +115,7 @@ enum CameraWords {
         case .denied:
             Alert(
                 title: String(localized: "Allow camera access"),
-                message: String(localized: "Turn on Camera for Andarium in Settings."),
+                message: String(localized: "Turn on Camera for Hyparium in Settings."),
                 offersSettings: true)
         case .restricted:
             Alert(

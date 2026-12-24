@@ -31,7 +31,7 @@ extension EntitlementNotice {
         case .increasedMemoryLimit:
             String(
                 localized:
-                    "Android gets less memory, and iOS may close Andarium more often. A free Apple Account can keep this capability.",
+                    "Android gets less memory, and iOS may close Hyparium more often. A free Apple Account can keep this capability.",
                 bundle: .module)
         case .extendedVirtualAddressing:
             String(
@@ -62,11 +62,11 @@ extension EntitlementNotice {
         canLowerMemory
             ? String(
                 localized:
-                    "The virtual machine couldn’t get \(Formats.size(mib: refusedMiB)) of memory. See How to fix to install Andarium again with this capability. Or close Andarium in the App Switcher, reopen it and lower memory with Edit under Virtual machine.",
+                    "The virtual machine couldn’t get \(Formats.size(mib: refusedMiB)) of memory. See How to fix to install Hyparium again with this capability. Or close Hyparium in the App Switcher, reopen it and lower memory with Edit under Virtual machine.",
                 bundle: .module)
             : String(
                 localized:
-                    "The virtual machine couldn’t get enough memory to start. See How to fix to install Andarium again with this capability.",
+                    "The virtual machine couldn’t get enough memory to start. See How to fix to install Hyparium again with this capability.",
                 bundle: .module)
     }
 

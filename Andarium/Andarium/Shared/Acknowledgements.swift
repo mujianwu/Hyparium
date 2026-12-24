@@ -37,7 +37,7 @@ extension Acknowledgements.Group {
         case "graphics":
             String(localized: "Graphics", comment: "Heading of the group of Acknowledgements with the graphics software.")
         case "libraries":
-            String(localized: "Libraries", comment: "Heading of the group of Acknowledgements with the software libraries Andarium uses.")
+            String(localized: "Libraries", comment: "Heading of the group of Acknowledgements with the software libraries Hyparium uses.")
         default: title
         }
     }
@@ -49,7 +49,7 @@ extension Acknowledgements.Project {
     var displayName: String {
         switch id {
         case "aot-libraries":
-            String(localized: "Translated system libraries", comment: "Title of the page of notices, and of the row that opens it, for the Android system libraries that Andarium translates to machine code ahead of time.")
+            String(localized: "Translated system libraries", comment: "Title of the page of notices, and of the row that opens it, for the Android system libraries that Hyparium translates to machine code ahead of time.")
         default: name
         }
     }
@@ -59,7 +59,7 @@ extension Acknowledgements.Project {
     var introduction: String? {
         switch id {
         case "aot-libraries":
-            String(localized: "Andarium contains machine code translated from the libraries of the Android system it runs, so that those libraries start and run faster. The translated code is derived from the original libraries and stays under their licences: Apache License 2.0 for the Android Open Source Project and LineageOS, and the BSD, MIT, zlib and other licences of the libraries they include. Every notice that applies to a translated library is listed under Translated system libraries.", comment: "Paragraph on the Android Open Source Project page of Acknowledgements about the translated system libraries. The last words are the title of the row below it, Translated system libraries.")
+            String(localized: "Hyparium contains machine code translated from the libraries of the Android system it runs, so that those libraries start and run faster. The translated code is derived from the original libraries and stays under their licences: Apache License 2.0 for the Android Open Source Project and LineageOS, and the BSD, MIT, zlib and other licences of the libraries they include. Every notice that applies to a translated library is listed under Translated system libraries.", comment: "Paragraph on the Android Open Source Project page of Acknowledgements about the translated system libraries. The last words are the title of the row below it, Translated system libraries.")
         default: nil
         }
     }
@@ -73,7 +73,7 @@ struct AcknowledgementsView: View {
         GuestAcknowledgementsView(
             acknowledgements: .bundled, rootCarried: model.rootAvailable,
             title: Text("Acknowledgements"),
-            footer: Text("Android, LineageOS, Linux and the other names and marks here belong to their owners. They identify the software built into Andarium and imply no endorsement."),
+            footer: Text("Android, LineageOS, Linux and the other names and marks here belong to their owners. They identify the software built into Hyparium and imply no endorsement."),
             heading: \.heading, destination: InfoPage.license
         )
     }

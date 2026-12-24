@@ -68,10 +68,10 @@ struct SnapshotWordsTests {
         #expect(SnapshotWords.restoreNote(of: older, appRevision: appRevision, endsUpdate: false)
             == "Replaces the current data with this snapshot. The next start updates it to r20.")
         #expect(SnapshotWords.restoreNote(of: newer, appRevision: appRevision, endsUpdate: false)
-            == "It\u{2019}s from r22, newer than this app\u{2019}s r20. Update Andarium to restore it.")
+            == "It\u{2019}s from r22, newer than this app\u{2019}s r20. Update Hyparium to restore it.")
         for (plan, words) in [
             (SnapshotRestorePlan.refused(.olderDataLayout),
-             "Restoring it needs a newer Andarium."),
+             "Restoring it needs a newer Hyparium."),
             (.refused(.differentSystem),
              "This app version can\u{2019}t restore it: it\u{2019}s from another system image."),
             (.refused(.incomplete),
@@ -85,8 +85,8 @@ struct SnapshotWordsTests {
     @Test func theFlagUnderARowThatCannotBeRestored() {
         #expect(SnapshotWords.rowFlag(.asIs) == nil)
         #expect(SnapshotWords.rowFlag(.updatesAtNextStart(from: "a", to: "b")) == nil)
-        #expect(SnapshotWords.rowFlag(.refused(.newerAndroid)) == "Needs a newer Andarium")
-        #expect(SnapshotWords.rowFlag(.refused(.olderDataLayout)) == "Needs a newer Andarium")
+        #expect(SnapshotWords.rowFlag(.refused(.newerAndroid)) == "Needs a newer Hyparium")
+        #expect(SnapshotWords.rowFlag(.refused(.olderDataLayout)) == "Needs a newer Hyparium")
         #expect(SnapshotWords.rowFlag(.refused(.differentSystem)) == "Can\u{2019}t be restored")
         #expect(SnapshotWords.rowFlag(.refused(.diskSizeNotAccepted(gib: 64))) == "Can\u{2019}t be restored")
         #expect(SnapshotWords.rowFlag(.refused(.incomplete)) == "Damaged")
@@ -186,7 +186,7 @@ struct SnapshotWordsTests {
         // Which snapshot it was cannot be read, or it names one that is gone or damaged: a start drops the
         // restore, so nothing is promised, and the two states are told apart.
         let may = " The data may be from before the restore or from the snapshot."
-        let unreadable = "A snapshot restore did not finish, and Andarium cannot read which one."
+        let unreadable = "A snapshot restore did not finish, and Hyparium cannot read which one."
         let lost = "A snapshot restore did not finish, and its snapshot is missing or damaged."
         for (kind, reason) in [(UnfinishedRestoreKind.unreadable, unreadable), (.lost, lost)] {
             let text = SnapshotWords.unfinishedText(kind, item: nil, failure: nil)
@@ -722,7 +722,7 @@ final class SnapshotsModelTests {
         await s.store.reload()
         #expect(s.store.restoreRefusal(of: newer) == .newerAndroid)
         #expect(s.store.restoreNote(of: s.store.items[0])
-            == "It\u{2019}s from r22, newer than this app\u{2019}s r20. Update Andarium to restore it.")
+            == "It\u{2019}s from r22, newer than this app\u{2019}s r20. Update Hyparium to restore it.")
         await s.store.restore(newer.id)
         #expect(s.model.sheet == .snapshots, "the sheet stays")
         #expect(s.model.restoredSnapshot == nil)

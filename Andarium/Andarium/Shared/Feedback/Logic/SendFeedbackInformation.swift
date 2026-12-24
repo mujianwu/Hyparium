@@ -107,7 +107,7 @@ nonisolated struct SendFeedbackInformation: Equatable, Sendable {
 
     var lines: [String] {
         var lines = [
-            "App: Andarium \(appVersion) (\(build)), \(configuration)",
+            "App: Hyparium \(appVersion) (\(build)), \(configuration)",
             SendFeedbackInstallMethod.line(for: installMethod, channel: installChannel),
             "Device: \(deviceText)",
             "iOS: \(systemVersion)",

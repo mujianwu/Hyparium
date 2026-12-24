@@ -65,7 +65,7 @@ final class ProfilesPresentationTests {
         case .delete:
             return alert(root)?.title == String(localized: "Delete \u{201C}Travel\u{201D}?")
         case .choice:
-            return alert(root)?.title == String(localized: "Close and reopen Andarium")
+            return alert(root)?.title == String(localized: "Close and reopen Hyparium")
         case .failure:
             return alert(root)?.title == Self.failureTitle
         }

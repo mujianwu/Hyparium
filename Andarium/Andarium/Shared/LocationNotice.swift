@@ -16,11 +16,11 @@ enum LocationNoticeWords {
         localized: "Android asked for this device\u{2019}s location.",
         comment: "Detail of the notice shown when Android asks for the location while Location is off. It has a Turn On button.")
     static let notAllowedTitle = String(
-        localized: "Andarium can\u{2019}t use the location",
-        comment: "Title of the notice shown when Android asks for the location and iOS does not allow Andarium to use it.")
+        localized: "Hyparium can\u{2019}t use the location",
+        comment: "Title of the notice shown when Android asks for the location and iOS does not allow Hyparium to use it.")
     static let notAllowedDetail = String(
-        localized: "Android asked for it. Allow Location for Andarium in Settings.",
-        comment: "Detail of the notice shown when iOS does not allow Andarium the location. Settings is the iOS Settings app; Location is the name of the setting under Andarium there.")
+        localized: "Android asked for it. Allow Location for Hyparium in Settings.",
+        comment: "Detail of the notice shown when iOS does not allow Hyparium the location. Settings is the iOS Settings app; Location is the name of the setting under Hyparium there.")
     static let servicesOffDetail = String(
         localized: "Android asked for your location. Turn them on in Settings, under Privacy & Security.",
         comment: "Detail of the notice shown when Android asks for the location and Location Services are off on the device. Settings is the iOS Settings app; Privacy & Security is its page.")

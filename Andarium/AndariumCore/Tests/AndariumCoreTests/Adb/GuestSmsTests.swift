@@ -244,7 +244,7 @@ struct GuestSmsTests {
         #expect(GuestSms.textRefusal("hi") == nil)
         // The sender is judged before the text.
         #expect(GuestSms.refusal(sender: "", text: "") == .noSender)
-        #expect(GuestSms.defaultSender == "Andarium")
+        #expect(GuestSms.defaultSender == "Hyparium")
         #expect(GuestSms.senderRefusal(GuestSms.defaultSender) == nil)
     }
 

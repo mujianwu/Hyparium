@@ -52,14 +52,9 @@ DISTRIBUTION_CONDITIONS =
 DISTRIBUTION_PLIST_DEFINITION =
 DISTRIBUTION_EXCLUDED_SOURCE_FILE_NAMES =
 
-// The app icon a build compiles (the target's ASSETCATALOG_COMPILER_APPICON_NAME),
-// and the document of the other icon, which the build leaves out. Only the
-// compiled icon's assets go in, not every app icon asset of the target. DuskJade
-// (Shared/DuskJade.icon) is the icon but AltStore's, DuskEmber
-// (Shared/DuskEmber.icon).
-APP_ICON_NAME = DuskJade
-APP_ICON_ABSENT_DuskJade = DuskEmber.icon
-APP_ICON_ABSENT_DuskEmber = DuskJade.icon
+// All distributions and the preview share the same layered icon.
+APP_ICON_NAME = Hyparium
+UPSTREAM_ICONS = DuskJade.icon DuskEmber.icon
 ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO
 
 // Info.plist is preprocessed, and holds the address only where FEEDBACK_MAIL is defined.
@@ -113,4 +108,4 @@ FOLLOW_X_ABSENT_ = FollowX.xcstrings
 FOLLOW_X_UNUSED_ = XLogoLocal.xcassets
 FOLLOW_X_UNUSED_local = XLogoGlyph.xcassets
 
-EXCLUDED_SOURCE_FILE_NAMES = $(FEEDBACK_CATALOG_$(FEEDBACK_ADDRESS:identifier):default=) $(FOLLOW_X_ABSENT_$(FOLLOW_X_HANDLE:identifier):default=) $(X_LOGO_ABSENT_$(FOLLOW_X_HANDLE:identifier):default=) $(FOLLOW_X_UNUSED_$(FOLLOW_X_LOGO_SOURCE:identifier):default=) $(APP_ICON_ABSENT_$(APP_ICON_NAME)) $(DISTRIBUTION_EXCLUDED_SOURCE_FILE_NAMES)
+EXCLUDED_SOURCE_FILE_NAMES = $(FEEDBACK_CATALOG_$(FEEDBACK_ADDRESS:identifier):default=) $(FOLLOW_X_ABSENT_$(FOLLOW_X_HANDLE:identifier):default=) $(X_LOGO_ABSENT_$(FOLLOW_X_HANDLE:identifier):default=) $(FOLLOW_X_UNUSED_$(FOLLOW_X_LOGO_SOURCE:identifier):default=) $(UPSTREAM_ICONS) $(DISTRIBUTION_EXCLUDED_SOURCE_FILE_NAMES)

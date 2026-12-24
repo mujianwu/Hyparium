@@ -265,7 +265,7 @@ public struct SessionRecord: Equatable, Sendable {
         case "process-exit":
             return "The previous process exited while its guest ran\(detail)."
         case "host-fault":
-            return "The previous process crashed in Andarium's own code, with a crash report\(detail)."
+            return "The previous process crashed in Hyparium's own code, with a crash report\(detail)."
         default:
             return "The previous session ended: \(end)\(detail)."
         }
@@ -304,7 +304,7 @@ public struct SessionRecord: Equatable, Sendable {
                     localized: "Android stopped", bundle: .module,
                     comment: "Title of Home's card after Android's kernel ended the session by itself, or after a stop with no known cause."),
                 text: String(
-                    localized: "Android’s kernel ended Andarium.", bundle: .module,
+                    localized: "Android’s kernel ended Hyparium.", bundle: .module,
                     comment: "Home's card after Android's kernel ended the session by itself."))
         case "hibernation-restore-failed":
             return SessionEndNotice(
@@ -317,28 +317,28 @@ public struct SessionRecord: Equatable, Sendable {
         case "host-fault", "process-exit":
             return SessionEndNotice(
                 title: String(
-                    localized: "Andarium crashed", bundle: .module,
-                    comment: "Title of Home's card after Andarium itself crashed while Android was running."),
+                    localized: "Hyparium crashed", bundle: .module,
+                    comment: "Title of Home's card after Hyparium itself crashed while Android was running."),
                 text: String(
-                    localized: "Andarium stopped on an error of its own while Android was running.", bundle: .module,
-                    comment: "Home's card after Andarium itself crashed while Android was running."))
+                    localized: "Hyparium stopped on an error of its own while Android was running.", bundle: .module,
+                    comment: "Home's card after Hyparium itself crashed while Android was running."))
         case "running" where nearMemoryLimit:
             return SessionEndNotice(
                 title: String(
-                    localized: "iOS ended Andarium", bundle: .module,
-                    comment: "Title of Home's card after iOS ended Andarium because the memory it used came near the limit."),
+                    localized: "iOS ended Hyparium", bundle: .module,
+                    comment: "Title of Home's card after iOS ended Hyparium because the memory it used came near the limit."),
                 text: String(
                     localized: "Android used almost all the memory iOS allows. A smaller size is safer.",
                     bundle: .module,
-                    comment: "Home's card after iOS ended Andarium because the memory it used came near the limit."))
+                    comment: "Home's card after iOS ended Hyparium because the memory it used came near the limit."))
         case "running":
             return SessionEndNotice(
                 title: String(
-                    localized: "Andarium stopped unexpectedly", bundle: .module,
-                    comment: "Title of Home's card after Andarium ended while Android was running, with no known cause."),
+                    localized: "Hyparium stopped unexpectedly", bundle: .module,
+                    comment: "Title of Home's card after Hyparium ended while Android was running, with no known cause."),
                 text: String(
-                    localized: "Andarium ended while Android was running.", bundle: .module,
-                    comment: "Home's card after Andarium ended while Android was running, with no known cause."))
+                    localized: "Hyparium ended while Android was running.", bundle: .module,
+                    comment: "Home's card after Hyparium ended while Android was running, with no known cause."))
         default:
             return SessionEndNotice(
                 title: String(

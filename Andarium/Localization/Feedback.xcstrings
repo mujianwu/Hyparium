@@ -613,7 +613,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Añade una cuenta en Ajustes › Apps › Mail › Cuentas de Mail y vuelve a Andarium."
+            "value" : "Añade una cuenta en Ajustes › Apps › Mail › Cuentas de Mail y vuelve a Hyparium."
           }
         },
         "ja" : {
@@ -776,37 +776,37 @@
         }
       }
     },
-    "Andarium couldn’t open the mail composer." : {
+    "Hyparium couldn’t open the mail composer." : {
       "comment" : "The text of that alert.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على Andarium فتح نافذة كتابة الرسالة."
+            "value" : "تعذر على Hyparium فتح نافذة كتابة الرسالة."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no pudo abrir la ventana para redactar el correo."
+            "value" : "Hyparium no pudo abrir la ventana para redactar el correo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumはメール作成画面を開けませんでした。"
+            "value" : "Hypariumはメール作成画面を開けませんでした。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium无法打开邮件撰写窗口。"
+            "value" : "Hyparium无法打开邮件撰写窗口。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium無法打開郵件撰寫視窗。"
+            "value" : "Hyparium無法打開郵件撰寫視窗。"
           }
         }
       }
@@ -1932,7 +1932,7 @@
       }
     },
     "Installed with" : {
-      "comment" : "The label of the menu in the sheet's header that names the tool Andarium was installed with (AltStore, SideStore and so on): it reads before the tool's name, as Installed with SideStore, and is the menu's VoiceOver name.",
+      "comment" : "The label of the menu in the sheet's header that names the tool Hyparium was installed with (AltStore, SideStore and so on): it reads before the tool's name, as Installed with SideStore, and is the menu's VoiceOver name.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -2597,43 +2597,43 @@
         }
       }
     },
-    "Optional. Choose the tool you installed Andarium with." : {
+    "Optional. Choose the tool you installed Hyparium with." : {
       "comment" : "What VoiceOver says after the name of that menu: naming a tool is optional, and Send does not wait for it.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختياري. اختيار الأداة المستخدمة لتثبيت Andarium."
+            "value" : "اختياري. اختيار الأداة المستخدمة لتثبيت Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opcional. Elige la herramienta con la que instalaste Andarium."
+            "value" : "Opcional. Elige la herramienta con la que instalaste Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "任意です。Andariumのインストールに使ったツールを選択します。"
+            "value" : "任意です。Hypariumのインストールに使ったツールを選択します。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "可选。选择安装Andarium所用的工具。"
+            "value" : "可选。选择安装Hyparium所用的工具。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "選填。選擇安裝Andarium所用的工具。"
+            "value" : "選填。選擇安裝Hyparium所用的工具。"
           }
         }
       }
     },
     "Other" : {
-      "comment" : "The last row of that menu, for a way of installing Andarium that is none of the tools listed. The tools' own names are never translated.",
+      "comment" : "The last row of that menu, for a way of installing Hyparium that is none of the tools listed. The tools' own names are never translated.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -3682,37 +3682,37 @@
         }
       }
     },
-    "Thank you for helping make Andarium better." : {
+    "Thank you for helping make Hyparium better." : {
       "comment" : "The text of that confirmation.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شكرًا لمساعدتك في تحسين Andarium."
+            "value" : "شكرًا لمساعدتك في تحسين Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gracias por ayudar a mejorar Andarium."
+            "value" : "Gracias por ayudar a mejorar Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumの改善にご協力いただき、ありがとうございます。"
+            "value" : "Hypariumの改善にご協力いただき、ありがとうございます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感谢你帮助改进Andarium。"
+            "value" : "感谢你帮助改进Hyparium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "感謝你協助改善Andarium。"
+            "value" : "感謝你協助改善Hyparium。"
           }
         }
       }

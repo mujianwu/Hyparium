@@ -432,142 +432,142 @@
         }
       }
     },
-    "Andarium crashed" : {
-      "comment" : "Title of Home's card after Andarium itself crashed while Android was running.",
+    "Hyparium crashed" : {
+      "comment" : "Title of Home's card after Hyparium itself crashed while Android was running.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعطل Andarium"
+            "value" : "تعطل Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se cerró inesperadamente"
+            "value" : "Hyparium se cerró inesperadamente"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumがクラッシュしました"
+            "value" : "Hypariumがクラッシュしました"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium已崩溃"
+            "value" : "Hyparium已崩溃"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium已當機"
+            "value" : "Hyparium已當機"
           }
         }
       }
     },
-    "Andarium ended while Android was running." : {
-      "comment" : "Home's card after Andarium ended while Android was running, with no known cause.",
+    "Hyparium ended while Android was running." : {
+      "comment" : "Home's card after Hyparium ended while Android was running, with no known cause.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انتهى عمل Andarium أثناء تشغيل Android."
+            "value" : "انتهى عمل Hyparium أثناء تشغيل Android."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se cerró mientras Android estaba en ejecución."
+            "value" : "Hyparium se cerró mientras Android estaba en ejecución."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidの実行中にAndariumが終了しました。"
+            "value" : "Androidの実行中にHypariumが終了しました。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android运行期间，Andarium已结束。"
+            "value" : "Android运行期间，Hyparium已结束。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android執行期間，Andarium已結束。"
+            "value" : "Android執行期間，Hyparium已結束。"
           }
         }
       }
     },
-    "Andarium stopped on an error of its own while Android was running." : {
-      "comment" : "Home's card after Andarium itself crashed while Android was running.",
+    "Hyparium stopped on an error of its own while Android was running." : {
+      "comment" : "Home's card after Hyparium itself crashed while Android was running.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف Andarium بسبب خطأ خاص به أثناء تشغيل Android."
+            "value" : "توقف Hyparium بسبب خطأ خاص به أثناء تشغيل Android."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se detuvo debido a un error propio mientras Android estaba en ejecución."
+            "value" : "Hyparium se detuvo debido a un error propio mientras Android estaba en ejecución."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidの実行中に、Andarium自身のエラーで停止しました。"
+            "value" : "Androidの実行中に、Hyparium自身のエラーで停止しました。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android运行期间，Andarium因自身错误而停止。"
+            "value" : "Android运行期间，Hyparium因自身错误而停止。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android執行期間，Andarium因自身錯誤而停止。"
+            "value" : "Android執行期間，Hyparium因自身錯誤而停止。"
           }
         }
       }
     },
-    "Andarium stopped unexpectedly" : {
-      "comment" : "Title of Home's card after Andarium ended while Android was running, with no known cause.",
+    "Hyparium stopped unexpectedly" : {
+      "comment" : "Title of Home's card after Hyparium ended while Android was running, with no known cause.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف Andarium بشكل غير متوقع"
+            "value" : "توقف Hyparium بشكل غير متوقع"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium se detuvo inesperadamente"
+            "value" : "Hyparium se detuvo inesperadamente"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumが予期せず停止しました"
+            "value" : "Hypariumが予期せず停止しました"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium意外停止"
+            "value" : "Hyparium意外停止"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium意外停止"
+            "value" : "Hyparium意外停止"
           }
         }
       }
@@ -675,37 +675,37 @@
         }
       }
     },
-    "Android gets less memory, and iOS may close Andarium more often. A free Apple Account can keep this capability." : {
-      "comment" : "The text of Home's notice that this copy of Andarium was installed without Increased Memory Limit. \"this capability\" is the capability named in the title.",
+    "Android gets less memory, and iOS may close Hyparium more often. A free Apple Account can keep this capability." : {
+      "comment" : "The text of Home's notice that this copy of Hyparium was installed without Increased Memory Limit. \"this capability\" is the capability named in the title.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يحصل Android على ذاكرة أقل، وقد يغلق iOS تطبيق Andarium بشكل متكرر أكثر. يمكن لحساب Apple المجاني الاحتفاظ بهذه الإمكانية."
+            "value" : "يحصل Android على ذاكرة أقل، وقد يغلق iOS تطبيق Hyparium بشكل متكرر أكثر. يمكن لحساب Apple المجاني الاحتفاظ بهذه الإمكانية."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android tiene menos memoria e iOS puede cerrar Andarium más a menudo. Una cuenta de Apple gratuita lo admite."
+            "value" : "Android tiene menos memoria e iOS puede cerrar Hyparium más a menudo. Una cuenta de Apple gratuita lo admite."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidが使えるメモリが少なくなり、iOSがAndariumを終了することが増えます。無料のAppleアカウントでも、この機能を維持できます。"
+            "value" : "Androidが使えるメモリが少なくなり、iOSがHypariumを終了することが増えます。無料のAppleアカウントでも、この機能を維持できます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android可用的内存会变少，iOS也可能更常关闭Andarium。免费的Apple账户也能保留此功能。"
+            "value" : "Android可用的内存会变少，iOS也可能更常关闭Hyparium。免费的Apple账户也能保留此功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android可用的記憶體會變少，iOS也可能更常關閉Andarium。免費的Apple帳號也能保留此功能。"
+            "value" : "Android可用的記憶體會變少，iOS也可能更常關閉Hyparium。免費的Apple帳號也能保留此功能。"
           }
         }
       }
@@ -1024,7 +1024,7 @@
       }
     },
     "Android used almost all the memory iOS allows. A smaller size is safer." : {
-      "comment" : "Home's card after iOS ended Andarium because the memory it used came near the limit.",
+      "comment" : "Home's card after iOS ended Hyparium because the memory it used came near the limit.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1093,37 +1093,37 @@
         }
       }
     },
-    "Android’s kernel ended Andarium." : {
+    "Android’s kernel ended Hyparium." : {
       "comment" : "Home's card after Android's kernel ended the session by itself.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أنهت نواة Android تطبيق Andarium."
+            "value" : "أنهت نواة Android تطبيق Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El núcleo de Android cerró Andarium."
+            "value" : "El núcleo de Android cerró Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AndroidのカーネルがAndariumを終了しました。"
+            "value" : "AndroidのカーネルがHypariumを終了しました。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android的内核结束了Andarium。"
+            "value" : "Android的内核结束了Hyparium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android的核心結束了Andarium。"
+            "value" : "Android的核心結束了Hyparium。"
           }
         }
       }
@@ -1476,7 +1476,7 @@
       }
     },
     "Installed without %@" : {
-      "comment" : "The title of Home's notice that this copy of Andarium was installed without one of the two capabilities its memory needs. The argument is Apple's English name of the capability, kept in every language.",
+      "comment" : "The title of Home's notice that this copy of Hyparium was installed without one of the two capabilities its memory needs. The argument is Apple's English name of the capability, kept in every language.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1550,106 +1550,106 @@
         }
       }
     },
-    "iOS ended Andarium" : {
-      "comment" : "Title of Home's card after iOS ended Andarium because the memory it used came near the limit.",
+    "iOS ended Hyparium" : {
+      "comment" : "Title of Home's card after iOS ended Hyparium because the memory it used came near the limit.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أنهى iOS تطبيق Andarium"
+            "value" : "أنهى iOS تطبيق Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS cerró Andarium"
+            "value" : "iOS cerró Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSがAndariumを終了しました"
+            "value" : "iOSがHypariumを終了しました"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS结束了Andarium"
+            "value" : "iOS结束了Hyparium"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS結束了Andarium"
+            "value" : "iOS結束了Hyparium"
           }
         }
       }
     },
-    "iOS is likely to close Andarium above %@." : {
+    "iOS is likely to close Hyparium above %@." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "من المحتمل أن يغلق iOS تطبيق Andarium عند تجاوز ⁨%@⁩."
+            "value" : "من المحتمل أن يغلق iOS تطبيق Hyparium عند تجاوز ⁨%@⁩."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es probable que iOS cierre Andarium por encima de %@."
+            "value" : "Es probable que iOS cierre Hyparium por encima de %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@を超えると、iOSによってAndariumが終了される可能性が高くなります。"
+            "value" : "%@を超えると、iOSによってHypariumが終了される可能性が高くなります。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "超过%@时，iOS很可能会关闭Andarium。"
+            "value" : "超过%@时，iOS很可能会关闭Hyparium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "超過%@時，iOS很可能會關閉Andarium。"
+            "value" : "超過%@時，iOS很可能會關閉Hyparium。"
           }
         }
       }
     },
-    "iOS may close Andarium. Lower memory to %@ or less with Edit under Virtual machine." : {
+    "iOS may close Hyparium. Lower memory to %@ or less with Edit under Virtual machine." : {
       "comment" : "The argument is the safer size. Edit and Virtual machine are labels on Home.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قد يغلق iOS تطبيق Andarium. يمكن خفض الذاكرة إلى ⁨%@⁩ أو أقل من «تعديل» ضمن «الجهاز الافتراضي»."
+            "value" : "قد يغلق iOS تطبيق Hyparium. يمكن خفض الذاكرة إلى ⁨%@⁩ أو أقل من «تعديل» ضمن «الجهاز الافتراضي»."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS puede cerrar Andarium. Reduce la memoria a %@ o menos en Máquina virtual › Editar."
+            "value" : "iOS puede cerrar Hyparium. Reduce la memoria a %@ o menos en Máquina virtual › Editar."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSによってAndariumが終了されることがあります。“仮想マシン”の“編集”でメモリを%@以下に下げてください。"
+            "value" : "iOSによってHypariumが終了されることがあります。“仮想マシン”の“編集”でメモリを%@以下に下げてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS可能会关闭Andarium。请使用“虚拟机”下的“编辑”将内存降至%@或更低。"
+            "value" : "iOS可能会关闭Hyparium。请使用“虚拟机”下的“编辑”将内存降至%@或更低。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS可能會關閉Andarium。請使用「虛擬機器」下的「編輯」將記憶體降至%@或更低。"
+            "value" : "iOS可能會關閉Hyparium。請使用「虛擬機器」下的「編輯」將記憶體降至%@或更低。"
           }
         }
       }
@@ -1690,7 +1690,7 @@
       }
     },
     "it could not start (installed without %@)" : {
-      "comment" : "A clause of the line the end screen offers to copy, after \"Virtual machine ended:\", where the start was refused for memory and this copy of Andarium was installed without a capability its memory needs. %@ is Apple's English name of the capability, kept in every language. The clause's subject is this copy of Andarium.",
+      "comment" : "A clause of the line the end screen offers to copy, after \"Virtual machine ended:\", where the start was refused for memory and this copy of Hyparium was installed without a capability its memory needs. %@ is Apple's English name of the capability, kept in every language. The clause's subject is this copy of Hyparium.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -1701,7 +1701,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "no se pudo iniciar (Andarium se instaló sin %@)"
+            "value" : "no se pudo iniciar (Hyparium se instaló sin %@)"
           }
         },
         "ja" : {
@@ -1793,36 +1793,36 @@
         }
       }
     },
-    "It last ran with a newer Andarium. Install a newer version, or erase the virtual machine to start over." : {
+    "It last ran with a newer Hyparium. Install a newer version, or erase the virtual machine to start over." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم تشغيل الجهاز الافتراضي آخر مرة بإصدار أحدث من Andarium. يمكن تثبيت إصدار أحدث، أو مسح الجهاز الافتراضي للبدء من جديد."
+            "value" : "تم تشغيل الجهاز الافتراضي آخر مرة بإصدار أحدث من Hyparium. يمكن تثبيت إصدار أحدث، أو مسح الجهاز الافتراضي للبدء من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La última vez, la máquina virtual se ejecutó con una versión más reciente de Andarium. Instala una versión más reciente o borra la máquina virtual para empezar de nuevo."
+            "value" : "La última vez, la máquina virtual se ejecutó con una versión más reciente de Hyparium. Instala una versión más reciente o borra la máquina virtual para empezar de nuevo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前回は新しいバージョンのAndariumで起動されています。新しいバージョンをインストールするか、仮想マシンを消去して最初からやり直してください。"
+            "value" : "前回は新しいバージョンのHypariumで起動されています。新しいバージョンをインストールするか、仮想マシンを消去して最初からやり直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它上次是用更高版本的Andarium启动的。请安装更高版本，或抹掉虚拟机以重新开始。"
+            "value" : "它上次是用更高版本的Hyparium启动的。请安装更高版本，或抹掉虚拟机以重新开始。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它上次是以較新版本的Andarium啟動。請安裝較新的版本，或清除虛擬機器以重新開始。"
+            "value" : "它上次是以較新版本的Hyparium啟動。請安裝較新的版本，或清除虛擬機器以重新開始。"
           }
         }
       }
@@ -1862,36 +1862,36 @@
         }
       }
     },
-    "Its data needs a newer Andarium. Erase the virtual machine to start over with this one." : {
+    "Its data needs a newer Hyparium. Erase the virtual machine to start over with this one." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تتطلب بياناته إصدارًا أحدث من Andarium. يمكن مسح الجهاز الافتراضي للبدء من جديد بهذا الإصدار."
+            "value" : "تتطلب بياناته إصدارًا أحدث من Hyparium. يمكن مسح الجهاز الافتراضي للبدء من جديد بهذا الإصدار."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los datos requieren una versión más reciente de Andarium. Borra la máquina virtual para empezar de nuevo con esta versión."
+            "value" : "Los datos requieren una versión más reciente de Hyparium. Borra la máquina virtual para empezar de nuevo con esta versión."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "データには新しいバージョンのAndariumが必要です。このバージョンで使うには、仮想マシンを消去して最初からやり直してください。"
+            "value" : "データには新しいバージョンのHypariumが必要です。このバージョンで使うには、仮想マシンを消去して最初からやり直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "其数据需要更高版本的Andarium。请抹掉虚拟机，以便用此版本重新开始。"
+            "value" : "其数据需要更高版本的Hyparium。请抹掉虚拟机，以便用此版本重新开始。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "其資料需要較新版本的Andarium。請清除虛擬機器，以便用此版本重新開始。"
+            "value" : "其資料需要較新版本的Hyparium。請清除虛擬機器，以便用此版本重新開始。"
           }
         }
       }
@@ -1907,7 +1907,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los archivos de la máquina virtual no coinciden con esta versión de Andarium. Borra la máquina virtual para empezar de nuevo."
+            "value" : "Los archivos de la máquina virtual no coinciden con esta versión de Hyparium. Borra la máquina virtual para empezar de nuevo."
           }
         },
         "ja" : {
@@ -2689,72 +2689,72 @@
         }
       }
     },
-    "The virtual machine couldn’t get %@ of memory. See How to fix to install Andarium again with this capability. Or close Andarium in the App Switcher, reopen it and lower memory with Edit under Virtual machine." : {
-      "comment" : "The text of the end screen when the virtual machine could not start with the memory it has because this copy of Andarium was installed without a capability its memory needs, and a smaller memory is offered. The title above it, \"Installed without ...\", names the capability; \"this capability\" is that one. \"How to fix\" is the label of the button below it, and is translated as that button is. %@ is the memory, such as 2.5 GiB.",
+    "The virtual machine couldn’t get %@ of memory. See How to fix to install Hyparium again with this capability. Or close Hyparium in the App Switcher, reopen it and lower memory with Edit under Virtual machine." : {
+      "comment" : "The text of the end screen when the virtual machine could not start with the memory it has because this copy of Hyparium was installed without a capability its memory needs, and a smaller memory is offered. The title above it, \"Installed without ...\", names the capability; \"this capability\" is that one. \"How to fix\" is the label of the button below it, and is translated as that button is. %@ is the memory, such as 2.5 GiB.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ⁨%@⁩ من الذاكرة. يمكن الاطلاع على «كيفية الإصلاح» لإعادة تثبيت Andarium بهذه الإمكانية. أو يمكن إغلاق Andarium من مُبدِّل التطبيقات، ثم فتحه من جديد وخفض الذاكرة من «تعديل» ضمن «الجهاز الافتراضي»."
+            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ⁨%@⁩ من الذاكرة. يمكن الاطلاع على «كيفية الإصلاح» لإعادة تثبيت Hyparium بهذه الإمكانية. أو يمكن إغلاق Hyparium من مُبدِّل التطبيقات، ثم فتحه من جديد وخفض الذاكرة من «تعديل» ضمن «الجهاز الافتراضي»."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La máquina virtual no pudo obtener %@ de memoria. Consulta Cómo solucionarlo para volver a instalar Andarium con esta función. O cierra Andarium desde el selector de apps, vuelve a abrirlo y reduce la memoria en Máquina virtual › Editar."
+            "value" : "La máquina virtual no pudo obtener %@ de memoria. Consulta Cómo solucionarlo para volver a instalar Hyparium con esta función. O cierra Hyparium desde el selector de apps, vuelve a abrirlo y reduce la memoria en Máquina virtual › Editar."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仮想マシンに%@のメモリを確保できませんでした。“対処方法”を確認して、この機能を含めてAndariumを再インストールしてください。または、AppスイッチャーでAndariumを終了してから開き直し、“仮想マシン”の“編集”でメモリを下げてください。"
+            "value" : "仮想マシンに%@のメモリを確保できませんでした。“対処方法”を確認して、この機能を含めてHypariumを再インストールしてください。または、AppスイッチャーでHypariumを終了してから開き直し、“仮想マシン”の“編集”でメモリを下げてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虚拟机未能获取%@内存。请查看“如何解决”，重新安装Andarium并保留此功能。也可以在App切换器中关闭Andarium后重新打开，再使用“虚拟机”下的“编辑”降低内存。"
+            "value" : "虚拟机未能获取%@内存。请查看“如何解决”，重新安装Hyparium并保留此功能。也可以在App切换器中关闭Hyparium后重新打开，再使用“虚拟机”下的“编辑”降低内存。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虛擬機器未能取得%@記憶體。請查看「如何解決」，重新安裝Andarium並保留此功能。也可以在App切換器中關閉Andarium後重新打開，再使用「虛擬機器」下的「編輯」降低記憶體。"
+            "value" : "虛擬機器未能取得%@記憶體。請查看「如何解決」，重新安裝Hyparium並保留此功能。也可以在App切換器中關閉Hyparium後重新打開，再使用「虛擬機器」下的「編輯」降低記憶體。"
           }
         }
       }
     },
-    "The virtual machine couldn’t get enough memory to start. See How to fix to install Andarium again with this capability." : {
-      "comment" : "The text of the end screen when the virtual machine could not start because this copy of Andarium was installed without a capability its memory needs, and no smaller memory is offered. The title above it, \"Installed without ...\", names the capability; \"this capability\" is that one. \"How to fix\" is the label of the button below it, and is translated as that button is.",
+    "The virtual machine couldn’t get enough memory to start. See How to fix to install Hyparium again with this capability." : {
+      "comment" : "The text of the end screen when the virtual machine could not start because this copy of Hyparium was installed without a capability its memory needs, and no smaller memory is offered. The title above it, \"Installed without ...\", names the capability; \"this capability\" is that one. \"How to fix\" is the label of the button below it, and is translated as that button is.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ذاكرة كافية للبدء. يمكن الاطلاع على «كيفية الإصلاح» لإعادة تثبيت Andarium بهذه الإمكانية."
+            "value" : "لم يتمكن الجهاز الافتراضي من الحصول على ذاكرة كافية للبدء. يمكن الاطلاع على «كيفية الإصلاح» لإعادة تثبيت Hyparium بهذه الإمكانية."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La máquina virtual no pudo obtener memoria suficiente para iniciarse. Consulta Cómo solucionarlo para volver a instalar Andarium con esta función."
+            "value" : "La máquina virtual no pudo obtener memoria suficiente para iniciarse. Consulta Cómo solucionarlo para volver a instalar Hyparium con esta función."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仮想マシンを起動するのに十分なメモリを確保できませんでした。“対処方法”を確認して、この機能を含めてAndariumを再インストールしてください。"
+            "value" : "仮想マシンを起動するのに十分なメモリを確保できませんでした。“対処方法”を確認して、この機能を含めてHypariumを再インストールしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虚拟机未能获取足够内存，无法启动。请查看“如何解决”，重新安装Andarium并保留此功能。"
+            "value" : "虚拟机未能获取足够内存，无法启动。请查看“如何解决”，重新安装Hyparium并保留此功能。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "虛擬機器未能取得足夠記憶體，無法啟動。請查看「如何解決」，重新安裝Andarium並保留此功能。"
+            "value" : "虛擬機器未能取得足夠記憶體，無法啟動。請查看「如何解決」，重新安裝Hyparium並保留此功能。"
           }
         }
       }
@@ -3111,42 +3111,42 @@
         }
       }
     },
-    "This copy of Andarium does not carry a system." : {
+    "This copy of Hyparium does not carry a system." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تتضمن هذه النسخة من Andarium صورة نظام."
+            "value" : "لا تتضمن هذه النسخة من Hyparium صورة نظام."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de Andarium no incluye una imagen del sistema."
+            "value" : "Esta copia de Hyparium no incluye una imagen del sistema."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このAndariumにはシステムが含まれていません。"
+            "value" : "このHypariumにはシステムが含まれていません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium副本不含系统。"
+            "value" : "此Hyparium副本不含系统。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium拷貝不含系統。"
+            "value" : "此Hyparium拷貝不含系統。"
           }
         }
       }
     },
     "This device has no room for the virtual machine without it. Enabling it needs a paid Apple Developer account." : {
-      "comment" : "The text of Home's notice that this copy of Andarium was installed without Extended Virtual Addressing, shown only where the device's address space holds no virtual machine at all. \"it\" is the capability named in the title.",
+      "comment" : "The text of Home's notice that this copy of Hyparium was installed without Extended Virtual Addressing, shown only where the device's address space holds no virtual machine at all. \"it\" is the capability named in the title.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {

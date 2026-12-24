@@ -13,7 +13,7 @@ import XCTest
 final class HeatLimitUITests: XCTestCase {
     private let notice = "Frame rate lowered while this device is hot"
     private let warning =
-        "This device gets hotter, the battery drains faster, and iOS may close Andarium."
+        "This device gets hotter, the battery drains faster, and iOS may close Hyparium."
 
     private func launch() -> XCUIApplication {
         continueAfterFailure = false

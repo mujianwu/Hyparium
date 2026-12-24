@@ -116,7 +116,7 @@ struct EndWords: Equatable {
     let fix: EntitlementNotice?
 
     init(_ end: RunEnd, leastOfferedMiB: Int, entitlements: MemoryEntitlements = .notApplicable) {
-        let again = String(localized: "To start it again, close Andarium in the App Switcher and open it again.")
+        let again = String(localized: "To start it again, close Hyparium in the App Switcher and open it again.")
         if let memoryRefusedMiB = end.memoryRefusedMiB {
             let canLower = end.canLowerMemory(leastOfferedMiB: leastOfferedMiB)
             if let notice = EntitlementNotice.explaining(end, entitlements: entitlements) {
@@ -128,7 +128,7 @@ struct EndWords: Equatable {
             headline = String(localized: "The virtual machine could not start")
             advice = canLower
                 ? String(
-                    localized: "This device couldn’t give it \(Formats.size(mib: memoryRefusedMiB)) of memory. Close Andarium in the App Switcher and reopen it, then lower the memory with Edit under Virtual machine."
+                    localized: "This device couldn’t give it \(Formats.size(mib: memoryRefusedMiB)) of memory. Close Hyparium in the App Switcher and reopen it, then lower the memory with Edit under Virtual machine."
                 )
                 : again
         } else {

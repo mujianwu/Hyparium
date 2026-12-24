@@ -8,7 +8,7 @@ import Observation
 nonisolated enum VirtualMachineWords {
     /// The ordinary virtual machine, the one Andarium always had.
     static var defaultName: String {
-        String(localized: "Default", comment: "The name of the virtual machine Andarium always had, which is there before any other is made.")
+        String(localized: "Default", comment: "The name of the virtual machine Hyparium always had, which is there before any other is made.")
     }
     static var inUse: String {
         String(localized: "In use", comment: "Under the name of the virtual machine this session runs; also under the one in the Delete menu that cannot be deleted for it.")
@@ -19,10 +19,10 @@ nonisolated enum VirtualMachineWords {
     static var chosenForNextStart: String {
         String(localized: "Chosen for next start", comment: "The state of the profile that the next start runs, under its name in the Profiles sheet.")
     }
-    static func reopen(to name: String) -> String { String(localized: "Close and reopen Andarium to start “\(name)”.") }
+    static func reopen(to name: String) -> String { String(localized: "Close and reopen Hyparium to start “\(name)”.") }
     static func alertMessage(next: String, inUse: String) -> String {
         String(
-            localized: "“\(next)” starts the next time Andarium opens. Until then, Andarium keeps using “\(inUse)”.",
+            localized: "“\(next)” starts the next time Hyparium opens. Until then, Hyparium keeps using “\(inUse)”.",
             comment: "Both arguments are names of virtual machines, as the person gave them: first the one chosen for the next start, then the one in use now.")
     }
     static var exists: String { String(localized: "A profile with that name already exists.") }

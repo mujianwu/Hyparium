@@ -921,7 +921,7 @@ struct UnsignedProofInstanceTests {
         init(from decoder: Decoder) throws {
             let values = try decoder.container(keyedBy: CodingKeys.self)
             guard try values.decode(Int.self, forKey: .schema) == 1 else {
-                throw InstanceError.state("This virtual machine's instance.json is of a schema Andarium does not know.")
+                throw InstanceError.state("This virtual machine's instance.json is of a schema Hyparium does not know.")
             }
             let build = try values.decode(String.self, forKey: .buildIncremental)
             guard build.range(of: "^[1-9][0-9]{0,9}$", options: .regularExpression) != nil else {

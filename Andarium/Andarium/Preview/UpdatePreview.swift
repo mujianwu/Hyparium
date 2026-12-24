@@ -51,7 +51,7 @@ enum UpdatePreview {
               ]
             },
             {
-              "name": "Andarium", "bundleIdentifier": "com.example.andarium",
+              "name": "Hyparium", "bundleIdentifier": "com.example.andarium",
               "developerName": "Sample", "localizedDescription": "Never shown.",
               "iconURL": "https://example.com/icon.png",
               "versions": [
@@ -97,7 +97,7 @@ enum UpdatePreview {
         let tools = installed(for: screen)
         model.appUpdate = UpdateNotice(
             configuration: configuration,
-            app: UpdateNotice.App(name: "Andarium", installedBuild: installedBuild, installedLabel: installedLabel),
+            app: UpdateNotice.App(name: "Hyparium", installedBuild: installedBuild, installedLabel: installedLabel),
             store: store, fetcher: SampleFetcher(), host: screen == "update-detail-mac" ? .mac : .device, os: os,
             canOpen: { url in url.scheme.map(tools.contains) ?? false },
             open: { _ in })

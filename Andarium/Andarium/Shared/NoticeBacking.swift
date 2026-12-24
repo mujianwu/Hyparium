@@ -48,18 +48,10 @@ enum NoticeBacking {
         contrast == .increased ? secondaryShareIncreasedContrast : secondaryShare
     }
 
-    /// The words on a bordered button: a deeper shade of the accent than the
-    /// system's, which is 3.3:1 (dark) and 3.9:1 (light) on the button's own
-    /// tinted fill. Lighter teal in dark mode, deeper in light mode; the
-    /// system's fill stays. The colour is the asset catalog's, beside the
-    /// accent it is a shade of.
+    /// A deeper blue on a light card and a brighter one on a dark card.
     static let buttonWords = UIColor(named: "NoticeButtonWords") ?? .tintColor
 
-    /// The fill of a prominent button in dark mode, whose words are white:
-    /// the accent's light-mode shade. The accent of dark mode is 3.7:1 under
-    /// white words (2.4:1 with Increase Contrast); this is 5.0:1 in both.
-    /// Light mode keeps the system's fill, which is 5.0:1 (7.0:1 with
-    /// Increase Contrast).
+    /// Keep the deeper fill behind white labels in both appearances.
     static let prominentFill = UIColor { traits in
         let light = traits.modifyingTraits { $0.userInterfaceStyle = .light }
         return (UIColor(named: "AccentColor") ?? .tintColor).resolvedColor(with: light)

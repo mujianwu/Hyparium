@@ -276,7 +276,7 @@ struct BluetoothWordsTests {
     @Test func onlyAnExplainingSwitchHasAHint() {
         #expect(
             BluetoothWords.hint(for: .denied)
-                == "Andarium is not allowed to use Bluetooth. Turning this on offers to open Settings.")
+                == "Hyparium is not allowed to use Bluetooth. Turning this on offers to open Settings.")
         #expect(
             BluetoothWords.hint(for: .restricted)
                 == "Bluetooth is restricted on this device. Turning this on explains why.")
@@ -290,7 +290,7 @@ struct BluetoothWordsTests {
         #expect(alert?.title == "Allow Bluetooth access")
         #expect(
             alert?.message
-                == "iOS is not allowing Andarium to use Bluetooth. Turn on Bluetooth for Andarium in Settings, then come back to use it."
+                == "iOS is not allowing Hyparium to use Bluetooth. Turn on Bluetooth for Hyparium in Settings, then come back to use it."
         )
         #expect(alert?.offersSettings == true)
     }
@@ -300,7 +300,7 @@ struct BluetoothWordsTests {
         #expect(alert?.title == "Bluetooth is restricted")
         #expect(
             alert?.message
-                == "This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Andarium cannot share it."
+                == "This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Hyparium cannot share it."
         )
         #expect(alert?.offersSettings == false)
     }
@@ -522,7 +522,7 @@ struct BluetoothRowAccessibilityTests {
         let lease = try await HostWindow.take()
         defer { lease.give() }
         let expected: [BluetoothAccess: String] = [
-            .denied: "Andarium is not allowed to use Bluetooth. Turning this on offers to open Settings.",
+            .denied: "Hyparium is not allowed to use Bluetooth. Turning this on offers to open Settings.",
             .restricted: "Bluetooth is restricted on this device. Turning this on explains why.",
             .notDetermined: "", .allowed: "", .unavailable: "",
         ]

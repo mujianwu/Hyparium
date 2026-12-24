@@ -150,7 +150,7 @@ final class BluetoothRowUITests: XCTestCase {
         XCTAssertTrue(alert.waitForExistence(timeout: 10), "the alert did not come up")
         XCTAssertTrue(
             alert.staticTexts[
-                "iOS is not allowing Andarium to use Bluetooth. Turn on Bluetooth for Andarium in Settings, then come back to use it."
+                "iOS is not allowing Hyparium to use Bluetooth. Turn on Bluetooth for Hyparium in Settings, then come back to use it."
             ].exists, "the message is missing: \(alert.debugDescription)")
         XCTAssertTrue(alert.buttons["Open Settings"].exists, "Open Settings is missing")
         XCTAssertTrue(alert.buttons["Not now"].exists, "Not now is missing")
@@ -172,7 +172,7 @@ final class BluetoothRowUITests: XCTestCase {
         XCTAssertTrue(alert.waitForExistence(timeout: 10), "the alert did not come up")
         XCTAssertTrue(
             alert.staticTexts[
-                "This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Andarium cannot share it."
+                "This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Hyparium cannot share it."
             ].exists, "the message is missing: \(alert.debugDescription)")
         XCTAssertTrue(alert.buttons["OK"].exists)
         XCTAssertFalse(alert.buttons["Open Settings"].exists, "a restriction offers no Settings")

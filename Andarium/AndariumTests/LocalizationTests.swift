@@ -49,10 +49,10 @@ struct LocalizationTests {
             "Camera", "Not allowed in Settings", "Restricted on this device",
             "This device has no camera to share.",
             "Camera paused while other apps are on screen", "Allow camera access",
-            "Turn on Camera for Andarium in Settings.",
+            "Turn on Camera for Hyparium in Settings.",
             "Camera is restricted",
             "Screen Time or a profile on this device doesn\u{2019}t allow it.",
-            "Andarium is not allowed to use the camera. Turning this on offers to open Settings.",
+            "Hyparium is not allowed to use the camera. Turning this on offers to open Settings.",
             "The camera is restricted on this device. Turning this on explains why.",
         ]
         for word in words {
@@ -172,10 +172,10 @@ struct LocalizationTests {
           "zh-Hans": "此设备没有可供使用的蓝牙。",
           "zh-Hant": "此裝置沒有可供使用的藍牙。"]),
         // 7
-        ("Andarium is not allowed to use Bluetooth. Turning this on offers to open Settings.",
-         ["ja": "AndariumはBluetoothの使用を許可されていません。オンにすると“設定”を開くよう案内されます。",
-          "zh-Hans": "Andarium未获准使用蓝牙。打开此开关会提示你前往“设置”。",
-          "zh-Hant": "Andarium未獲允許使用藍牙。開啟此開關會提示你前往「設定」。"]),
+        ("Hyparium is not allowed to use Bluetooth. Turning this on offers to open Settings.",
+         ["ja": "HypariumはBluetoothの使用を許可されていません。オンにすると“設定”を開くよう案内されます。",
+          "zh-Hans": "Hyparium未获准使用蓝牙。打开此开关会提示你前往“设置”。",
+          "zh-Hant": "Hyparium未獲允許使用藍牙。開啟此開關會提示你前往「設定」。"]),
         // 8
         ("Bluetooth is restricted on this device. Turning this on explains why.",
          ["ja": "このデバイスではBluetoothが制限されています。オンにすると理由が表示されます。",
@@ -187,20 +187,20 @@ struct LocalizationTests {
           "zh-Hans": "允许访问蓝牙",
           "zh-Hant": "允許取用藍牙"]),
         // 10
-        ("iOS is not allowing Andarium to use Bluetooth. Turn on Bluetooth for Andarium in Settings, then come back to use it.",
-         ["ja": "iOSはAndariumによるBluetoothの使用を許可していません。“設定”でAndariumの“Bluetooth”をオンにしてから、このアプリに戻って使用してください。",
-          "zh-Hans": "iOS不允许Andarium使用蓝牙。请在“设置”中为Andarium打开“蓝牙”，然后返回使用。",
-          "zh-Hant": "iOS不允許Andarium使用藍牙。請在「設定」中為Andarium開啟「藍牙」，然後回來使用。"]),
+        ("iOS is not allowing Hyparium to use Bluetooth. Turn on Bluetooth for Hyparium in Settings, then come back to use it.",
+         ["ja": "iOSはHypariumによるBluetoothの使用を許可していません。“設定”でHypariumの“Bluetooth”をオンにしてから、このアプリに戻って使用してください。",
+          "zh-Hans": "iOS不允许Hyparium使用蓝牙。请在“设置”中为Hyparium打开“蓝牙”，然后返回使用。",
+          "zh-Hant": "iOS不允許Hyparium使用藍牙。請在「設定」中為Hyparium開啟「藍牙」，然後回來使用。"]),
         // 11
         ("Bluetooth is restricted",
          ["ja": "Bluetoothが制限されています",
           "zh-Hans": "蓝牙受限",
           "zh-Hant": "藍牙受到限制"]),
         // 12
-        ("This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Andarium cannot share it.",
-         ["ja": "このデバイスの設定（“スクリーンタイム”やプロファイルなど）でアプリによるBluetoothの使用が許可されていないため、AndariumはBluetoothを共有できません。",
-          "zh-Hans": "此设备的设置（例如“屏幕使用时间”或描述文件）不允许App使用蓝牙，因此Andarium无法共享蓝牙。",
-          "zh-Hant": "此裝置的設定（例如「螢幕使用時間」或描述檔）不允許App使用藍牙，因此Andarium無法分享藍牙。"]),
+        ("This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Hyparium cannot share it.",
+         ["ja": "このデバイスの設定（“スクリーンタイム”やプロファイルなど）でアプリによるBluetoothの使用が許可されていないため、HypariumはBluetoothを共有できません。",
+          "zh-Hans": "此设备的设置（例如“屏幕使用时间”或描述文件）不允许App使用蓝牙，因此Hyparium无法共享蓝牙。",
+          "zh-Hant": "此裝置的設定（例如「螢幕使用時間」或描述檔）不允許App使用藍牙，因此Hyparium無法分享藍牙。"]),
     ]
 
     @Test(arguments: LocalizationTests.approvedLanguages)
@@ -286,10 +286,10 @@ struct LocalizationTests {
 
     /// The text of iOS's Bluetooth prompt, in each language: it names the row, "Bluetooth LE".
     static let bluetoothPermissionText: [String: String] = [
-        "en": "Andarium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
-        "ja": "Andariumは、“Bluetooth LE”をオンにしたときだけBluetoothを使用し、仮想マシン内のアプリが使えるようにします。",
-        "zh-Hans": "只有在你开启“低功耗蓝牙”时，Andarium才会使用蓝牙，以供虚拟机中的应用使用。",
-        "zh-Hant": "只有在你開啟「低功耗藍牙」時，Andarium才會使用藍牙，以供虛擬機器中的應用程式使用。",
+        "en": "Hyparium uses Bluetooth only when you turn on Bluetooth LE, so that apps in the virtual machine can use it.",
+        "ja": "Hypariumは、“Bluetooth LE”をオンにしたときだけBluetoothを使用し、仮想マシン内のアプリが使えるようにします。",
+        "zh-Hans": "只有在你开启“低功耗蓝牙”时，Hyparium才会使用蓝牙，以供虚拟机中的应用使用。",
+        "zh-Hant": "只有在你開啟「低功耗藍牙」時，Hyparium才會使用藍牙，以供虛擬機器中的應用程式使用。",
     ]
 
     /// What is wrong with the permission texts of an Info.plist and one language's `InfoPlist.strings`: every

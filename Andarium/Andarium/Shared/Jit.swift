@@ -93,7 +93,7 @@ nonisolated extension JitStatus {
     /// fall-back and logs nothing.
     var fallbackLogWhenNotUsed: String? {
         guard policy.requiresJit else { return nil }
-        return fallbackWhenNotUsed?.fallbackLog(application: "Andarium", engine: "gadget")
+        return fallbackWhenNotUsed?.fallbackLog(application: "Hyparium", engine: "gadget")
     }
 }
 

@@ -5,8 +5,8 @@
 Config/AltStore.xcconfig includes Config/Release.xcconfig (Andarium/README.md#configurations).
 The cases ask `xcodebuild -showBuildSettings` of the tracked project and bind what the
 configuration is for: it differs from Release in the settings it names and no others; its
-bundle identifier is Release's with ".pal" appended; it compiles the DuskEmber icon where
-every other configuration compiles DuskJade; the ALTSTORE and NO_JIT conditions and the
+bundle identifier is Release's with ".pal" appended; all configurations compile Hyparium.icon;
+the ALTSTORE and NO_JIT conditions and the
 files that carry the JIT's words (the string tables and the notes about it) are its alone
 to leave out; and it has no update notice, so Info.plist (read through the preprocessor
 the way Xcode does) carries no stikdebug, altstore or sidestore URL scheme and no update
@@ -40,8 +40,6 @@ UPDATE_HOST = "updates.example.com"
 
 # The settings of the application target that AltStore resolves differently from Release.
 DIFFERENCES = {
-    "APP_ICON_NAME",
-    "ASSETCATALOG_COMPILER_APPICON_NAME",
     "BUNDLE_IDENTIFIER_SUFFIX",
     "DISTRIBUTION_CONDITIONS",
     "DISTRIBUTION_EXCLUDED_SOURCE_FILE_NAMES",
@@ -57,7 +55,7 @@ DIFFERENCES = {
 # one of the two configurations has cannot hide behind the setting's name.
 JIT_WORDS_FILES = ("JIT.xcstrings", "WhatsNewJIT.xcstrings", "WhatsNewJIT.json")
 TOKEN_DIFFERENCES = {
-    "EXCLUDED_SOURCE_FILE_NAMES": ({"DuskJade.icon", *JIT_WORDS_FILES}, {"DuskEmber.icon"}),
+    "EXCLUDED_SOURCE_FILE_NAMES": (set(JIT_WORDS_FILES), set()),
     "DISTRIBUTION_EXCLUDED_SOURCE_FILE_NAMES": (set(JIT_WORDS_FILES), set()),
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS": ({"ALTSTORE", "NO_JIT"}, set()),
     "DISTRIBUTION_CONDITIONS": ({"ALTSTORE", "NO_JIT"}, set()),
@@ -358,8 +356,6 @@ class AltStoreConfiguration(unittest.TestCase):
         self.assertEqual(
             unnamed,
             {
-                "APP_ICON_NAME",
-                "ASSETCATALOG_COMPILER_APPICON_NAME",
                 "BUNDLE_IDENTIFIER_SUFFIX",
                 "PRODUCT_BUNDLE_IDENTIFIER",
             },
@@ -393,21 +389,21 @@ class AltStoreConfiguration(unittest.TestCase):
                 self.assertNotIn("ALTSTORE", found)
                 self.assertNotIn("NO_JIT", found)
 
-    def test_the_icon_is_duskember_in_altstore_and_duskjade_everywhere_else(self) -> None:
-        for target, configuration, icon, other in (
-            ("Andarium", "Debug", "DuskJade", "DuskEmber"),
-            ("Andarium", "Release", "DuskJade", "DuskEmber"),
-            ("Andarium", "AltStore", "DuskEmber", "DuskJade"),
-            ("AndariumPreview", "AltStore", "DuskJade", "DuskEmber"),
-        ):
-            with self.subTest(target=target, configuration=configuration):
-                found = settings(target, configuration)
-                self.assertEqual(found["APP_ICON_NAME"], icon)
-                self.assertEqual(found["ASSETCATALOG_COMPILER_APPICON_NAME"], icon)
-                excluded = found["EXCLUDED_SOURCE_FILE_NAMES"].split()
-                self.assertIn(f"{other}.icon", excluded)
-                self.assertNotIn(f"{icon}.icon", excluded)
-                self.assertEqual(found["ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS"], "NO")
+    def test_hyparium_branding_is_shared_by_all_configurations(self) -> None:
+        for target, product in (("Andarium", "Hyparium"), ("AndariumPreview", "HypariumPreview")):
+            for configuration in ("Debug", "Release", "AltStore"):
+                with self.subTest(target=target, configuration=configuration):
+                    found = settings(target, configuration)
+                    self.assertEqual(found["PRODUCT_NAME"], product)
+                    self.assertEqual(found["INFOPLIST_KEY_CFBundleDisplayName"], "Hyparium")
+                    self.assertEqual(found["APP_ICON_NAME"], "Hyparium")
+                    self.assertEqual(found["ASSETCATALOG_COMPILER_APPICON_NAME"], "Hyparium")
+                    self.assertEqual(found["ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME"], "AccentColor")
+                    excluded = found["EXCLUDED_SOURCE_FILE_NAMES"].split()
+                    self.assertIn("DuskJade.icon", excluded)
+                    self.assertIn("DuskEmber.icon", excluded)
+                    self.assertNotIn("Hyparium.icon", excluded)
+                    self.assertEqual(found["ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS"], "NO")
 
     def test_the_resources_altstore_keeps_are_many_and_hold_no_word_of_the_jit(self) -> None:
         kept = [

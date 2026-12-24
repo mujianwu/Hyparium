@@ -144,7 +144,7 @@ struct LocationNoticeModelTests {
             #expect(s.opened.settings == 1, "\(access)")
             #expect(s.model.locationBanner == nil, "the notice has done its work")
             #expect(s.model.guest?.location == false, "nothing turns on by itself")
-            #expect(s.model.locationAwaitsSettings, "the switch turns on when Andarium returns with access: \(access)")
+            #expect(s.model.locationAwaitsSettings, "the switch turns on when Hyparium returns with access: \(access)")
         }
     }
 
@@ -165,7 +165,7 @@ struct LocationNoticeModelTests {
         let away = setup()
         away.model.applicationActive = false
         away.model.locationReceiverChanged(true)
-        #expect(away.model.locationBanner == nil, "Andarium is not in front")
+        #expect(away.model.locationBanner == nil, "Hyparium is not in front")
         away.model.applicationActive = true
         #expect(away.model.locationBanner == .off)
         let recovery = setup(running: false)

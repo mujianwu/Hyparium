@@ -51,7 +51,7 @@ struct SendFeedbackSheet: View {
         static let notChosen = LocalizedStringResource("Not chosen", table: "Feedback")
         static let other = LocalizedStringResource("Other", table: "Feedback")
         static let installedWithHint = LocalizedStringResource(
-            "Optional. Choose the tool you installed Andarium with.", table: "Feedback")
+            "Optional. Choose the tool you installed Hyparium with.", table: "Feedback")
     }
 
     init(app: AppModel) {
@@ -129,7 +129,7 @@ struct SendFeedbackSheet: View {
             } else if model.sent {
                 BusyOverlay(state: BusyState(
                     title: String(localized: "Feedback sent", table: "Feedback"),
-                    detail: String(localized: "Thank you for helping make Andarium better.", table: "Feedback"),
+                    detail: String(localized: "Thank you for helping make Hyparium better.", table: "Feedback"),
                     result: BusyResult(failed: false, dismiss: BusyCancel { dismiss() })))
             }
         }

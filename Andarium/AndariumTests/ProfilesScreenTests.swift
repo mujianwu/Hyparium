@@ -489,7 +489,7 @@ final class ProfilesScreenTests {
 
         // Chosen already: the card's text is the one sentence that says it is chosen and to reopen, and it
         // offers nothing to tap but its close.
-        #expect(ProfileWords.alreadyChosen == "Already chosen for the next start. Close and reopen Andarium.")
+        #expect(ProfileWords.alreadyChosen == "Already chosen for the next start. Close and reopen Hyparium.")
         home.machines.elsewhere = .init(app: "Maps", id: home.id("Games"), profile: "Games")
         let left = [
             ProfileWords.isElsewhere(app: "Maps", profile: "Games"), ProfileWords.alreadyChosen,
@@ -548,7 +548,7 @@ final class ProfilesScreenTests {
 
         // The sheet closes and the choice's alert comes over the Profiles sheet.
         #expect(await ScreenTree.eventuallyTrue { shown() is UIAlertController }, "over it \(shown())")
-        #expect(shown().title == String(localized: "Close and reopen Andarium"))
+        #expect(shown().title == String(localized: "Close and reopen Hyparium"))
         #expect(home.machines.nextName == "Music" && !home.machines.creating)
         screen.dismiss(animated: false)
     }
@@ -632,7 +632,7 @@ final class ProfilesScreenTests {
 
         try await tap("Games, ", starting: true)
         try await tap(ProfileWords.chooseForNextStart)
-        #expect(await alert(titled: String(localized: "Close and reopen Andarium")), "over it \(shown())")
+        #expect(await alert(titled: String(localized: "Close and reopen Hyparium")), "over it \(shown())")
         try await tap("OK")
         #expect(await ScreenTree.eventuallyTrue { shown() === screen })
 

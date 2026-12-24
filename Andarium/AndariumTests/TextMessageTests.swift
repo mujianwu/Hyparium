@@ -1121,7 +1121,7 @@ struct TextMessageTests {
         defer { rig.cleanUp() }
         let model = rig.model
         model.openTextMessage()
-        #expect(rig.state.sender == "Andarium" && rig.state.text.isEmpty)
+        #expect(rig.state.sender == "Hyparium" && rig.state.text.isEmpty)
         model.setTextMessageSender("My Bank")
         model.setTextMessageText("one")
         model.sendTextMessage()
@@ -1138,7 +1138,7 @@ struct TextMessageTests {
         rig.memory.keep("Bad_Name!")
         model.session.textMessage.close()
         model.openTextMessage()
-        #expect(model.session.textMessage.sender == "Andarium")
+        #expect(model.session.textMessage.sender == "Hyparium")
     }
 
     @Test func expandedSenderNamesFollowTheRunningGuest() async throws {
@@ -1296,13 +1296,13 @@ struct TextMessageTests {
         model.openTextMessage()
         let units = String(repeating: "a", count: GuestSms.maximumUnits)
         let cases: [(sender: String, text: String, words: String?)] = [
-            ("Andarium", "", nil),
+            ("Hyparium", "", nil),
             ("", "hello", SmsMessages.senderEmpty),
             ("A_B", "hello", SmsMessages.senderCharacters),
             ("Bank of the North", "hello", SmsMessages.senderLongName),
             (String(repeating: "1", count: 21), "hello", SmsMessages.senderLongNumber),
-            ("Andarium", units + "a", SmsMessages.charactersOver(1)),
-            ("Andarium", "a\u{FFFE}b", SmsMessages.unsendableCharacter),
+            ("Hyparium", units + "a", SmsMessages.charactersOver(1)),
+            ("Hyparium", "a\u{FFFE}b", SmsMessages.unsendableCharacter),
         ]
         for (sender, text, words) in cases {
             model.setTextMessageSender(sender)
@@ -1316,7 +1316,7 @@ struct TextMessageTests {
         await settle()
         #expect(rig.driver.smsSent.isEmpty)
         // The room left shows once it runs short, and the full limit passes.
-        model.setTextMessageSender("Andarium")
+        model.setTextMessageSender("Hyparium")
         model.setTextMessageText(units)
         #expect(model.canSendTextMessage)
         #expect(state.status(availability: .ready) == TextMessageStatus(words: SmsMessages.charactersLeft(0), tone: .info))

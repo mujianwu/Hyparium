@@ -34,7 +34,7 @@ final class FailedStartUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Installed without Increased Memory Limit"].waitForExistence(timeout: 20))
         XCTAssertTrue(
             app.staticTexts[
-                "The virtual machine couldn’t get enough memory to start. See How\u{00A0}to\u{00A0}fix to install Andarium again with this capability."
+                "The virtual machine couldn’t get enough memory to start. See How\u{00A0}to\u{00A0}fix to install Hyparium again with this capability."
             ].exists, "the text, with the button's label kept on one line")
         XCTAssertTrue(howToFix(app).exists, "no How to fix")
         XCTAssertTrue(app.buttons["How to fix"].exists)
@@ -57,7 +57,7 @@ final class FailedStartUITests: XCTestCase {
     func testWithNothingMissingTheScreenSaysWhatItAlwaysSaid() {
         let app = launch("failed-no-room", ["-entitlements", "none"])
         XCTAssertTrue(app.staticTexts["The virtual machine could not start"].waitForExistence(timeout: 20))
-        XCTAssertTrue(app.staticTexts["To start it again, close Andarium in the App Switcher and open it again."].exists)
+        XCTAssertTrue(app.staticTexts["To start it again, close Hyparium in the App Switcher and open it again."].exists)
         XCTAssertFalse(howToFix(app).exists, "How to fix with nothing missing")
         XCTAssertTrue(
             text(app, containing: "this device has no room for the virtual machine’s memory").exists,
@@ -69,7 +69,7 @@ final class FailedStartUITests: XCTestCase {
         let app = launch("failed-memory", ["-entitlements", "iml"])
         XCTAssertTrue(app.staticTexts["Installed without Increased Memory Limit"].waitForExistence(timeout: 20))
         XCTAssertTrue(
-            text(app, containing: "See How\u{00A0}to\u{00A0}fix to install Andarium again with this capability. Or close Andarium")
+            text(app, containing: "See How\u{00A0}to\u{00A0}fix to install Hyparium again with this capability. Or close Hyparium")
                 .exists)
         XCTAssertTrue(text(app, containing: "lower memory with Edit under Virtual machine").exists)
         // The figure keeps its unit: a no-break space joins it and GiB, as on the Home card. It is the preview

@@ -1861,7 +1861,7 @@ final class AppModel {
         runBusy(
             BusyState(
                 title: String(localized: "Creating virtual machine"),
-                detail: String(localized: "Setting up Andarium with \(Formats.size(gib: guest.effectiveCapacityGiB))."), progress: 0
+                detail: String(localized: "Setting up Hyparium with \(Formats.size(gib: guest.effectiveCapacityGiB))."), progress: 0
             ),
             failure: String(localized: "The virtual machine could not be created")
         ) { progress in
@@ -2087,7 +2087,7 @@ final class AppModel {
                 self.spacePause = nil
                 self.alert = AppAlert(
                     title: String(localized: "Android could not be shut down"),
-                    message: String(localized: "Try again, or close and reopen Andarium."))
+                    message: String(localized: "Try again, or close and reopen Hyparium."))
             }
         }
     }

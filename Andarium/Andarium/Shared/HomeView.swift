@@ -51,7 +51,7 @@ struct HomeView: View {
             // The control under the JIT status comes and goes with the wait:
             // the rows below it slide instead of jumping.
             .animation(reduceMotion ? nil : .default, value: model.jitTurnOnOffered)
-            .navigationTitle("Andarium")
+            .navigationTitle("Hyparium")
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     #if FEEDBACK_MAIL
@@ -391,7 +391,7 @@ struct HomeView: View {
             case .closedInBackground:
                 NoticeCard(
                     symbol: "moon.zzz.fill", color: .secondary,
-                    title: String(localized: "iOS closed Andarium"),
+                    title: String(localized: "iOS closed Hyparium"),
                     text: String(localized: "The virtual machine was shut down in the background."),
                     onClose: { withAnimation { model.notice = nil } }
                 )
@@ -468,8 +468,8 @@ struct StartButton: View {
         .buttonStyle(.plain)
         .font(.body.weight(.semibold))
         .foregroundStyle(.white)
-        .background(Capsule().fill(Color.accentColor))
-        .glassEffect(.regular.tint(Color.accentColor).interactive(), in: .capsule)
+        .background(Capsule().fill(Color(NoticeBacking.prominentFill)))
+        .glassEffect(.regular.tint(Color(NoticeBacking.prominentFill)).interactive(), in: .capsule)
         .opacity(blocked ? 0.4 : 1)
         .disabled(blocked)
         .accessibilityIdentifier("home-start")
@@ -608,6 +608,7 @@ struct WelcomeView: View {
                     .frame(width: 220, height: 50)
             }
             .buttonStyle(.glassProminent)
+            .tint(Color(NoticeBacking.prominentFill))
             .disabled(!model.host.runsGuestGraphics)
             .padding(.top, 28)
             // A first start can be of another profile: the way to the others.

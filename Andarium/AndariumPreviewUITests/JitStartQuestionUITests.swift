@@ -115,7 +115,7 @@ final class JitStartQuestionUITests: XCTestCase {
     func testTheQuestionForACopyThatCannotUseJit() {
         let app = launch("home", ["-jitStart", "unsupported"])
         startFromHome(app)
-        assertAsked(app, saying: "This copy of Andarium cannot use JIT.")
+        assertAsked(app, saying: "This copy of Hyparium cannot use JIT.")
     }
 
     @MainActor

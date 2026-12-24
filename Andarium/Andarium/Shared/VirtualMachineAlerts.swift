@@ -43,7 +43,7 @@ struct VirtualMachineAlerts: ViewModifier {
                 ProfileNameSheet().onAppear { nameSheetUp = true }
             }
             .alert(
-                String(localized: "Close and reopen Andarium"),
+                String(localized: "Close and reopen Hyparium"),
                 isPresented: present(\.choiceAlert),
                 presenting: switcher?.choiceAlert
             ) { _ in

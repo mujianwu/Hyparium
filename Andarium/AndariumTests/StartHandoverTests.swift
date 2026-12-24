@@ -247,7 +247,7 @@ struct StartHandoverTests {
         hold.release()
         #expect(await until { run.hasBegun }, "the run never began")
         #expect(rig.runtime.statedEngine == .gadgets)
-        #expect(lines == ["Started without JIT: this copy of Andarium cannot use it."])
+        #expect(lines == ["Started without JIT: this copy of Hyparium cannot use it."])
     }
 
     /// A launch that asks for the JIT (`ANDARIUM_JIT=1`) in a build that never sets `jitAvailable` and has no
@@ -282,7 +282,7 @@ struct StartHandoverTests {
         hold.release()
         #expect(await until { run.hasBegun }, "the run never began")
         #expect(rig.runtime.statedEngine == .gadgets)
-        #expect(lines == ["Started without JIT: this copy of Andarium cannot use it."])
+        #expect(lines == ["Started without JIT: this copy of Hyparium cannot use it."])
         #expect(!asked.hasBegun, "a build with no JIT never asks a debugger to prepare it")
         #expect(!rig.model.preparingJit)
     }

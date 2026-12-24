@@ -38,12 +38,12 @@ struct RunEndScreenTests {
         #expect(refused.headline == "The virtual machine could not start")
         #expect(
             refused.advice
-                == "This device couldn’t give it 2.5 GiB of memory. Close Andarium in the App Switcher and reopen it, then lower the memory with Edit under Virtual machine."
+                == "This device couldn’t give it 2.5 GiB of memory. Close Hyparium in the App Switcher and reopen it, then lower the memory with Edit under Virtual machine."
         )
         let stopped = EndWords(
             LiveRuntime.runEnd(result: -4, memoryMiB: 2560, stoppedByUser: true), leastOfferedMiB: 1536)
         #expect(stopped.headline == "You stopped the virtual machine")
-        #expect(stopped.advice == "To start it again, close Andarium in the App Switcher and open it again.")
+        #expect(stopped.advice == "To start it again, close Hyparium in the App Switcher and open it again.")
         let failed = EndWords(
             LiveRuntime.runEnd(result: -2, memoryMiB: 2560, stoppedByUser: false), leastOfferedMiB: 1536)
         #expect(failed.headline == "The virtual machine stopped unexpectedly")
@@ -64,7 +64,7 @@ struct RunEndScreenTests {
         #expect(words.headline == "Installed without Increased Memory Limit")
         #expect(
             words.advice
-                == "The virtual machine couldn’t get enough memory to start. See How to fix to install Andarium again with this capability.")
+                == "The virtual machine couldn’t get enough memory to start. See How to fix to install Hyparium again with this capability.")
         #expect(words.fix == .increasedMemoryLimit)
         let space = EndWords(end, leastOfferedMiB: 0, entitlements: Self.noExtendedVirtualAddressing)
         #expect(space.headline == "Installed without Extended Virtual Addressing")
@@ -78,7 +78,7 @@ struct RunEndScreenTests {
         ] {
             let plain = EndWords(end, leastOfferedMiB: 0, entitlements: entitlements)
             #expect(plain.headline == "The virtual machine could not start")
-            #expect(plain.advice == "To start it again, close Andarium in the App Switcher and open it again.")
+            #expect(plain.advice == "To start it again, close Hyparium in the App Switcher and open it again.")
             #expect(plain.fix == nil)
             #expect(plain == EndWords(end, leastOfferedMiB: 0))
         }
@@ -91,7 +91,7 @@ struct RunEndScreenTests {
         let words = EndWords(end, leastOfferedMiB: 1536, entitlements: Self.neitherCapability)
         #expect(words.headline == "Installed without Increased Memory Limit")
         #expect(words.advice.hasPrefix("The virtual machine couldn’t get 2.5 GiB of memory."))
-        #expect(words.advice.contains("See How to fix to install Andarium again with this capability."))
+        #expect(words.advice.contains("See How to fix to install Hyparium again with this capability."))
         #expect(words.advice.hasSuffix("lower memory with Edit under Virtual machine."))
         #expect(words.fix == .increasedMemoryLimit)
         // At the least size the ruler offers there is nothing to lower.
@@ -122,7 +122,7 @@ struct RunEndScreenTests {
         let end = LiveRuntime.runEnd(result: refusal, memoryMiB: 1536, stoppedByUser: false)
         let words = EndWords(end, leastOfferedMiB: 1536)
         #expect(words.headline == "The virtual machine could not start")
-        #expect(words.advice == "To start it again, close Andarium in the App Switcher and open it again.")
+        #expect(words.advice == "To start it again, close Hyparium in the App Switcher and open it again.")
         #expect(EndWords(end, leastOfferedMiB: 1024).advice.contains("lower the memory"))
     }
 }

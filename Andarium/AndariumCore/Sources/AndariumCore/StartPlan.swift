@@ -24,9 +24,9 @@ extension StartBlock {
     public var explanation: String {
         switch self {
         case .olderAndroid:
-            String(localized: "It last ran with a newer Andarium. Install a newer version, or erase the virtual machine to start over.", bundle: .module)
+            String(localized: "It last ran with a newer Hyparium. Install a newer version, or erase the virtual machine to start over.", bundle: .module)
         case .newerDataLayout:
-            String(localized: "Its data needs a newer Andarium. Erase the virtual machine to start over with this one.", bundle: .module)
+            String(localized: "Its data needs a newer Hyparium. Erase the virtual machine to start over with this one.", bundle: .module)
         case .mismatch:
             String(localized: "Its files don’t match this app version. Erase the virtual machine to start over.", bundle: .module)
         }

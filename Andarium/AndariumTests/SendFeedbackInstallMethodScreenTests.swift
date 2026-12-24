@@ -96,7 +96,7 @@ struct SendFeedbackInstallMethodScreenTests {
         #expect(sheet.state.canSend, "nothing chosen blocks nothing")
         sheet.sendAnyway()
         let request = try #require(fixture.composer.request)
-        #expect(request.body.contains("\n--\nApp: Andarium "))
+        #expect(request.body.contains("\n--\nApp: Hyparium "))
         #expect(request.body.contains("\nInstalled with: not stated\n"))
         #expect(fixture.stored == nil, "no choice, nothing kept")
         sheet.close()
@@ -266,7 +266,7 @@ struct SendFeedbackInstallMethodScreenTests {
         try #require(drawn, "the picker was not drawn; is ApplicationAccessibilityEnabled on?")
         let found = try #require(picker)
         #expect(found.accessibilityValue == "Not chosen", "it starts on the neutral row: \(String(describing: found.accessibilityValue))")
-        #expect(found.accessibilityHint == "Optional. Choose the tool you installed Andarium with.")
+        #expect(found.accessibilityHint == "Optional. Choose the tool you installed Hyparium with.")
         #expect(found.accessibilityTraits.contains(.button))
         // Near the top fields: after the Problem line, before the Details (read by their prompts).
         let words = nodes(in: controller.view).compactMap(\.accessibilityLabel)

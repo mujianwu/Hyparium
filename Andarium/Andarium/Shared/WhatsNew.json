@@ -62,10 +62,10 @@
         "id": "build-20-fixes",
         "title": "Fixes and improvements",
         "points": [
-          "Andarium is now also in Spanish",
-          "Andarium now follows the screen reader Android used last, not only TalkBack",
+          "Hyparium is now also in Spanish",
+          "Hyparium now follows the screen reader Android used last, not only TalkBack",
           "Text messages you write can now come from more sender names",
-          "Fixed apps and files added just before Andarium closed sometimes being lost",
+          "Fixed apps and files added just before Hyparium closed sometimes being lost",
           "Fixed sound restarting after a short stall",
           "A start that fails for lack of the Increased Memory Limit capability now says so and tells you what to do",
           "With VoiceOver on, Settings now fills the screen"
@@ -90,7 +90,7 @@
       {
         "id": "keep-media-playing",
         "title": "Keep media playing",
-        "text": "Music and podcasts now keep playing after you leave Andarium, with controls on the Lock Screen and in the Dynamic Island. It is the default choice under Background on Home.",
+        "text": "Music and podcasts now keep playing after you leave Hyparium, with controls on the Lock Screen and in the Dynamic Island. It is the default choice under Background on Home.",
         "symbol": "music.note"
       },
       {
@@ -115,7 +115,7 @@
           "Android starts faster",
           "The side keys now fade when idle, and Settings sets how much",
           "When Android asks for the location while Location is off, a notice offers to turn it on",
-          "Home now warns when Andarium was installed without the Increased Memory Limit capability",
+          "Home now warns when Hyparium was installed without the Increased Memory Limit capability",
           "With root on, Home can start Android in safe mode and reinstall the Magisk app",
           "A terminal app on this device can now connect to ADB over network",
           "Fixed Android failing to start on some devices with iOS 26",
@@ -161,7 +161,7 @@
       {
         "id": "voiceover-talkback",
         "title": "VoiceOver and TalkBack",
-        "text": "Andarium now works with VoiceOver. To hear Android’s screen, turn on TalkBack, Android’s screen reader, under Accessibility.",
+        "text": "Hyparium now works with VoiceOver. To hear Android’s screen, turn on TalkBack, Android’s screen reader, under Accessibility.",
         "symbol": "accessibility",
         "place": "sessionSettings"
       },
@@ -182,7 +182,7 @@
       {
         "id": "update-notice",
         "title": "Update notice",
-        "text": "When a newer version of Andarium is out, Home tells you and shows how to update. It checks once a day, and you can turn it off in Info.",
+        "text": "When a newer version of Hyparium is out, Home tells you and shows how to update. It checks once a day, and you can turn it off in Info.",
         "symbol": "arrow.down.app.fill",
         "requirement": {
           "feature": "updateNotice"
@@ -192,7 +192,7 @@
         "id": "build-16-fixes",
         "title": "Fixes and improvements",
         "points": [
-          "Fixed the virtual machine’s Wi-Fi dropping briefly when you return to Andarium",
+          "Fixed the virtual machine’s Wi-Fi dropping briefly when you return to Hyparium",
           "Fixed face scans failing in some apps that use the front camera",
           "Fixed connections hanging after this device moves from Wi-Fi to cellular data",
           "Fixed apps failing to reach servers for a while after the network returns",
@@ -219,7 +219,7 @@
         "points": [
           "Fixed the camera preview freezing after you take a photo",
           "Fixed the camera preview lagging behind in video mode",
-          "A camera recording now ends and is saved when you leave Andarium",
+          "A camera recording now ends and is saved when you leave Hyparium",
           "Fixed the start of a video recording having no sound",
           "Fixed 3D graphics failing to start in apps that run PC programs"
         ],
@@ -285,7 +285,7 @@
       {
         "id": "legacy-apk",
         "title": "Install older Android apps",
-        "text": "Use Install APK to install an app built for a much older version of Android. Andarium warns you first that the app may not work properly.",
+        "text": "Use Install APK to install an app built for a much older version of Android. Hyparium warns you first that the app may not work properly.",
         "symbol": "square.and.arrow.down.fill",
         "place": "sessionSettings"
       },
@@ -294,7 +294,7 @@
         "title": "More fixes",
         "points": [
           "Fixed the virtual machine not starting with more than 4 GiB of RAM",
-          "Fixed Andarium quitting when installing a very large APK",
+          "Fixed Hyparium quitting when installing a very large APK",
           "Fixed the virtual machine’s Wi-Fi not reconnecting after it drops",
           "Fixed a crash when a network connection closes suddenly",
           "Fixed more crashes in 3D games and apps",
@@ -327,7 +327,7 @@
         "title": "Stability fixes",
         "points": [
           "Fixed the virtual machine crashing on many iPhones",
-          "Fixed a crash when returning to Andarium from the background",
+          "Fixed a crash when returning to Hyparium from the background",
           "Fixed crashes in some 3D games and apps",
           "Fixed a crash when using the gyroscope",
           "Fixed high CPU use and heat after a network connection drops",

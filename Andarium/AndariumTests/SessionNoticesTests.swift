@@ -24,7 +24,7 @@ private func makeModel() -> AppModel {
 }
 
 /// The words the session used to show when iOS reported critically low memory.
-private let retiredMemoryWords = ["Memory is critically low", "iOS may close Andarium."]
+private let retiredMemoryWords = ["Memory is critically low", "iOS may close Hyparium."]
 
 /// iOS's memory pressure has no notice in the session, at any level: the
 /// runtime answers it itself and the application hears nothing of it, so the

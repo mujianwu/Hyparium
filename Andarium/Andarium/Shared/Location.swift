@@ -83,7 +83,7 @@ enum LocationWords {
     static func hint(for access: LocationAuthorization, shownOn: Bool) -> String {
         switch access {
         case .denied:
-            String(localized: "Andarium is not allowed to use the location. Turning this on offers to open Settings.")
+            String(localized: "Hyparium is not allowed to use the location. Turning this on offers to open Settings.")
         case .servicesOff:
             String(localized: "Location Services are off on this device. Turning this on explains how to turn them on.")
         case .restricted:
@@ -110,7 +110,7 @@ enum LocationWords {
         case .denied:
             Alert(
                 title: String(localized: "Allow location access"),
-                message: String(localized: "Turn on Location for Andarium in Settings."),
+                message: String(localized: "Turn on Location for Hyparium in Settings."),
                 offersSettings: true)
         case .servicesOff:
             Alert(
@@ -125,7 +125,7 @@ enum LocationWords {
         case .approximate:
             Alert(
                 title: String(localized: "Approximate location"),
-                message: String(localized: "Precise Location is off, so Android sees only your area. Turn it on for Andarium in Settings."),
+                message: String(localized: "Precise Location is off, so Android sees only your area. Turn it on for Hyparium in Settings."),
                 offersSettings: true)
         case .precise, .notDetermined:
             nil

@@ -35,7 +35,7 @@ struct AndroidAppsWordsTests {
         "Android app",
         "In the Shortcuts app",
         "Open Shortcuts",
-        "It opens on Andarium’s page.",
+        "It opens on Hyparium’s page.",
         "Touch and hold “%@”",
         "Its tile has the app’s own icon.",
         "Tap Add to Home Screen",
@@ -43,7 +43,7 @@ struct AndroidAppsWordsTests {
         "Tap the check mark",
         "The icon appears on your Home Screen.",
         "The icon opens “%@”, and starts Android first if needed.",
-        "Opens Andarium’s page in Shortcuts.",
+        "Opens Hyparium’s page in Shortcuts.",
         "New Shortcut",
         "Home Screen",
         "Open Android App",
@@ -51,7 +51,7 @@ struct AndroidAppsWordsTests {
         "App",
         "Opens an app in Android.",
         "Open ${target}",
-        "This isn’t an Android app that Andarium can open.",
+        "This isn’t an Android app that Hyparium can open.",
         "Opening “%@”",
         "It opens as soon as Android has started.",
         "Don’t open",
@@ -70,7 +70,7 @@ struct AndroidAppsWordsTests {
         "Android is still being set up",
         "Finish setting up Android, then open “%@” again.",
         "Can’t open “%@”",
-        "This Android is too old to open apps directly. Update Andarium and try again.",
+        "This Android is too old to open apps directly. Update Hyparium and try again.",
     ]
 
     private func bundle(_ language: String) throws -> Bundle {
@@ -147,7 +147,7 @@ struct AndroidAppsWordsTests {
         // An image without the tool is not helped by another try as it is: the words offer one only after an update.
         let missing = AndroidAppsWords.banner(.toolMissing, app: "Comet Hop")
         #expect(missing.title.contains("Comet Hop"))
-        #expect(missing.text.contains("Update Andarium and try again"))
+        #expect(missing.text.contains("Update Hyparium and try again"))
         #expect(!AppOpenFailure.toolMissing.canRetry)
     }
 }

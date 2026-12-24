@@ -244,7 +244,7 @@ struct AndroidOperationTests {
         #expect(AdbFailure(.notAnswering, activity: .installApp).message
             == "The virtual machine isn\u{2019}t answering yet. Try again once it has started.")
         #expect(AdbFailure(.keyRejected, activity: .bugReport).message
-            == "Android didn\u{2019}t accept Andarium\u{2019}s key. Restart Android and try again.")
+            == "Android didn\u{2019}t accept Hyparium\u{2019}s key. Restart Android and try again.")
         #expect(AdbFailure(.guestGone, activity: .installApp).message
             == "The connection to Android was reset. Try again.")
         #expect(AdbFailure(.streamClosed, activity: .bugReport).message

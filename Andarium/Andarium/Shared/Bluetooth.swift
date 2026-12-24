@@ -100,7 +100,7 @@ enum BluetoothWords {
     static func hint(for access: BluetoothAccess) -> String {
         switch access {
         case .denied:
-            String(localized: "Andarium is not allowed to use Bluetooth. Turning this on offers to open Settings.")
+            String(localized: "Hyparium is not allowed to use Bluetooth. Turning this on offers to open Settings.")
         case .restricted:
             String(localized: "Bluetooth is restricted on this device. Turning this on explains why.")
         case .unavailable, .notDetermined, .allowed:
@@ -125,7 +125,7 @@ enum BluetoothWords {
                 title: String(localized: "Allow Bluetooth access"),
                 message: String(
                     localized:
-                        "iOS is not allowing Andarium to use Bluetooth. Turn on Bluetooth for Andarium in Settings, then come back to use it."
+                        "iOS is not allowing Hyparium to use Bluetooth. Turn on Bluetooth for Hyparium in Settings, then come back to use it."
                 ),
                 offersSettings: true)
         case .restricted:
@@ -133,7 +133,7 @@ enum BluetoothWords {
                 title: String(localized: "Bluetooth is restricted"),
                 message: String(
                     localized:
-                        "This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Andarium cannot share it."
+                        "This device\u{2019}s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Hyparium cannot share it."
                 ),
                 offersSettings: false)
         case .unavailable, .notDetermined, .allowed:

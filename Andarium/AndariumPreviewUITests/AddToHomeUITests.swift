@@ -319,7 +319,7 @@ final class AddToHomeUITests: XCTestCase {
         // An Android without the tool: the short title, the approved text, no Try again.
         app = launch("add-home-banner-tool")
         XCTAssertTrue(app.staticTexts["Can\u{2019}t open \u{201C}Comet Hop\u{201D}"].waitForExistence(timeout: 20))
-        XCTAssertTrue(app.staticTexts["This Android is too old to open apps directly. Update Andarium and try again."].exists)
+        XCTAssertTrue(app.staticTexts["This Android is too old to open apps directly. Update Hyparium and try again."].exists)
         XCTAssertFalse(app.buttons["Try again"].exists, "an Android without the tool has no Try again")
     }
 

@@ -889,9 +889,9 @@ struct MemoryPolicyTests {
     @Test func theMemoryWarningNamesTheSizesAndWhatHappens() {
         let home = MemoryWarning.explanation(safeMiB: 1536)
         #expect(home.contains("1.5 GiB") && !home.contains("2 GiB"))
-        #expect(home.contains("Andarium") && home.contains("Edit"))
+        #expect(home.contains("Hyparium") && home.contains("Edit"))
         let note = MemoryWarning.note(safeMiB: 1536)
-        #expect(note == "iOS is likely to close Andarium above 1.5 GiB.")
+        #expect(note == "iOS is likely to close Hyparium above 1.5 GiB.")
     }
 
     @Test func aStoredSizeIsTakenWithinTheBoundOnLoad() {

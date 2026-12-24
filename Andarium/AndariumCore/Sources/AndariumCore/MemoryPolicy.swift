@@ -356,13 +356,13 @@ public enum MemoryWarning {
     /// Home's notice: the size that is safer, and where to lower it.
     public static func explanation(safeMiB: Int) -> String {
         String(
-            localized: "iOS may close Andarium. Lower memory to \(Formats.size(mib: safeMiB)) or less with Edit under Virtual machine.",
+            localized: "iOS may close Hyparium. Lower memory to \(Formats.size(mib: safeMiB)) or less with Edit under Virtual machine.",
             bundle: .module)
     }
 
     /// The line beneath the memory picker.
     public static func note(safeMiB: Int) -> String {
-        String(localized: "iOS is likely to close Andarium above \(Formats.size(mib: safeMiB)).", bundle: .module)
+        String(localized: "iOS is likely to close Hyparium above \(Formats.size(mib: safeMiB)).", bundle: .module)
     }
 }
 

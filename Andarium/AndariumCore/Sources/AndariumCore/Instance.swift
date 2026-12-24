@@ -110,7 +110,7 @@ public struct ReleaseIdentity: Equatable, Sendable {
             let standard = integer(capacity["default"]),
             let maximum = integer(capacity["maximum"])
         else {
-            throw InstanceError.release("This copy of Andarium carries a system release without a usable identity.")
+            throw InstanceError.release("This copy of Hyparium carries a system release without a usable identity.")
         }
         self.init(
             releaseID: id, buildFingerprint: fingerprint, buildNumber: buildNumber, securityPatch: patch,
@@ -335,7 +335,7 @@ extension InstanceState: Codable {
         guard schema == 1 && keyStore == nil || schema == 2 && proof == true && keyStore == nil
             || schema == 3 && keyStore != nil
         else {
-            throw InstanceError.state("This virtual machine's instance.json is of a schema Andarium does not know.")
+            throw InstanceError.state("This virtual machine's instance.json is of a schema Hyparium does not know.")
         }
         let build = try values.decode(String.self, forKey: .buildIncremental)
         guard build.range(of: "^[1-9][0-9]{0,9}$", options: .regularExpression) != nil else {
@@ -825,7 +825,7 @@ public struct InstanceFiles: Sendable {
         }
         if action == .migrate {
             // No data layout other than 1 exists, so there is no migration.
-            throw InstanceError.refused("This system needs a newer data layout than Andarium can migrate to; erase the virtual machine.")
+            throw InstanceError.refused("This system needs a newer data layout than Hyparium can migrate to; erase the virtual machine.")
         }
         let name = Self.snapshotPrefix + release.releaseID
         try Self.clone(data, to: directory.appendingPathComponent(name))

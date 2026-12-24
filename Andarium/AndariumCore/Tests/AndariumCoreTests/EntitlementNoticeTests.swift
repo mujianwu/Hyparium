@@ -33,7 +33,7 @@ private enum Say {
         switch notice {
         case .increasedMemoryLimit:
             resource(
-                "Android gets less memory, and iOS may close Andarium more often. A free Apple Account can keep this capability.",
+                "Android gets less memory, and iOS may close Hyparium more often. A free Apple Account can keep this capability.",
                 in: language)
         case .extendedVirtualAddressing:
             resource(
@@ -45,10 +45,10 @@ private enum Say {
     static func refusalText(canLowerMemory: Bool, in language: String) -> String {
         canLowerMemory
             ? resource(
-                "The virtual machine couldn’t get \("2.5 GiB") of memory. See How to fix to install Andarium again with this capability. Or close Andarium in the App Switcher, reopen it and lower memory with Edit under Virtual machine.",
+                "The virtual machine couldn’t get \("2.5 GiB") of memory. See How to fix to install Hyparium again with this capability. Or close Hyparium in the App Switcher, reopen it and lower memory with Edit under Virtual machine.",
                 in: language)
             : resource(
-                "The virtual machine couldn’t get enough memory to start. See How to fix to install Andarium again with this capability.",
+                "The virtual machine couldn’t get enough memory to start. See How to fix to install Hyparium again with this capability.",
                 in: language)
     }
 
@@ -91,7 +91,7 @@ struct EntitlementNoticeTests {
         }
         #expect(
             EntitlementNotice.increasedMemoryLimit.text
-                == "Android gets less memory, and iOS may close Andarium more often. A free Apple Account can keep this capability.")
+                == "Android gets less memory, and iOS may close Hyparium more often. A free Apple Account can keep this capability.")
         #expect(
             EntitlementNotice.extendedVirtualAddressing.text
                 == "This device has no room for the virtual machine without it. Enabling it needs a paid Apple Developer account.")
@@ -261,7 +261,7 @@ struct RefusedStartNoticeTests {
         #expect(notice.refusalText(refusedMiB: 2560, canLowerMemory: true).contains("lower memory with Edit under Virtual machine"))
         let none = notice.refusalText(refusedMiB: 0, canLowerMemory: false)
         #expect(!none.contains("GiB") && !none.contains("MiB") && !none.contains("lower"))
-        #expect(none == "The virtual machine couldn’t get enough memory to start. See How to fix to install Andarium again with this capability.")
+        #expect(none == "The virtual machine couldn’t get enough memory to start. See How to fix to install Hyparium again with this capability.")
     }
 
     /// The failure screen's report says which capability the copy lacks where it is the cause, in Apple's

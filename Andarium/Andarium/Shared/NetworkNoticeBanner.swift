@@ -10,9 +10,9 @@ import SwiftUI
 enum NetworkWords {
     static let settingsLabel = String(
         localized: "Open Settings",
-        comment: "A button that opens Andarium's page in the iOS Settings app.")
+        comment: "A button that opens Hyparium's page in the iOS Settings app.")
     static let settingsHint = String(
-        localized: "Opens Andarium\u{2019}s page in Settings.",
+        localized: "Opens Hyparium\u{2019}s page in Settings.",
         comment: "VoiceOver hint of the network notice's Open Settings button.")
     static let dismissLabel = String(
         localized: "Dismiss", comment: "A button that closes a notice; VoiceOver reads it too.")
@@ -23,12 +23,12 @@ enum NetworkWords {
         switch denial {
         case .cellular:
             String(
-                localized: "Cellular data is off for Andarium",
-                comment: "Title of the notice shown when iOS blocks Andarium's cellular data. Cellular Data is iOS's own name of the setting.")
+                localized: "Cellular data is off for Hyparium",
+                comment: "Title of the notice shown when iOS blocks Hyparium's cellular data. Cellular Data is iOS's own name of the setting.")
         case .wifi:
             String(
-                localized: "\(wifiName) is off for Andarium",
-                comment: "Title of the notice shown when iOS blocks Andarium's Wi-Fi. The argument is the name Wi-Fi, written with a non-breaking hyphen.")
+                localized: "\(wifiName) is off for Hyparium",
+                comment: "Title of the notice shown when iOS blocks Hyparium's Wi-Fi. The argument is the name Wi-Fi, written with a non-breaking hyphen.")
         }
     }
 
@@ -37,12 +37,12 @@ enum NetworkWords {
         switch denial {
         case .cellular:
             String(
-                localized: "Android is offline. Turn on Cellular Data for Andarium in Settings.",
-                comment: "Text of the notice shown when iOS blocks Andarium's cellular data. Cellular Data is the name of the switch under Andarium in the iOS Settings app.")
+                localized: "Android is offline. Turn on Cellular Data for Hyparium in Settings.",
+                comment: "Text of the notice shown when iOS blocks Hyparium's cellular data. Cellular Data is the name of the switch under Hyparium in the iOS Settings app.")
         case .wifi:
             String(
-                localized: "Android is offline. Allow wireless data for Andarium in Settings.",
-                comment: "Text of the notice shown when iOS blocks Andarium's Wi-Fi. Wireless Data is the name of the setting under Andarium in the iOS Settings app.")
+                localized: "Android is offline. Allow wireless data for Hyparium in Settings.",
+                comment: "Text of the notice shown when iOS blocks Hyparium's Wi-Fi. Wireless Data is the name of the setting under Hyparium in the iOS Settings app.")
         }
     }
 

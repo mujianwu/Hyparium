@@ -143,19 +143,19 @@
         }
       }
     },
-    "Stats now shows whether Android runs on JIT. If you turned JIT on but it is not ready, Andarium asks before it starts without JIT." : {
+    "Stats now shows whether Android runs on JIT. If you turned JIT on but it is not ready, Hyparium asks before it starts without JIT." : {
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعرض «الإحصائيات» الآن ما إذا كان Android يعمل باستخدام JIT. وإذا تم تشغيل JIT ولم يكن جاهزًا بعد، يسأل Andarium قبل البدء من دون JIT."
+            "value" : "تعرض «الإحصائيات» الآن ما إذا كان Android يعمل باستخدام JIT. وإذا تم تشغيل JIT ولم يكن جاهزًا بعد، يسأل Hyparium قبل البدء من دون JIT."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estadísticas ahora indica si Android se ejecuta con JIT. Si has activado JIT pero aún no está listo, Andarium pregunta antes de iniciar sin JIT."
+            "value" : "Estadísticas ahora indica si Android se ejecuta con JIT. Si has activado JIT pero aún no está listo, Hyparium pregunta antes de iniciar sin JIT."
           }
         },
         "ja" : {
@@ -167,13 +167,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“统计信息”现在会显示Android是否在使用JIT。如果你开启了JIT但它尚未就绪，Andarium会在不使用JIT启动前先询问。"
+            "value" : "“统计信息”现在会显示Android是否在使用JIT。如果你开启了JIT但它尚未就绪，Hyparium会在不使用JIT启动前先询问。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「統計資料」現在會顯示Android是否使用JIT。如果你開啟了JIT但它尚未就緒，Andarium會在不使用JIT啟動前先詢問。"
+            "value" : "「統計資料」現在會顯示Android是否使用JIT。如果你開啟了JIT但它尚未就緒，Hyparium會在不使用JIT啟動前先詢問。"
           }
         }
       }

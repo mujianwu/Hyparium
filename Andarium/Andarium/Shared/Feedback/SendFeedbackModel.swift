@@ -726,7 +726,7 @@ final class SendFeedbackModel {
             mailedInformation = nil
             fail(
                 String(localized: "Mail not opened", table: "Feedback"),
-                String(localized: "Andarium couldn\u{2019}t open the mail composer.", table: "Feedback"))
+                String(localized: "Hyparium couldn\u{2019}t open the mail composer.", table: "Feedback"))
         }
     }
 

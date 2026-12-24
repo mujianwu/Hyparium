@@ -171,7 +171,7 @@ final class FileTransfer: Identifiable {
 @Observable
 final class FileBrowserModel {
     /// What a transfer's files say when iOS stopped the guest under it.
-    static let leftForegroundReason = String(localized: "Stopped when Andarium left the foreground.")
+    static let leftForegroundReason = String(localized: "Stopped when Hyparium left the foreground.")
 
     @ObservationIgnored let backend: any GuestFilesBackend
     /// Whether the guest can be browsed now (its storage is up). Nothing is
@@ -521,7 +521,7 @@ final class FileBrowserModel {
                 if transfer.directory == nil { transfer.directory = try GuestFileStaging.makeTransferDirectory() }
             } catch {
                 for index in indices {
-                    transfer.items[index].state = .failed(String(localized: "Andarium couldn\u{2019}t make room for the copy."))
+                    transfer.items[index].state = .failed(String(localized: "Hyparium couldn\u{2019}t make room for the copy."))
                 }
                 self.exportEnded(transfer, rerun: again)
                 return

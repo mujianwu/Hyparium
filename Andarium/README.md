@@ -1,4 +1,19 @@
-# Andarium
+# Hyparium
+
+This fork builds **Hyparium.app** (`com.mujianwu.hyparium`) and
+**HypariumPreview.app**. Open `Andarium.xcodeproj` and choose the
+`Andarium` or `AndariumPreview` scheme. The project, target, Swift module,
+package, launch variables and guest storage formats retain their upstream
+names. The new app has its own sandbox. It does not import disks from
+Andarium or Kernarium. The image in `.build/andarium-system` still determines
+which guest ships in a build.
+
+All configurations use [Hyparium.icon](Andarium/Shared/Hyparium.icon).
+Its two floating plates and three rings are mirrored by
+[StackMark](Andarium/Shared/StackMark.swift). The accent and notice text
+use light and dark variants from the shared asset catalog.
+
+## Upstream architecture
 
 Andarium is the iOS application that runs one Android (LineageOS 24, Android
 17) guest at a time on the Darwin runtime. Android ships inside the app; the
@@ -149,12 +164,12 @@ startup). JIT policy and UI live in the app target (`Shared/Jit.swift`,
 `Live/JitDebugger.swift`), not `AndariumCore`.
 
 Release is used by Archive (`xcodebuild -project Andarium/Andarium.xcodeproj
--scheme Andarium archive`, app icon `DuskJade`).
+-scheme Andarium archive`, app icon `Hyparium`).
 
 AltStore, for the AltStore PAL marketplace, is archived by the
 `AndariumAltStore` scheme. `Config/AltStore.xcconfig` includes Release and
 differs in these ways only: the bundle identifier is Release's with `.pal`
-appended, the app icon is `DuskEmber`, the `ALTSTORE` and `NO_JIT` conditions
+appended, the `ALTSTORE` and `NO_JIT` conditions
 leave out `JitDebugger`, the StikDebug link, every JIT surface of the app
 (Home's row and card, the boot question, the Stats tag) and the `stikdebug`
 scheme of `Info.plist`, the files that hold the JIT's words (`JIT.xcstrings`,

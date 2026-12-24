@@ -275,37 +275,37 @@
         }
       }
     },
-    "%@ is off for Andarium" : {
-      "comment" : "Title of the notice shown when iOS blocks Andarium's Wi-Fi. The argument is the name Wi-Fi, written with a non-breaking hyphen.",
+    "%@ is off for Hyparium" : {
+      "comment" : "Title of the notice shown when iOS blocks Hyparium's Wi-Fi. The argument is the name Wi-Fi, written with a non-breaking hyphen.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏⁨%@⁩ متوقف لـ Andarium"
+            "value" : "‏⁨%@⁩ متوقف لـ Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ está desactivado para Andarium"
+            "value" : "%@ está desactivado para Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumの%@がオフです"
+            "value" : "Hypariumの%@がオフです"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已为Andarium关闭%@"
+            "value" : "已为Hyparium关闭%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已關閉Andarium的%@"
+            "value" : "已關閉Hyparium的%@"
           }
         }
       }
@@ -2631,36 +2631,36 @@
         }
       }
     },
-    "A snapshot restore did not finish, and Andarium cannot read which one." : {
+    "A snapshot restore did not finish, and Hyparium cannot read which one." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم تكتمل استعادة لقطة، ولا يستطيع Andarium معرفة أي لقطة هي."
+            "value" : "لم تكتمل استعادة لقطة، ولا يستطيع Hyparium معرفة أي لقطة هي."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La restauración quedó incompleta y Andarium no puede identificar la instantánea."
+            "value" : "La restauración quedó incompleta y Hyparium no puede identificar la instantánea."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "スナップショットの復元が完了しておらず、Andariumはどのスナップショットか読み取れません。"
+            "value" : "スナップショットの復元が完了しておらず、Hypariumはどのスナップショットか読み取れません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "快照恢复未完成，且Andarium无法读取是哪一个快照。"
+            "value" : "快照恢复未完成，且Hyparium无法读取是哪一个快照。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "快照回復未完成，且Andarium無法讀取是哪一個快照。"
+            "value" : "快照回復未完成，且Hyparium無法讀取是哪一個快照。"
           }
         }
       }
@@ -3450,37 +3450,37 @@
         }
       }
     },
-    "Already chosen for the next start. Close and reopen Andarium." : {
+    "Already chosen for the next start. Close and reopen Hyparium." : {
       "comment" : "The text of the card on Home after an icon of another profile's app was opened, once that profile is chosen already; the title above it names the app and the profile. It has no button, so it says what is left to do.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تم اختيارها بالفعل للبدء التالي. يلزم إغلاق Andarium ثم فتحه من جديد."
+            "value" : "تم اختيارها بالفعل للبدء التالي. يلزم إغلاق Hyparium ثم فتحه من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ya está elegido para el próximo inicio. Cierra y vuelve a abrir Andarium."
+            "value" : "Ya está elegido para el próximo inicio. Cierra y vuelve a abrir Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "次回の起動用に選択済みです。Andariumを閉じてから開き直してください。"
+            "value" : "次回の起動用に選択済みです。Hypariumを閉じてから開き直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已选为下次启动项。请关闭并重新打开Andarium。"
+            "value" : "已选为下次启动项。请关闭并重新打开Hyparium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已選為下次啟動項目。請關閉並重新打開Andarium。"
+            "value" : "已選為下次啟動項目。請關閉並重新打開Hyparium。"
           }
         }
       }
@@ -3554,345 +3554,345 @@
         }
       }
     },
-    "Andarium" : {
+    "Hyparium" : {
       "comment" : "The name of the app.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium"
+            "value" : "Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium"
+            "value" : "Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium"
+            "value" : "Hyparium"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium"
+            "value" : "Hyparium"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium"
+            "value" : "Hyparium"
           }
         }
       }
     },
-    "Andarium can’t use the location" : {
-      "comment" : "Title of the notice shown when Android asks for the location and iOS does not allow Andarium to use it.",
+    "Hyparium can’t use the location" : {
+      "comment" : "Title of the notice shown when Android asks for the location and iOS does not allow Hyparium to use it.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يمكن لـ Andarium استخدام الموقع"
+            "value" : "لا يمكن لـ Hyparium استخدام الموقع"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no puede utilizar la ubicación"
+            "value" : "Hyparium no puede utilizar la ubicación"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumは位置情報を使用できません"
+            "value" : "Hypariumは位置情報を使用できません"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium无法使用位置"
+            "value" : "Hyparium无法使用位置"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium無法使用位置"
+            "value" : "Hyparium無法使用位置"
           }
         }
       }
     },
-    "Andarium contains machine code translated from the libraries of the Android system it runs, so that those libraries start and run faster. The translated code is derived from the original libraries and stays under their licences: Apache License 2.0 for the Android Open Source Project and LineageOS, and the BSD, MIT, zlib and other licences of the libraries they include. Every notice that applies to a translated library is listed under Translated system libraries." : {
+    "Hyparium contains machine code translated from the libraries of the Android system it runs, so that those libraries start and run faster. The translated code is derived from the original libraries and stays under their licences: Apache License 2.0 for the Android Open Source Project and LineageOS, and the BSD, MIT, zlib and other licences of the libraries they include. Every notice that applies to a translated library is listed under Translated system libraries." : {
       "comment" : "Paragraph on the Android Open Source Project page of Acknowledgements about the translated system libraries. The last words are the title of the row below it, Translated system libraries.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتضمن Andarium شيفرة بلغة الآلة مترجمة من مكتبات نظام Android الذي يشغّله، لتبدأ هذه المكتبات وتعمل بسرعة أكبر. تُشتق الشيفرة المترجمة من المكتبات الأصلية وتبقى خاضعة لتراخيصها: Apache License 2.0 لمشروعي Android Open Source Project وLineageOS، وتراخيص BSD وMIT وzlib وغيرها للمكتبات المضمّنة فيهما. تُدرج كل الإشعارات الخاصة بأي مكتبة مترجمة ضمن «مكتبات النظام المترجمة»."
+            "value" : "يتضمن Hyparium شيفرة بلغة الآلة مترجمة من مكتبات نظام Android الذي يشغّله، لتبدأ هذه المكتبات وتعمل بسرعة أكبر. تُشتق الشيفرة المترجمة من المكتبات الأصلية وتبقى خاضعة لتراخيصها: Apache License 2.0 لمشروعي Android Open Source Project وLineageOS، وتراخيص BSD وMIT وzlib وغيرها للمكتبات المضمّنة فيهما. تُدرج كل الإشعارات الخاصة بأي مكتبة مترجمة ضمن «مكتبات النظام المترجمة»."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium incluye código máquina traducido a partir de las bibliotecas del sistema Android que ejecuta, para que se inicien y funcionen más rápido. El código traducido deriva de las bibliotecas originales y permanece bajo sus licencias: Apache License 2.0 para Android Open Source Project y LineageOS, y las licencias BSD, MIT, zlib y otras de las bibliotecas que incluyen. Todos los avisos que se aplican a una biblioteca traducida figuran en Bibliotecas del sistema traducidas."
+            "value" : "Hyparium incluye código máquina traducido a partir de las bibliotecas del sistema Android que ejecuta, para que se inicien y funcionen más rápido. El código traducido deriva de las bibliotecas originales y permanece bajo sus licencias: Apache License 2.0 para Android Open Source Project y LineageOS, y las licencias BSD, MIT, zlib y otras de las bibliotecas que incluyen. Todos los avisos que se aplican a una biblioteca traducida figuran en Bibliotecas del sistema traducidas."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumには、実行するAndroidシステムのライブラリから変換されたマシンコードが含まれており、それらのライブラリがより速く起動・動作するようになっています。変換されたコードは元のライブラリから派生したもので、元のライセンスが引き続き適用されます。Android Open Source ProjectとLineageOSにはApache License 2.0、それらに含まれるライブラリにはBSD、MIT、zlib、およびその他のライセンスが適用されます。変換された各ライブラリに適用されるすべての告知は、“変換されたシステムライブラリ”に記載されています。"
+            "value" : "Hypariumには、実行するAndroidシステムのライブラリから変換されたマシンコードが含まれており、それらのライブラリがより速く起動・動作するようになっています。変換されたコードは元のライブラリから派生したもので、元のライセンスが引き続き適用されます。Android Open Source ProjectとLineageOSにはApache License 2.0、それらに含まれるライブラリにはBSD、MIT、zlib、およびその他のライセンスが適用されます。変換された各ライブラリに適用されるすべての告知は、“変換されたシステムライブラリ”に記載されています。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium包含由其所运行的Android系统的库转译而成的机器码，使这些库启动更快、运行更快。转译后的代码衍生自原始库，仍受其许可证约束：Android Open Source Project和LineageOS采用Apache License 2.0，它们所含的库采用BSD、MIT、zlib及其他许可证。适用于每个转译后的库的所有声明均列于“转译的系统库”之下。"
+            "value" : "Hyparium包含由其所运行的Android系统的库转译而成的机器码，使这些库启动更快、运行更快。转译后的代码衍生自原始库，仍受其许可证约束：Android Open Source Project和LineageOS采用Apache License 2.0，它们所含的库采用BSD、MIT、zlib及其他许可证。适用于每个转译后的库的所有声明均列于“转译的系统库”之下。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium包含由其所執行之Android系統的程式庫轉譯而成的機器碼，使這些程式庫啟動更快、執行更快。轉譯後的程式碼衍生自原始程式庫，仍受其授權約束：Android Open Source Project和LineageOS採用Apache License 2.0，它們所含的程式庫則採用BSD、MIT、zlib及其他授權。適用於每個轉譯後的程式庫的所有聲明，皆列於「轉譯的系統程式庫」之下。"
+            "value" : "Hyparium包含由其所執行之Android系統的程式庫轉譯而成的機器碼，使這些程式庫啟動更快、執行更快。轉譯後的程式碼衍生自原始程式庫，仍受其授權約束：Android Open Source Project和LineageOS採用Apache License 2.0，它們所含的程式庫則採用BSD、MIT、zlib及其他授權。適用於每個轉譯後的程式庫的所有聲明，皆列於「轉譯的系統程式庫」之下。"
           }
         }
       }
     },
-    "Andarium couldn’t make room for the copy." : {
+    "Hyparium couldn’t make room for the copy." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على Andarium توفير مساحة للنسخة."
+            "value" : "تعذر على Hyparium توفير مساحة للنسخة."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no pudo liberar espacio para la copia."
+            "value" : "Hyparium no pudo liberar espacio para la copia."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumはコピー用の空き領域を確保できませんでした。"
+            "value" : "Hypariumはコピー用の空き領域を確保できませんでした。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium无法为副本腾出空间。"
+            "value" : "Hyparium无法为副本腾出空间。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium無法為拷貝騰出空間。"
+            "value" : "Hyparium無法為拷貝騰出空間。"
           }
         }
       }
     },
-    "Andarium couldn’t take the file from Files." : {
+    "Hyparium couldn’t take the file from Files." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على Andarium الحصول على الملف من تطبيق الملفات."
+            "value" : "تعذر على Hyparium الحصول على الملف من تطبيق الملفات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no pudo tomar el archivo de Archivos."
+            "value" : "Hyparium no pudo tomar el archivo de Archivos."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumは“ファイル”からそのファイルを取得できませんでした。"
+            "value" : "Hypariumは“ファイル”からそのファイルを取得できませんでした。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium无法从“文件”取得该文件。"
+            "value" : "Hyparium无法从“文件”取得该文件。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium無法從「檔案」取得該檔案。"
+            "value" : "Hyparium無法從「檔案」取得該檔案。"
           }
         }
       }
     },
-    "Andarium is incomplete" : {
+    "Hyparium is incomplete" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Andarium غير مكتمل"
+            "value" : "‏Hyparium غير مكتمل"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Faltan componentes de Andarium"
+            "value" : "Faltan componentes de Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumが不完全です"
+            "value" : "Hypariumが不完全です"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium不完整"
+            "value" : "Hyparium不完整"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium不完整"
+            "value" : "Hyparium不完整"
           }
         }
       }
     },
-    "Andarium is not allowed to use Bluetooth. Turning this on offers to open Settings." : {
+    "Hyparium is not allowed to use Bluetooth. Turning this on offers to open Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يُسمح لـ Andarium باستخدام Bluetooth. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
+            "value" : "لا يُسمح لـ Hyparium باستخدام Bluetooth. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no tiene permiso para usar Bluetooth. Al activar esta opción, puedes abrir Ajustes."
+            "value" : "Hyparium no tiene permiso para usar Bluetooth. Al activar esta opción, puedes abrir Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AndariumはBluetoothの使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
+            "value" : "HypariumはBluetoothの使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未获准使用蓝牙。打开此开关会提示你前往“设置”。"
+            "value" : "Hyparium未获准使用蓝牙。打开此开关会提示你前往“设置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未獲允許使用藍牙。開啟此開關會提示你前往「設定」。"
+            "value" : "Hyparium未獲允許使用藍牙。開啟此開關會提示你前往「設定」。"
           }
         }
       }
     },
-    "Andarium is not allowed to use the camera. Turning this on offers to open Settings." : {
+    "Hyparium is not allowed to use the camera. Turning this on offers to open Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يُسمح لـ Andarium باستخدام الكاميرا. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
+            "value" : "لا يُسمح لـ Hyparium باستخدام الكاميرا. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no tiene permiso para usar la cámara. Al activar esta opción, puedes abrir Ajustes."
+            "value" : "Hyparium no tiene permiso para usar la cámara. Al activar esta opción, puedes abrir Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumはカメラの使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
+            "value" : "Hypariumはカメラの使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未获准使用相机。打开此开关会提示你前往“设置”。"
+            "value" : "Hyparium未获准使用相机。打开此开关会提示你前往“设置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未獲允許使用相機。開啟此開關會提示你前往「設定」。"
+            "value" : "Hyparium未獲允許使用相機。開啟此開關會提示你前往「設定」。"
           }
         }
       }
     },
-    "Andarium is not allowed to use the location. Turning this on offers to open Settings." : {
+    "Hyparium is not allowed to use the location. Turning this on offers to open Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يُسمح لـ Andarium باستخدام الموقع. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
+            "value" : "لا يُسمح لـ Hyparium باستخدام الموقع. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no tiene permiso para acceder a la ubicación. Al activar esta opción, puedes abrir Ajustes."
+            "value" : "Hyparium no tiene permiso para acceder a la ubicación. Al activar esta opción, puedes abrir Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumは位置情報の使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
+            "value" : "Hypariumは位置情報の使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未获准使用位置。打开此开关会提示你前往“设置”。"
+            "value" : "Hyparium未获准使用位置。打开此开关会提示你前往“设置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未獲允許使用位置。開啟此開關會提示你前往「設定」。"
+            "value" : "Hyparium未獲允許使用位置。開啟此開關會提示你前往「設定」。"
           }
         }
       }
     },
-    "Andarium is not allowed to use the microphone. Turning this on offers to open Settings." : {
+    "Hyparium is not allowed to use the microphone. Turning this on offers to open Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يُسمح لـ Andarium باستخدام الميكروفون. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
+            "value" : "لا يُسمح لـ Hyparium باستخدام الميكروفون. عند تشغيل هذا الخيار، سيُعرض عليك فتح الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium no tiene permiso para usar el micrófono. Al activar esta opción, puedes abrir Ajustes."
+            "value" : "Hyparium no tiene permiso para usar el micrófono. Al activar esta opción, puedes abrir Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumはマイクの使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
+            "value" : "Hypariumはマイクの使用を許可されていません。オンにすると“設定”を開くよう案内されます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未获准使用麦克风。打开此开关会提示你前往“设置”。"
+            "value" : "Hyparium未获准使用麦克风。打开此开关会提示你前往“设置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium未獲允許使用麥克風。開啟此開關會提示你前往「設定」。"
+            "value" : "Hyparium未獲允許使用麥克風。開啟此開關會提示你前往「設定」。"
           }
         }
       }
@@ -4033,37 +4033,37 @@
         }
       }
     },
-    "Android asked for it. Allow Location for Andarium in Settings." : {
-      "comment" : "Detail of the notice shown when iOS does not allow Andarium the location. Settings is the iOS Settings app; Location is the name of the setting under Andarium there.",
+    "Android asked for it. Allow Location for Hyparium in Settings." : {
+      "comment" : "Detail of the notice shown when iOS does not allow Hyparium the location. Settings is the iOS Settings app; Location is the name of the setting under Hyparium there.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "طلب Android الموقع. السماح بالوصول إلى الموقع لـ Andarium من الإعدادات."
+            "value" : "طلب Android الموقع. السماح بالوصول إلى الموقع لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android solicitó tu ubicación. Concede a Andarium acceso a la ubicación en Ajustes."
+            "value" : "Android solicitó tu ubicación. Concede a Hyparium acceso a la ubicación en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidが位置情報を要求しました。“設定”でAndariumの“位置情報”を許可してください。"
+            "value" : "Androidが位置情報を要求しました。“設定”でHypariumの“位置情報”を許可してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android请求了位置。请在“设置”中允许Andarium使用“位置”。"
+            "value" : "Android请求了位置。请在“设置”中允许Hyparium使用“位置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android要求取得位置。請在「設定」中允許Andarium使用「位置」。"
+            "value" : "Android要求取得位置。請在「設定」中允許Hyparium使用「位置」。"
           }
         }
       }
@@ -4274,36 +4274,36 @@
         }
       }
     },
-    "Android didn’t accept Andarium’s key. Restart Android and try again." : {
+    "Android didn’t accept Hyparium’s key. Restart Android and try again." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لم يقبل Android مفتاح Andarium. يُرجى إعادة تشغيل Android ثم إعادة المحاولة."
+            "value" : "لم يقبل Android مفتاح Hyparium. يُرجى إعادة تشغيل Android ثم إعادة المحاولة."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android no aceptó la clave de Andarium. Reinicia Android e inténtalo de nuevo."
+            "value" : "Android no aceptó la clave de Hyparium. Reinicia Android e inténtalo de nuevo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AndroidがAndariumのキーを受け付けませんでした。Androidを再起動してからお試しください。"
+            "value" : "AndroidがHypariumのキーを受け付けませんでした。Androidを再起動してからお試しください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android未接受Andarium的密钥。请重启Android后重试。"
+            "value" : "Android未接受Hyparium的密钥。请重启Android后重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android未接受Andarium的密鑰。請重新啟動Android後再試一次。"
+            "value" : "Android未接受Hyparium的密鑰。請重新啟動Android後再試一次。"
           }
         }
       }
@@ -4478,72 +4478,72 @@
         }
       }
     },
-    "Android is offline. Allow wireless data for Andarium in Settings." : {
-      "comment" : "Text of the notice shown when iOS blocks Andarium's Wi-Fi. Wireless Data is the name of the setting under Andarium in the iOS Settings app.",
+    "Android is offline. Allow wireless data for Hyparium in Settings." : {
+      "comment" : "Text of the notice shown when iOS blocks Hyparium's Wi-Fi. Wireless Data is the name of the setting under Hyparium in the iOS Settings app.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Android غير متصل بالإنترنت. السماح بالبيانات اللاسلكية لـ Andarium من الإعدادات."
+            "value" : "‏Android غير متصل بالإنترنت. السماح بالبيانات اللاسلكية لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android no tiene conexión. Permite el uso de datos inalámbricos para Andarium en Ajustes."
+            "value" : "Android no tiene conexión. Permite el uso de datos inalámbricos para Hyparium en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidはオフラインです。“設定”でAndariumにワイヤレスデータの使用を許可してください。"
+            "value" : "Androidはオフラインです。“設定”でHypariumにワイヤレスデータの使用を許可してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android无法联网。请在“设置”中允许Andarium使用无线数据。"
+            "value" : "Android无法联网。请在“设置”中允许Hyparium使用无线数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android無法連線。請在「設定」中允許Andarium使用無線數據。"
+            "value" : "Android無法連線。請在「設定」中允許Hyparium使用無線數據。"
           }
         }
       }
     },
-    "Android is offline. Turn on Cellular Data for Andarium in Settings." : {
-      "comment" : "Text of the notice shown when iOS blocks Andarium's cellular data. Cellular Data is the name of the switch under Andarium in the iOS Settings app.",
+    "Android is offline. Turn on Cellular Data for Hyparium in Settings." : {
+      "comment" : "Text of the notice shown when iOS blocks Hyparium's cellular data. Cellular Data is the name of the switch under Hyparium in the iOS Settings app.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Android غير متصل بالإنترنت. تشغيل البيانات الخلوية لـ Andarium من الإعدادات."
+            "value" : "‏Android غير متصل بالإنترنت. تشغيل البيانات الخلوية لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android no tiene conexión. Activa los datos móviles para Andarium en Ajustes."
+            "value" : "Android no tiene conexión. Activa los datos móviles para Hyparium en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Androidはオフラインです。“設定”でAndariumの“モバイルデータ通信”をオンにしてください。"
+            "value" : "Androidはオフラインです。“設定”でHypariumの“モバイルデータ通信”をオンにしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android无法联网。请在“设置”中为Andarium打开“蜂窝数据”。"
+            "value" : "Android无法联网。请在“设置”中为Hyparium打开“蜂窝数据”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android無法連線。請在「設定」中為Andarium開啟「行動數據」。"
+            "value" : "Android無法連線。請在「設定」中為Hyparium開啟「行動數據」。"
           }
         }
       }
@@ -5235,36 +5235,36 @@
         }
       }
     },
-    "Android, LineageOS, Linux and the other names and marks here belong to their owners. They identify the software built into Andarium and imply no endorsement." : {
+    "Android, LineageOS, Linux and the other names and marks here belong to their owners. They identify the software built into Hyparium and imply no endorsement." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Android وLineageOS وLinux وغيرها من الأسماء والعلامات الواردة هنا ملك لأصحابها. تشير هذه الأسماء إلى البرامج المضمّنة في Andarium ولا توحي بأي تأييد."
+            "value" : "‏Android وLineageOS وLinux وغيرها من الأسماء والعلامات الواردة هنا ملك لأصحابها. تشير هذه الأسماء إلى البرامج المضمّنة في Hyparium ولا توحي بأي تأييد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android, LineageOS, Linux y los demás nombres y marcas que aparecen aquí pertenecen a sus respectivos propietarios. Identifican el software integrado en Andarium y no implican ningún respaldo."
+            "value" : "Android, LineageOS, Linux y los demás nombres y marcas que aparecen aquí pertenecen a sus respectivos propietarios. Identifican el software integrado en Hyparium y no implican ningún respaldo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android、LineageOS、Linux、およびここに記載されているその他の名称やマークは、それぞれの所有者に帰属します。これらはAndariumに組み込まれているソフトウェアを識別するためのもので、いかなる推奨も意味しません。"
+            "value" : "Android、LineageOS、Linux、およびここに記載されているその他の名称やマークは、それぞれの所有者に帰属します。これらはHypariumに組み込まれているソフトウェアを識別するためのもので、いかなる推奨も意味しません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android、LineageOS、Linux及此处的其他名称和标志均归其各自所有者所有。它们用于标识Andarium内置的软件，并不代表任何认可。"
+            "value" : "Android、LineageOS、Linux及此处的其他名称和标志均归其各自所有者所有。它们用于标识Hyparium内置的软件，并不代表任何认可。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Android、LineageOS、Linux及此處的其他名稱和標誌均屬其各自擁有者所有。它們用於識別Andarium內建的軟體，並不代表任何背書。"
+            "value" : "Android、LineageOS、Linux及此處的其他名稱和標誌均屬其各自擁有者所有。它們用於識別Hyparium內建的軟體，並不代表任何背書。"
           }
         }
       }
@@ -6299,7 +6299,7 @@
       }
     },
     "Background" : {
-      "comment" : "Home section: what Android does when the person leaves Andarium.",
+      "comment" : "Home section: what Android does when the person leaves Hyparium.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -6985,37 +6985,37 @@
         }
       }
     },
-    "Cellular data is off for Andarium" : {
-      "comment" : "Title of the notice shown when iOS blocks Andarium's cellular data. Cellular Data is iOS's own name of the setting.",
+    "Cellular data is off for Hyparium" : {
+      "comment" : "Title of the notice shown when iOS blocks Hyparium's cellular data. Cellular Data is iOS's own name of the setting.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "البيانات الخلوية متوقفة لـ Andarium"
+            "value" : "البيانات الخلوية متوقفة لـ Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los datos móviles están desactivados para Andarium"
+            "value" : "Los datos móviles están desactivados para Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumのモバイルデータ通信がオフです"
+            "value" : "Hypariumのモバイルデータ通信がオフです"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已为Andarium关闭蜂窝数据"
+            "value" : "已为Hyparium关闭蜂窝数据"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已關閉Andarium的行動數據"
+            "value" : "已關閉Hyparium的行動數據"
           }
         }
       }
@@ -7329,36 +7329,36 @@
         }
       }
     },
-    "Choose “%@” for the next start, then close and reopen Andarium." : {
+    "Choose “%@” for the next start, then close and reopen Hyparium." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يلزم اختيار «⁨%@⁩» للبدء التالي، ثم إغلاق Andarium وفتحه من جديد."
+            "value" : "يلزم اختيار «⁨%@⁩» للبدء التالي، ثم إغلاق Hyparium وفتحه من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige «%@» para el próximo inicio y, después, cierra y vuelve a abrir Andarium."
+            "value" : "Elige «%@» para el próximo inicio y, después, cierra y vuelve a abrir Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "次回の起動用に“%@”を選択してから、Andariumを閉じて開き直してください。"
+            "value" : "次回の起動用に“%@”を選択してから、Hypariumを閉じて開き直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请将“%@”选为下次启动项，然后关闭并重新打开Andarium。"
+            "value" : "请将“%@”选为下次启动项，然后关闭并重新打开Hyparium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請將「%@」選為下次啟動項目，然後關閉並重新打開Andarium。"
+            "value" : "請將「%@」選為下次啟動項目，然後關閉並重新打開Hyparium。"
           }
         }
       }
@@ -7569,104 +7569,104 @@
         }
       }
     },
-    "Close and reopen Andarium" : {
+    "Close and reopen Hyparium" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إغلاق Andarium ثم فتحه من جديد"
+            "value" : "إغلاق Hyparium ثم فتحه من جديد"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cierra y vuelve a abrir Andarium"
+            "value" : "Cierra y vuelve a abrir Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを閉じて開き直す"
+            "value" : "Hypariumを閉じて開き直す"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请关闭并重新打开Andarium"
+            "value" : "请关闭并重新打开Hyparium"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請關閉並重新打開Andarium"
+            "value" : "請關閉並重新打開Hyparium"
           }
         }
       }
     },
-    "Close and reopen Andarium to start “%@”." : {
+    "Close and reopen Hyparium to start “%@”." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إغلاق Andarium ثم فتحه من جديد لبدء «⁨%@⁩»."
+            "value" : "إغلاق Hyparium ثم فتحه من جديد لبدء «⁨%@⁩»."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cierra y vuelve a abrir Andarium para iniciar «%@»."
+            "value" : "Cierra y vuelve a abrir Hyparium para iniciar «%@»."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%@”を起動するには、Andariumを閉じてから開き直してください。"
+            "value" : "“%@”を起動するには、Hypariumを閉じてから開き直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请关闭并重新打开Andarium，以启动“%@”。"
+            "value" : "请关闭并重新打开Hyparium，以启动“%@”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請關閉並重新打開Andarium，以啟動「%@」。"
+            "value" : "請關閉並重新打開Hyparium，以啟動「%@」。"
           }
         }
       }
     },
-    "Close and reopen Andarium to try again." : {
+    "Close and reopen Hyparium to try again." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إغلاق Andarium ثم فتحه من جديد لإعادة المحاولة."
+            "value" : "إغلاق Hyparium ثم فتحه من جديد لإعادة المحاولة."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cierra y vuelve a abrir Andarium para intentarlo de nuevo."
+            "value" : "Cierra y vuelve a abrir Hyparium para intentarlo de nuevo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "もう一度試すには、Andariumを閉じてから開き直してください。"
+            "value" : "もう一度試すには、Hypariumを閉じてから開き直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请关闭并重新打开Andarium后重试。"
+            "value" : "请关闭并重新打开Hyparium后重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請關閉並重新打開Andarium後再試一次。"
+            "value" : "請關閉並重新打開Hyparium後再試一次。"
           }
         }
       }
@@ -8663,7 +8663,7 @@
       }
     },
     "Default" : {
-      "comment" : "The name of the virtual machine Andarium always had, which is there before any other is made.",
+      "comment" : "The name of the virtual machine Hyparium always had, which is there before any other is made.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -11277,7 +11277,7 @@
       }
     },
     "If it crashes, try Old app compatibility in Settings." : {
-      "comment" : "The sentence added to the install card after Install anyway installed an app built for an Android before 4.0 that Old app compatibility lists. It follows the sentence that the app is installed; Settings is Andarium's, not Android's Settings app.",
+      "comment" : "The sentence added to the install card after Install anyway installed an app built for an Android before 4.0 that Old app compatibility lists. It follows the sentence that the app is installed; Settings is Hyparium's, not Android's Settings app.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -11999,36 +11999,36 @@
         }
       }
     },
-    "iOS closed Andarium" : {
+    "iOS closed Hyparium" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أغلق iOS تطبيق Andarium"
+            "value" : "أغلق iOS تطبيق Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS cerró Andarium"
+            "value" : "iOS cerró Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSがAndariumを終了しました"
+            "value" : "iOSがHypariumを終了しました"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS已关闭Andarium"
+            "value" : "iOS已关闭Hyparium"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS已關閉Andarium"
+            "value" : "iOS已關閉Hyparium"
           }
         }
       }
@@ -12067,36 +12067,36 @@
         }
       }
     },
-    "iOS is not allowing Andarium to use Bluetooth. Turn on Bluetooth for Andarium in Settings, then come back to use it." : {
+    "iOS is not allowing Hyparium to use Bluetooth. Turn on Bluetooth for Hyparium in Settings, then come back to use it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يسمح iOS لـ Andarium باستخدام Bluetooth. يلزم تشغيل Bluetooth لـ Andarium من الإعدادات ثم العودة لاستخدامه."
+            "value" : "لا يسمح iOS لـ Hyparium باستخدام Bluetooth. يلزم تشغيل Bluetooth لـ Hyparium من الإعدادات ثم العودة لاستخدامه."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS no permite que Andarium use Bluetooth. Activa el permiso de Bluetooth para Andarium en Ajustes y vuelve a la app."
+            "value" : "iOS no permite que Hyparium use Bluetooth. Activa el permiso de Bluetooth para Hyparium en Ajustes y vuelve a la app."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOSはAndariumによるBluetoothの使用を許可していません。“設定”でAndariumの“Bluetooth”をオンにしてから、このアプリに戻って使用してください。"
+            "value" : "iOSはHypariumによるBluetoothの使用を許可していません。“設定”でHypariumの“Bluetooth”をオンにしてから、このアプリに戻って使用してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS不允许Andarium使用蓝牙。请在“设置”中为Andarium打开“蓝牙”，然后返回使用。"
+            "value" : "iOS不允许Hyparium使用蓝牙。请在“设置”中为Hyparium打开“蓝牙”，然后返回使用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS不允許Andarium使用藍牙。請在「設定」中為Andarium開啟「藍牙」，然後回來使用。"
+            "value" : "iOS不允許Hyparium使用藍牙。請在「設定」中為Hyparium開啟「藍牙」，然後回來使用。"
           }
         }
       }
@@ -12169,36 +12169,36 @@
         }
       }
     },
-    "It last ran with a newer Andarium. Install a newer version, restore an older snapshot, or erase the virtual machine to start over." : {
+    "It last ran with a newer Hyparium. Install a newer version, restore an older snapshot, or erase the virtual machine to start over." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آخر تشغيل كان بإصدار أحدث من Andarium. يلزم تثبيت إصدار أحدث، أو استعادة لقطة أقدم، أو مسح الجهاز الافتراضي للبدء من جديد."
+            "value" : "آخر تشغيل كان بإصدار أحدث من Hyparium. يلزم تثبيت إصدار أحدث، أو استعادة لقطة أقدم، أو مسح الجهاز الافتراضي للبدء من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La última vez, la máquina virtual se ejecutó con una versión más reciente de Andarium. Instala una versión más reciente, restaura una instantánea anterior o borra la máquina virtual para empezar de nuevo."
+            "value" : "La última vez, la máquina virtual se ejecutó con una versión más reciente de Hyparium. Instala una versión más reciente, restaura una instantánea anterior o borra la máquina virtual para empezar de nuevo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "前回は新しいバージョンのAndariumで起動されています。新しいバージョンをインストールするか、古いスナップショットを復元するか、仮想マシンを消去して最初からやり直してください。"
+            "value" : "前回は新しいバージョンのHypariumで起動されています。新しいバージョンをインストールするか、古いスナップショットを復元するか、仮想マシンを消去して最初からやり直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它上次是用更高版本的Andarium启动的。请安装更高版本、恢复较早的快照，或抹掉虚拟机以重新开始。"
+            "value" : "它上次是用更高版本的Hyparium启动的。请安装更高版本、恢复较早的快照，或抹掉虚拟机以重新开始。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它上次是以較新版本的Andarium啟動。請安裝較新的版本、回復較早的快照，或清除虛擬機器以重新開始。"
+            "value" : "它上次是以較新版本的Hyparium啟動。請安裝較新的版本、回復較早的快照，或清除虛擬機器以重新開始。"
           }
         }
       }
@@ -12272,36 +12272,36 @@
         }
       }
     },
-    "It opens on Andarium’s page." : {
+    "It opens on Hyparium’s page." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تُفتح على صفحة Andarium."
+            "value" : "تُفتح على صفحة Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se abre en la página de Andarium."
+            "value" : "Se abre en la página de Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumのページが開きます。"
+            "value" : "Hypariumのページが開きます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它会打开Andarium的页面。"
+            "value" : "它会打开Hyparium的页面。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它會打開Andarium的頁面。"
+            "value" : "它會打開Hyparium的頁面。"
           }
         }
       }
@@ -12443,70 +12443,70 @@
         }
       }
     },
-    "It’s from %@, newer than this app’s %@. Update Andarium to restore it." : {
+    "It’s from %@, newer than this app’s %@. Update Hyparium to restore it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هذه اللقطة من ⁨%@⁩، وهو أحدث من ⁨%@⁩ في هذا التطبيق. يلزم تحديث Andarium لاستعادتها."
+            "value" : "هذه اللقطة من ⁨%@⁩، وهو أحدث من ⁨%@⁩ في هذا التطبيق. يلزم تحديث Hyparium لاستعادتها."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es de %@, más reciente que la %@ de esta aplicación. Actualiza Andarium para restaurarla."
+            "value" : "Es de %@, más reciente que la %@ de esta aplicación. Actualiza Hyparium para restaurarla."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このアプリの%2$@より新しい%1$@のものです。復元するにはAndariumをアップデートしてください。"
+            "value" : "このアプリの%2$@より新しい%1$@のものです。復元するにはHypariumをアップデートしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它来自%1$@，比此App的%2$@更新。请更新Andarium以恢复它。"
+            "value" : "它来自%1$@，比此App的%2$@更新。请更新Hyparium以恢复它。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它來自%1$@，比此App的%2$@更新。請更新Andarium以回復它。"
+            "value" : "它來自%1$@，比此App的%2$@更新。請更新Hyparium以回復它。"
           }
         }
       }
     },
-    "It’s from a release newer than this app’s %@. Update Andarium to restore it." : {
+    "It’s from a release newer than this app’s %@. Update Hyparium to restore it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعود إلى إصدار أحدث من ⁨%@⁩ في هذا التطبيق. يلزم تحديث Andarium لاستعادتها."
+            "value" : "تعود إلى إصدار أحدث من ⁨%@⁩ في هذا التطبيق. يلزم تحديث Hyparium لاستعادتها."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es de una versión más reciente que la %@ de esta aplicación. Actualiza Andarium para restaurarla."
+            "value" : "Es de una versión más reciente que la %@ de esta aplicación. Actualiza Hyparium para restaurarla."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このアプリの%@より新しいリリースのものです。復元するにはAndariumをアップデートしてください。"
+            "value" : "このアプリの%@より新しいリリースのものです。復元するにはHypariumをアップデートしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它来自比此App的%@更新的版本。请更新Andarium以恢复它。"
+            "value" : "它来自比此App的%@更新的版本。请更新Hyparium以恢复它。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它來自比此App的%@更新的版本。請更新Andarium以回復它。"
+            "value" : "它來自比此App的%@更新的版本。請更新Hyparium以回復它。"
           }
         }
       }
@@ -12719,7 +12719,7 @@
       }
     },
     "Libraries" : {
-      "comment" : "Heading of the group of Acknowledgements with the software libraries Andarium uses.",
+      "comment" : "Heading of the group of Acknowledgements with the software libraries Hyparium uses.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -13925,36 +13925,36 @@
         }
       }
     },
-    "Needs a newer Andarium" : {
+    "Needs a newer Hyparium" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تتطلب إصدارًا أحدث من Andarium"
+            "value" : "تتطلب إصدارًا أحدث من Hyparium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Requiere una versión más reciente de Andarium"
+            "value" : "Requiere una versión más reciente de Hyparium"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumのアップデートが必要"
+            "value" : "Hypariumのアップデートが必要"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要更高版本的Andarium"
+            "value" : "需要更高版本的Hyparium"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要較新版本的Andarium"
+            "value" : "需要較新版本的Hyparium"
           }
         }
       }
@@ -14268,19 +14268,19 @@
         }
       }
     },
-    "No app can get root until the Magisk app is installed. Andarium tries again at the next start." : {
+    "No app can get root until the Magisk app is installed. Hyparium tries again at the next start." : {
       "comment" : "Text of the alert after the official Magisk app could not be put into the virtual machine.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يمكن لأي تطبيق الحصول على صلاحيات Root إلى حين تثبيت تطبيق Magisk. يعيد Andarium المحاولة عند البدء التالي."
+            "value" : "لا يمكن لأي تطبيق الحصول على صلاحيات Root إلى حين تثبيت تطبيق Magisk. يعيد Hyparium المحاولة عند البدء التالي."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ninguna aplicación puede obtener root hasta que la aplicación Magisk esté instalada. Andarium volverá a intentarlo en el próximo inicio."
+            "value" : "Ninguna aplicación puede obtener root hasta que la aplicación Magisk esté instalada. Hyparium volverá a intentarlo en el próximo inicio."
           }
         },
         "ja" : {
@@ -15705,7 +15705,7 @@
       }
     },
     "Open Settings" : {
-      "comment" : "A button that opens Andarium's page in the iOS Settings app.",
+      "comment" : "A button that opens Hyparium's page in the iOS Settings app.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -15943,71 +15943,71 @@
         }
       }
     },
-    "Opens Andarium’s page in Settings." : {
+    "Opens Hyparium’s page in Settings." : {
       "comment" : "VoiceOver hint of the network notice's Open Settings button.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يفتح صفحة Andarium في الإعدادات."
+            "value" : "يفتح صفحة Hyparium في الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre la página de Andarium en Ajustes."
+            "value" : "Abre la página de Hyparium en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“設定”でAndariumのページを開きます。"
+            "value" : "“設定”でHypariumのページを開きます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在“设置”中打开Andarium的页面。"
+            "value" : "在“设置”中打开Hyparium的页面。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在「設定」中開啟Andarium的頁面。"
+            "value" : "在「設定」中開啟Hyparium的頁面。"
           }
         }
       }
     },
-    "Opens Andarium’s page in Shortcuts." : {
+    "Opens Hyparium’s page in Shortcuts." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يفتح صفحة Andarium في الاختصارات."
+            "value" : "يفتح صفحة Hyparium في الاختصارات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre la página de Andarium en Atajos."
+            "value" : "Abre la página de Hyparium en Atajos."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“ショートカット”でAndariumのページを開きます。"
+            "value" : "“ショートカット”でHypariumのページを開きます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在“快捷指令”中打开Andarium的页面。"
+            "value" : "在“快捷指令”中打开Hyparium的页面。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在「捷徑」中打開Andarium的頁面。"
+            "value" : "在「捷徑」中打開Hyparium的頁面。"
           }
         }
       }
@@ -16218,7 +16218,7 @@
       }
     },
     "Pause Android" : {
-      "comment" : "A choice of Home's \"When you leave\": Android pauses while Andarium is out of the foreground.",
+      "comment" : "A choice of Home's \"When you leave\": Android pauses while Hyparium is out of the foreground.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -16850,36 +16850,36 @@
         }
       }
     },
-    "Precise Location is off, so Android sees only your area. Turn it on for Andarium in Settings." : {
+    "Precise Location is off, so Android sees only your area. Turn it on for Hyparium in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الموقع الدقيق متوقف، لذا لا يرى Android سوى منطقتك. يمكن تشغيله لـ Andarium من الإعدادات."
+            "value" : "الموقع الدقيق متوقف، لذا لا يرى Android سوى منطقتك. يمكن تشغيله لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La ubicación exacta está desactivada. Android solo recibe tu ubicación aproximada. Activa Ubicación exacta para Andarium en Ajustes."
+            "value" : "La ubicación exacta está desactivada. Android solo recibe tu ubicación aproximada. Activa Ubicación exacta para Hyparium en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“正確な位置情報”がオフのため、Androidにはおおよその範囲しか伝わりません。“設定”でAndariumの“正確な位置情報”をオンにしてください。"
+            "value" : "“正確な位置情報”がオフのため、Androidにはおおよその範囲しか伝わりません。“設定”でHypariumの“正確な位置情報”をオンにしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“精确位置”已关闭，因此Android只能看到你所在的大致区域。请在“设置”中为Andarium打开“精确位置”。"
+            "value" : "“精确位置”已关闭，因此Android只能看到你所在的大致区域。请在“设置”中为Hyparium打开“精确位置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「準確位置」已關閉，因此Android只能看到你所在的大致區域。請在「設定」中為Andarium開啟「準確位置」。"
+            "value" : "「準確位置」已關閉，因此Android只能看到你所在的大致區域。請在「設定」中為Hyparium開啟「準確位置」。"
           }
         }
       }
@@ -17910,36 +17910,36 @@
         }
       }
     },
-    "Restoring it needs a newer Andarium." : {
+    "Restoring it needs a newer Hyparium." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تتطلب استعادتها إصدارًا أحدث من Andarium."
+            "value" : "تتطلب استعادتها إصدارًا أحدث من Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para restaurarla, necesitas una versión más reciente de Andarium."
+            "value" : "Para restaurarla, necesitas una versión más reciente de Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "復元するには新しいバージョンのAndariumが必要です。"
+            "value" : "復元するには新しいバージョンのHypariumが必要です。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要更高版本的Andarium才能恢复它。"
+            "value" : "需要更高版本的Hyparium才能恢复它。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "需要較新版本的Andarium才能回復它。"
+            "value" : "需要較新版本的Hyparium才能回復它。"
           }
         }
       }
@@ -18906,36 +18906,36 @@
         }
       }
     },
-    "Setting up Andarium with %@." : {
+    "Setting up Hyparium with %@." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جارٍ إعداد Andarium بسعة ⁨%@⁩."
+            "value" : "جارٍ إعداد Hyparium بسعة ⁨%@⁩."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configurando Andarium con %@."
+            "value" : "Configurando Hyparium con %@."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@でAndariumをセットアップしています。"
+            "value" : "%@でHypariumをセットアップしています。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在为Andarium设置%@存储空间。"
+            "value" : "正在为Hyparium设置%@存储空间。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在為Andarium設定%@儲存空間。"
+            "value" : "正在為Hyparium設定%@儲存空間。"
           }
         }
       }
@@ -19043,7 +19043,7 @@
       }
     },
     "Setup needs the built-in screen reader: use the on-screen side keys to open Settings and turn it on. You can switch to your own later." : {
-      "comment" : "Spoken hint of the display that shows Android, while Android's first-run setup runs and no screen reader of Android is on. The built-in screen reader is TalkBack; the side keys are Andarium's keys on the screen's edge; Settings is Andarium's Settings. Your own is another screen reader the person installs in Android.",
+      "comment" : "Spoken hint of the display that shows Android, while Android's first-run setup runs and no screen reader of Android is on. The built-in screen reader is TalkBack; the side keys are Hyparium's keys on the screen's edge; Settings is Hyparium's Settings. Your own is another screen reader the person installs in Android.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -21229,36 +21229,36 @@
         }
       }
     },
-    "Stopped when Andarium left the foreground." : {
+    "Stopped when Hyparium left the foreground." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "توقف عند انتقال Andarium إلى الخلفية."
+            "value" : "توقف عند انتقال Hyparium إلى الخلفية."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se detuvo cuando Andarium pasó a segundo plano."
+            "value" : "Se detuvo cuando Hyparium pasó a segundo plano."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumがフォアグラウンドから離れたため停止しました。"
+            "value" : "Hypariumがフォアグラウンドから離れたため停止しました。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium离开前台时已停止。"
+            "value" : "Hyparium离开前台时已停止。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium離開前景時已停止。"
+            "value" : "Hyparium離開前景時已停止。"
           }
         }
       }
@@ -24241,36 +24241,36 @@
         }
       }
     },
-    "This Android is too old to open apps directly. Update Andarium and try again." : {
+    "This Android is too old to open apps directly. Update Hyparium and try again." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هذا الإصدار من Android قديم جدًا لفتح التطبيقات مباشرةً. يلزم تحديث Andarium ثم إعادة المحاولة."
+            "value" : "هذا الإصدار من Android قديم جدًا لفتح التطبيقات مباشرةً. يلزم تحديث Hyparium ثم إعادة المحاولة."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta versión de Android es demasiado antigua para abrir aplicaciones directamente. Actualiza Andarium e inténtalo de nuevo."
+            "value" : "Esta versión de Android es demasiado antigua para abrir aplicaciones directamente. Actualiza Hyparium e inténtalo de nuevo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このAndroidは古いため、アプリを直接開けません。Andariumをアップデートしてからお試しください。"
+            "value" : "このAndroidは古いため、アプリを直接開けません。Hypariumをアップデートしてからお試しください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Android版本太旧，无法直接打开应用。请更新Andarium后重试。"
+            "value" : "此Android版本太旧，无法直接打开应用。请更新Hyparium后重试。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Android版本太舊，無法直接打開應用程式。請更新Andarium後再試一次。"
+            "value" : "此Android版本太舊，無法直接打開應用程式。請更新Hyparium後再試一次。"
           }
         }
       }
@@ -24490,7 +24490,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta versión de Andarium no puede usar el disco de %lld GiB de esta instantánea. Solo se puede eliminar."
+            "value" : "Esta versión de Hyparium no puede usar el disco de %lld GiB de esta instantánea. Solo se puede eliminar."
           }
         },
         "ja" : {
@@ -24649,174 +24649,174 @@
         }
       }
     },
-    "This copy of Andarium does not carry a system." : {
+    "This copy of Hyparium does not carry a system." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تتضمن هذه النسخة من Andarium صورة نظام."
+            "value" : "لا تتضمن هذه النسخة من Hyparium صورة نظام."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de Andarium no incluye una imagen del sistema."
+            "value" : "Esta copia de Hyparium no incluye una imagen del sistema."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このAndariumにはシステムが含まれていません。"
+            "value" : "このHypariumにはシステムが含まれていません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium副本不含系统。"
+            "value" : "此Hyparium副本不含系统。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium拷貝不含系統。"
+            "value" : "此Hyparium拷貝不含系統。"
           }
         }
       }
     },
-    "This copy of Andarium does not carry a usable system: %@" : {
+    "This copy of Hyparium does not carry a usable system: %@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا تتضمن نسخة Andarium هذه صورة نظام صالحة للاستخدام: ⁨%@⁩"
+            "value" : "لا تتضمن نسخة Hyparium هذه صورة نظام صالحة للاستخدام: ⁨%@⁩"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta copia de Andarium no incluye una imagen del sistema utilizable: %@"
+            "value" : "Esta copia de Hyparium no incluye una imagen del sistema utilizable: %@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このAndariumには使用可能なシステムが含まれていません: %@"
+            "value" : "このHypariumには使用可能なシステムが含まれていません: %@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium副本不含可用的系统：%@"
+            "value" : "此Hyparium副本不含可用的系统：%@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此Andarium拷貝不含可用的系統：%@"
+            "value" : "此Hyparium拷貝不含可用的系統：%@"
           }
         }
       }
     },
-    "This device couldn’t give it %@ of memory. Close Andarium in the App Switcher and reopen it, then lower the memory with Edit under Virtual machine." : {
+    "This device couldn’t give it %@ of memory. Close Hyparium in the App Switcher and reopen it, then lower the memory with Edit under Virtual machine." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تعذر على هذا الجهاز تخصيص ⁨%@⁩ من الذاكرة. يلزم إغلاق Andarium من مُبدِّل التطبيقات وفتحه من جديد، ثم تقليل الذاكرة من «تعديل» ضمن «الجهاز الافتراضي»."
+            "value" : "تعذر على هذا الجهاز تخصيص ⁨%@⁩ من الذاكرة. يلزم إغلاق Hyparium من مُبدِّل التطبيقات وفتحه من جديد، ثم تقليل الذاكرة من «تعديل» ضمن «الجهاز الافتراضي»."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El dispositivo no pudo asignar %@ de memoria. Cierra Andarium desde el selector de apps y vuelve a abrirlo. Luego reduce la memoria en Máquina virtual › Editar."
+            "value" : "El dispositivo no pudo asignar %@ de memoria. Cierra Hyparium desde el selector de apps y vuelve a abrirlo. Luego reduce la memoria en Máquina virtual › Editar."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このデバイスは%@のメモリを割り当てられませんでした。AppスイッチャーでAndariumを終了してから開き直し、“仮想マシン”の“編集”でメモリを下げてください。"
+            "value" : "このデバイスは%@のメモリを割り当てられませんでした。AppスイッチャーでHypariumを終了してから開き直し、“仮想マシン”の“編集”でメモリを下げてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此设备无法提供%@内存。请在App切换器中关闭Andarium后重新打开，然后使用“虚拟机”下的“编辑”降低内存。"
+            "value" : "此设备无法提供%@内存。请在App切换器中关闭Hyparium后重新打开，然后使用“虚拟机”下的“编辑”降低内存。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此裝置無法提供%@記憶體。請在App切換器中關閉Andarium後重新打開，然後使用「虛擬機器」下的「編輯」降低記憶體。"
+            "value" : "此裝置無法提供%@記憶體。請在App切換器中關閉Hyparium後重新打開，然後使用「虛擬機器」下的「編輯」降低記憶體。"
           }
         }
       }
     },
-    "This device gets hotter, the battery drains faster, and iOS may close Andarium." : {
+    "This device gets hotter, the battery drains faster, and iOS may close Hyparium." : {
       "comment" : "The warning of what turning the frame rate limit off costs, in the footnote of the Performance section while the choice is Full frame rate. The alert from the notice says it too, followed by the way back (its own string).",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ترتفع حرارة هذا الجهاز، وتنفد البطارية بسرعة أكبر، وقد يغلق iOS تطبيق Andarium."
+            "value" : "ترتفع حرارة هذا الجهاز، وتنفد البطارية بسرعة أكبر، وقد يغلق iOS تطبيق Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El dispositivo se calienta más, la batería se agota antes e iOS puede cerrar Andarium."
+            "value" : "El dispositivo se calienta más, la batería se agota antes e iOS puede cerrar Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デバイスが熱くなり、バッテリーの消耗が早まり、iOSがAndariumを終了することがあります。"
+            "value" : "デバイスが熱くなり、バッテリーの消耗が早まり、iOSがHypariumを終了することがあります。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设备会更热，耗电更快，iOS还可能关闭Andarium。"
+            "value" : "设备会更热，耗电更快，iOS还可能关闭Hyparium。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "裝置會更熱，耗電更快，iOS還可能關閉Andarium。"
+            "value" : "裝置會更熱，耗電更快，iOS還可能關閉Hyparium。"
           }
         }
       }
     },
-    "This device gets hotter, the battery drains faster, and iOS may close Andarium. You can turn it back on in Settings › Performance." : {
+    "This device gets hotter, the battery drains faster, and iOS may close Hyparium. You can turn it back on in Settings › Performance." : {
       "comment" : "The message of that alert: the warning, then where to turn the limit back on (Settings, Performance, as the names read in the interface).",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ترتفع حرارة هذا الجهاز، وتنفد البطارية بسرعة أكبر، وقد يغلق iOS تطبيق Andarium. يمكن تشغيل الحد مجددًا من الإعدادات › الأداء."
+            "value" : "ترتفع حرارة هذا الجهاز، وتنفد البطارية بسرعة أكبر، وقد يغلق iOS تطبيق Hyparium. يمكن تشغيل الحد مجددًا من الإعدادات › الأداء."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El dispositivo se calienta más, la batería se agota antes e iOS puede cerrar Andarium. Puedes volver a activar el límite en Configuración › Rendimiento."
+            "value" : "El dispositivo se calienta más, la batería se agota antes e iOS puede cerrar Hyparium. Puedes volver a activar el límite en Configuración › Rendimiento."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デバイスが熱くなり、バッテリーの消耗が早まり、iOSがAndariumを終了することがあります。“設定”の“パフォーマンス”でオンに戻せます。"
+            "value" : "デバイスが熱くなり、バッテリーの消耗が早まり、iOSがHypariumを終了することがあります。“設定”の“パフォーマンス”でオンに戻せます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "设备会更热，耗电更快，iOS还可能关闭Andarium。你可以在“设置”的“性能”中重新打开。"
+            "value" : "设备会更热，耗电更快，iOS还可能关闭Hyparium。你可以在“设置”的“性能”中重新打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "裝置會更熱，耗電更快，iOS還可能關閉Andarium。你可以在「設定」的「效能」中重新開啟。"
+            "value" : "裝置會更熱，耗電更快，iOS還可能關閉Hyparium。你可以在「設定」的「效能」中重新開啟。"
           }
         }
       }
@@ -25027,70 +25027,70 @@
         }
       }
     },
-    "This device’s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Andarium cannot share it." : {
+    "This device’s settings, such as Screen Time or a profile, do not let apps use Bluetooth, so Hyparium cannot share it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تمنع إعدادات هذا الجهاز، مثل مدة استخدام الجهاز أو ملف تعريف، التطبيقات من استخدام Bluetooth، لذا لا يمكن لـ Andarium مشاركته."
+            "value" : "تمنع إعدادات هذا الجهاز، مثل مدة استخدام الجهاز أو ملف تعريف، التطبيقات من استخدام Bluetooth، لذا لا يمكن لـ Hyparium مشاركته."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los ajustes de este dispositivo, como Tiempo de uso o un perfil, impiden que las apps usen Bluetooth, por lo que Andarium no puede compartirlo."
+            "value" : "Los ajustes de este dispositivo, como Tiempo de uso o un perfil, impiden que las apps usen Bluetooth, por lo que Hyparium no puede compartirlo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このデバイスの設定（“スクリーンタイム”やプロファイルなど）でアプリによるBluetoothの使用が許可されていないため、AndariumはBluetoothを共有できません。"
+            "value" : "このデバイスの設定（“スクリーンタイム”やプロファイルなど）でアプリによるBluetoothの使用が許可されていないため、HypariumはBluetoothを共有できません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此设备的设置（例如“屏幕使用时间”或描述文件）不允许App使用蓝牙，因此Andarium无法共享蓝牙。"
+            "value" : "此设备的设置（例如“屏幕使用时间”或描述文件）不允许App使用蓝牙，因此Hyparium无法共享蓝牙。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此裝置的設定（例如「螢幕使用時間」或描述檔）不允許App使用藍牙，因此Andarium無法分享藍牙。"
+            "value" : "此裝置的設定（例如「螢幕使用時間」或描述檔）不允許App使用藍牙，因此Hyparium無法分享藍牙。"
           }
         }
       }
     },
-    "This isn’t an Android app that Andarium can open." : {
+    "This isn’t an Android app that Hyparium can open." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هذا ليس تطبيق Android يمكن فتحه في Andarium."
+            "value" : "هذا ليس تطبيق Android يمكن فتحه في Hyparium."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esta no es una aplicación de Android que Andarium pueda abrir."
+            "value" : "Esta no es una aplicación de Android que Hyparium pueda abrir."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "これはAndariumで開けるAndroidアプリではありません。"
+            "value" : "これはHypariumで開けるAndroidアプリではありません。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这不是Andarium可以打开的Android应用。"
+            "value" : "这不是Hyparium可以打开的Android应用。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "這不是Andarium可以打開的Android應用程式。"
+            "value" : "這不是Hyparium可以打開的Android應用程式。"
           }
         }
       }
@@ -25299,37 +25299,37 @@
         }
       }
     },
-    "To start it again, close Andarium in the App Switcher and open it again." : {
+    "To start it again, close Hyparium in the App Switcher and open it again." : {
       "comment" : "Under the title of the screen that follows an unexpected end of the virtual machine or the person's Stop on the boot screen, and in Stop's confirmation. The App Switcher is iOS's own; the app has to be closed there, not sent to the Home Screen.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لبدئه من جديد، يلزم إغلاق Andarium من مُبدِّل التطبيقات ثم فتحه من جديد."
+            "value" : "لبدئه من جديد، يلزم إغلاق Hyparium من مُبدِّل التطبيقات ثم فتحه من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para iniciar de nuevo, cierra Andarium desde el selector de apps y vuelve a abrirlo."
+            "value" : "Para iniciar de nuevo, cierra Hyparium desde el selector de apps y vuelve a abrirlo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "もう一度起動するには、AppスイッチャーでAndariumを終了してからもう一度開いてください。"
+            "value" : "もう一度起動するには、AppスイッチャーでHypariumを終了してからもう一度開いてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "要重新启动，请在App切换器中关闭Andarium后重新打开。"
+            "value" : "要重新启动，请在App切换器中关闭Hyparium后重新打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "若要重新啟動，請在App切換器中關閉Andarium後重新打開。"
+            "value" : "若要重新啟動，請在App切換器中關閉Hyparium後重新打開。"
           }
         }
       }
@@ -25437,7 +25437,7 @@
       }
     },
     "Translated system libraries" : {
-      "comment" : "Title of the page of notices, and of the row that opens it, for the Android system libraries that Andarium translates to machine code ahead of time.",
+      "comment" : "Title of the page of notices, and of the row that opens it, for the Android system libraries that Hyparium translates to machine code ahead of time.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25540,36 +25540,36 @@
         }
       }
     },
-    "Try again, or close and reopen Andarium." : {
+    "Try again, or close and reopen Hyparium." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إعادة المحاولة، أو إغلاق Andarium ثم فتحه من جديد."
+            "value" : "إعادة المحاولة، أو إغلاق Hyparium ثم فتحه من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inténtalo de nuevo o cierra y vuelve a abrir Andarium."
+            "value" : "Inténtalo de nuevo o cierra y vuelve a abrir Hyparium."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "もう一度試すか、Andariumを閉じてから開き直してください。"
+            "value" : "もう一度試すか、Hypariumを閉じてから開き直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请重试，或关闭Andarium后重新打开。"
+            "value" : "请重试，或关闭Hyparium后重新打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請再試一次，或關閉Andarium後重新打開。"
+            "value" : "請再試一次，或關閉Hyparium後重新打開。"
           }
         }
       }
@@ -25610,7 +25610,7 @@
       }
     },
     "Turn it off in Android’s accessibility settings." : {
-      "comment" : "Line under the Screen reader switch in Settings, which is dimmed because Andarium cannot tell which of several Android services is the screen reader. \"It\" is the screen reader; the settings are Android's own page, opened by the button below.",
+      "comment" : "Line under the Screen reader switch in Settings, which is dimmed because Hyparium cannot tell which of several Android services is the screen reader. \"It\" is the screen reader; the settings are Android's own page, opened by the button below.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -25923,36 +25923,36 @@
         }
       }
     },
-    "Turn on Camera for Andarium in Settings." : {
+    "Turn on Camera for Hyparium in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشغيل الكاميرا لـ Andarium من الإعدادات."
+            "value" : "تشغيل الكاميرا لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concede a Andarium acceso a la cámara en Ajustes."
+            "value" : "Concede a Hyparium acceso a la cámara en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“設定”でAndariumの“カメラ”をオンにしてください。"
+            "value" : "“設定”でHypariumの“カメラ”をオンにしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中为Andarium打开“相机”。"
+            "value" : "请在“设置”中为Hyparium打开“相机”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在「設定」中為Andarium開啟「相機」。"
+            "value" : "請在「設定」中為Hyparium開啟「相機」。"
           }
         }
       }
@@ -25992,70 +25992,70 @@
         }
       }
     },
-    "Turn on Location for Andarium in Settings." : {
+    "Turn on Location for Hyparium in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشغيل الموقع لـ Andarium من الإعدادات."
+            "value" : "تشغيل الموقع لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concede a Andarium acceso a la ubicación en Ajustes."
+            "value" : "Concede a Hyparium acceso a la ubicación en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“設定”でAndariumの“位置情報”をオンにしてください。"
+            "value" : "“設定”でHypariumの“位置情報”をオンにしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中为Andarium打开“位置”。"
+            "value" : "请在“设置”中为Hyparium打开“位置”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在「設定」中為Andarium開啟「位置」。"
+            "value" : "請在「設定」中為Hyparium開啟「位置」。"
           }
         }
       }
     },
-    "Turn on Microphone for Andarium in Settings." : {
+    "Turn on Microphone for Hyparium in Settings." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "تشغيل الميكروفون لـ Andarium من الإعدادات."
+            "value" : "تشغيل الميكروفون لـ Hyparium من الإعدادات."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concede a Andarium acceso al micrófono en Ajustes."
+            "value" : "Concede a Hyparium acceso al micrófono en Ajustes."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“設定”でAndariumの“マイク”をオンにしてください。"
+            "value" : "“設定”でHypariumの“マイク”をオンにしてください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请在“设置”中为Andarium打开“麦克风”。"
+            "value" : "请在“设置”中为Hyparium打开“麦克风”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請在「設定」中為Andarium開啟「麥克風」。"
+            "value" : "請在「設定」中為Hyparium開啟「麥克風」。"
           }
         }
       }
@@ -27192,7 +27192,7 @@
       }
     },
     "When you leave" : {
-      "comment" : "The row of Home's Background section whose menu says what Android does when the person leaves Andarium. Its current choice is the line under it.",
+      "comment" : "The row of Home's Background section whose menu says what Android does when the person leaves Hyparium. Its current choice is the line under it.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -27330,37 +27330,37 @@
         }
       }
     },
-    "You can keep waiting, or stop it. To start again after a stop, close and reopen Andarium." : {
+    "You can keep waiting, or stop it. To start again after a stop, close and reopen Hyparium." : {
       "comment" : "Text of the slow-start notice on the boot screen: the virtual machine goes on starting behind it, and a stop ends the virtual machine for this launch of the app.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يمكن مواصلة الانتظار أو إيقاف البدء. للبدء من جديد بعد الإيقاف، يلزم إغلاق Andarium ثم فتحه من جديد."
+            "value" : "يمكن مواصلة الانتظار أو إيقاف البدء. للبدء من جديد بعد الإيقاف، يلزم إغلاق Hyparium ثم فتحه من جديد."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puedes seguir esperando o detener el arranque. Si lo detienes, cierra Andarium y vuelve a abrirlo para iniciar de nuevo."
+            "value" : "Puedes seguir esperando o detener el arranque. Si lo detienes, cierra Hyparium y vuelve a abrirlo para iniciar de nuevo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このまま待つか、停止できます。停止後にもう一度起動するには、Andariumを終了してから開き直してください。"
+            "value" : "このまま待つか、停止できます。停止後にもう一度起動するには、Hypariumを終了してから開き直してください。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以继续等待，也可以停止。停止后若要重新启动，请关闭Andarium后重新打开。"
+            "value" : "你可以继续等待，也可以停止。停止后若要重新启动，请关闭Hyparium后重新打开。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以繼續等待，也可以停止。停止後若要重新啟動，請關閉Andarium後重新打開。"
+            "value" : "你可以繼續等待，也可以停止。停止後若要重新啟動，請關閉Hyparium後重新打開。"
           }
         }
       }
@@ -27686,43 +27686,43 @@
         }
       }
     },
-    "“%@” starts the next time Andarium opens. Until then, Andarium keeps using “%@”." : {
+    "“%@” starts the next time Hyparium opens. Until then, Hyparium keeps using “%@”." : {
       "comment" : "Both arguments are names of virtual machines, as the person gave them: first the one chosen for the next start, then the one in use now.",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يبدأ «⁨%1$@⁩» عند فتح Andarium في المرة التالية. حتى ذلك الحين، يواصل Andarium استخدام «⁨%2$@⁩»."
+            "value" : "يبدأ «⁨%1$@⁩» عند فتح Hyparium في المرة التالية. حتى ذلك الحين، يواصل Hyparium استخدام «⁨%2$@⁩»."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“%1$@” starts the next time Andarium opens. Until then, Andarium keeps using “%2$@”."
+            "value" : "“%1$@” starts the next time Hyparium opens. Until then, Hyparium keeps using “%2$@”."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«%1$@» se iniciará la próxima vez que abras Andarium. Hasta entonces, Andarium sigue usando «%2$@»."
+            "value" : "«%1$@» se iniciará la próxima vez que abras Hyparium. Hasta entonces, Hyparium sigue usando «%2$@»."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "次にAndariumを開くと“%1$@”が起動します。それまでは“%2$@”を使い続けます。"
+            "value" : "次にHypariumを開くと“%1$@”が起動します。それまでは“%2$@”を使い続けます。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下次打开Andarium时，将启动“%1$@”。在此之前，Andarium会继续使用“%2$@”。"
+            "value" : "下次打开Hyparium时，将启动“%1$@”。在此之前，Hyparium会继续使用“%2$@”。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下次打開Andarium時，會啟動「%1$@」。在此之前，Andarium會繼續使用「%2$@」。"
+            "value" : "下次打開Hyparium時，會啟動「%1$@」。在此之前，Hyparium會繼續使用「%2$@」。"
           }
         }
       }

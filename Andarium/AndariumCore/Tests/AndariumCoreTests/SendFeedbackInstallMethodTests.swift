@@ -63,7 +63,7 @@ struct SendFeedbackInstallMethodTests {
     @Test(arguments: Self.offered)
     func eachToolIsNamedInTheLineAfterTheAppLine(_ method: SendFeedbackInstallMethod, _ name: String) {
         let info = information(method)
-        #expect(info.lines[0].hasPrefix("App: Andarium "))
+        #expect(info.lines[0].hasPrefix("App: Hyparium "))
         #expect(info.lines[1] == "Installed with: \(name)")
         #expect(info.text.contains("\nInstalled with: \(name)\n"))
         #expect(info.lines.filter { $0.hasPrefix("Installed with:") }.count == 1, "one line, not one per place")
@@ -82,7 +82,7 @@ struct SendFeedbackInstallMethodTests {
 
     @Test func theLineIsInTheMailBodyAfterTheDetailsAndTheSeparator() {
         let body = SendFeedbackMail.body(details: "It stops.", information: information(.liveContainer))
-        #expect(body.hasPrefix("It stops.\n\n--\nApp: Andarium 1.0 (9), Release\nInstalled with: LiveContainer\nDevice:"))
+        #expect(body.hasPrefix("It stops.\n\n--\nApp: Hyparium 1.0 (9), Release\nInstalled with: LiveContainer\nDevice:"))
         let empty = SendFeedbackMail.body(details: "", information: information())
         #expect(empty.contains("\nInstalled with: not stated\n"))
     }
@@ -104,7 +104,7 @@ struct SendFeedbackInstallMethodTests {
         // Whatever another build kept, and nothing at all, say the same.
         for chosen in [nil] + SendFeedbackInstallMethod.allCases.map(Optional.some) {
             let info = information(chosen, channel: SendFeedbackInstallChannel.altStorePAL, configuration: "AltStore")
-            #expect(info.lines[0] == "App: Andarium 1.0 (9), AltStore")
+            #expect(info.lines[0] == "App: Hyparium 1.0 (9), AltStore")
             #expect(info.lines[1] == "Installed with: AltStore PAL")
             #expect(info.lines.filter { $0.hasPrefix("Installed with:") }.count == 1)
             #expect(!info.text.contains("not stated"))
@@ -121,7 +121,7 @@ struct SendFeedbackInstallMethodTests {
         let body = SendFeedbackMail.body(
             details: "It stops.",
             information: information(.feather, channel: SendFeedbackInstallChannel.altStorePAL, configuration: "AltStore"))
-        #expect(body.hasPrefix("It stops.\n\n--\nApp: Andarium 1.0 (9), AltStore\nInstalled with: AltStore PAL\nDevice:"))
+        #expect(body.hasPrefix("It stops.\n\n--\nApp: Hyparium 1.0 (9), AltStore\nInstalled with: AltStore PAL\nDevice:"))
         #expect(!body.contains("Feather"))
     }
 

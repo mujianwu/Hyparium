@@ -42,13 +42,13 @@ struct SendFeedbackTests {
     // MARK: The mail
 
     @Test func theSubjectIsThePrefixAndTheProblemOnOneLine() {
-        #expect(SendFeedbackMail.subject(problem: "Game freezes") == "Andarium feedback: Game freezes")
-        #expect(SendFeedbackMail.subject(problem: "  Game \n freezes\t after\n") == "Andarium feedback: Game freezes after")
+        #expect(SendFeedbackMail.subject(problem: "Game freezes") == "Hyparium feedback: Game freezes")
+        #expect(SendFeedbackMail.subject(problem: "  Game \n freezes\t after\n") == "Hyparium feedback: Game freezes after")
     }
 
     @Test func theBodyIsTheDetailsASeparatorAndTheInformation() {
         let body = SendFeedbackMail.body(details: "  It stops.\nEvery time.  \n", information: information())
-        #expect(body.hasPrefix("It stops.\nEvery time.\n\n--\nApp: Andarium 1.0 (9), Release\n"))
+        #expect(body.hasPrefix("It stops.\nEvery time.\n\n--\nApp: Hyparium 1.0 (9), Release\n"))
         #expect(body.hasSuffix("Thermal state: nominal\nFrame rate limit when hot: on\n"))
     }
 
@@ -90,7 +90,7 @@ struct SendFeedbackTests {
 
     @Test func theInformationBlockNamesTheAppTheDeviceAndTheVirtualMachine() {
         #expect(information().lines == [
-            "App: Andarium 1.0 (9), Release",
+            "App: Hyparium 1.0 (9), Release",
             "Installed with: not stated",
             "Device: iPhone18,1",
             "iOS: 27.2",

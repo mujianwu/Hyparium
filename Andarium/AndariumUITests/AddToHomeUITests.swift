@@ -83,7 +83,7 @@ final class AddToHomeUITests: XCTestCase {
         // none of them before.
         let own = XCUIApplication()
         own.launch()
-        XCTAssertTrue(own.wait(for: .runningForeground, timeout: 60), "Andarium did not start")
+        XCTAssertTrue(own.wait(for: .runningForeground, timeout: 60), "Hyparium did not start")
         sleep(10)
         own.terminate()
         let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
@@ -260,12 +260,12 @@ final class AddToHomeUITests: XCTestCase {
         // Andarium's page: its name, then a tile for each of its apps. The
         // tiles are asked of the application and can come a moment later.
         XCTAssertTrue(
-            shortcuts.staticTexts["Andarium"].firstMatch.waitForExistence(timeout: 30),
-            "Shortcuts does not show Andarium's page: \(shortcuts.debugDescription)")
+            shortcuts.staticTexts["Hyparium"].firstMatch.waitForExistence(timeout: 30),
+            "Shortcuts does not show Hyparium's page: \(shortcuts.debugDescription)")
         attach("shortcuts-page", of: shortcuts)
         let tile = shortcuts.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] 'Comet Hop'")).firstMatch
         let found = tile.waitForExistence(timeout: 60)
         attach("shortcuts-3", of: shortcuts)
-        XCTAssertTrue(found, "Andarium's page has no tile for Comet Hop: \(shortcuts.debugDescription)")
+        XCTAssertTrue(found, "Hyparium's page has no tile for Comet Hop: \(shortcuts.debugDescription)")
     }
 }

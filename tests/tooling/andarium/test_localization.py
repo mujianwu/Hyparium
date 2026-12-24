@@ -40,7 +40,7 @@ ARABIC_CATEGORIES = ("zero", "one", "two", "few", "many", "other")
 RLM, FSI, PDI = "\u200f", "\u2068", "\u2069"
 ISOLATED_PAIR = f"{RLM}{FSI}%1$@{PDI} من {FSI}%2$@{PDI}"
 PHRASE = "Open ${target} in ${applicationName}"
-APP = "Andarium"
+APP = "Hyparium"
 # A word of the fixture's permission texts, in each language.
 WORD = {
     "ja": "麦克风",
@@ -2072,8 +2072,8 @@ class CheckTests(unittest.TestCase):
 
     def test_a_localized_application_name_that_is_empty_or_not_the_name(self) -> None:
         for language, text in (
-            *(("es", text) for text in ("", " ", "Andarium Móvil", "Andárium")),
-            *(("ar", text) for text in ("", " ", "أندريوم", "Andarium الجوال")),
+            *(("es", text) for text in ("", " ", "Hyparium Móvil", "Hypárium")),
+            *(("ar", text) for text in ("", " ", "أندريوم", "Hyparium الجوال")),
         ):
             with self.subTest(language=language, text=text):
                 self.setUp()
@@ -2082,17 +2082,17 @@ class CheckTests(unittest.TestCase):
                     "localizations": {"en": unit(APP), language: unit(text)}
                 }
                 self.assertFinds(
-                    f"CFBundleDisplayName' ({language}): is {text!r}, not the name 'Andarium'"
+                    f"CFBundleDisplayName' ({language}): is {text!r}, not the name 'Hyparium'"
                 )
         self.setUp()
         self.tree.files["InfoPlist"]["strings"]["CFBundleName"] = {
             "localizations": {"ja": unit("")}
         }
-        self.assertFinds("CFBundleName' (ja): is '', not the name 'Andarium'")
+        self.assertFinds("CFBundleName' (ja): is '', not the name 'Hyparium'")
 
     def test_a_localized_application_name_is_compared_as_supplied(self) -> None:
         for language in ("es", "ar"):
-            for text in (" Andarium", "Andarium ", " Andarium ", "Andarium\n", "\tAndarium"):
+            for text in (" Hyparium", "Hyparium ", " Hyparium ", "Hyparium\n", "\tHyparium"):
                 with self.subTest(language=language, text=text):
                     self.setUp()
                     names = self.tree.files["InfoPlist"]["strings"]
@@ -2100,18 +2100,18 @@ class CheckTests(unittest.TestCase):
                         "localizations": {"en": unit(APP), language: unit(text)}
                     }
                     self.assertFinds(
-                        f"CFBundleDisplayName' ({language}): is {text!r}, not the name 'Andarium'"
+                        f"CFBundleDisplayName' ({language}): is {text!r}, not the name 'Hyparium'"
                     )
                     self.setUp()
                     self.tree.files["InfoPlist"]["strings"]["CFBundleName"] = {
                         "localizations": {language: unit(text)}
                     }
                     self.assertFinds(
-                        f"CFBundleName' ({language}): is {text!r}, not the name 'Andarium'"
+                        f"CFBundleName' ({language}): is {text!r}, not the name 'Hyparium'"
                     )
 
     def test_a_localized_application_name_that_is_not_text_is_a_diagnostic(self) -> None:
-        for value in (None, 5, True, ["Andarium"], {"name": "Andarium"}):
+        for value in (None, 5, True, ["Hyparium"], {"name": "Hyparium"}):
             with self.subTest(value=value):
                 self.setUp()
                 names = self.tree.files["InfoPlist"]["strings"]
@@ -2122,7 +2122,7 @@ class CheckTests(unittest.TestCase):
                     }
                 }
                 self.assertFinds(
-                    "CFBundleDisplayName' (es): is " + repr(value) + ", not the name 'Andarium'"
+                    "CFBundleDisplayName' (es): is " + repr(value) + ", not the name 'Hyparium'"
                 )
 
     def test_a_value_that_is_not_text_is_a_diagnostic_wherever_the_check_reads_one(self) -> None:

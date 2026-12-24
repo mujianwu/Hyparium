@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "A10000000000000000000006"
-               BuildableName = "AndariumPreview.app"
+               BuildableName = "HypariumPreview.app"
                BlueprintName = "AndariumPreview"
                ReferencedContainer = "container:Andarium.xcodeproj">
             </BuildableReference>
@@ -55,7 +55,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "A10000000000000000000006"
-            BuildableName = "AndariumPreview.app"
+            BuildableName = "HypariumPreview.app"
             BlueprintName = "AndariumPreview"
             ReferencedContainer = "container:Andarium.xcodeproj">
          </BuildableReference>

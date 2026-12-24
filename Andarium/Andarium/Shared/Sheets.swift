@@ -123,7 +123,7 @@ struct SystemSheet: View {
 /// The app, the system it carries and the notices for what is in it. Read-only.
 struct InfoSheet: View {
     /// The project's page on GitHub.
-    static let projectURL = URL(string: "https://github.com/imxieyi/Kernarium")!
+    static let projectURL = URL(string: "https://github.com/mujianwu/Kernarium")!
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -141,7 +141,7 @@ struct InfoSheet: View {
                         StackMark(lit: true, width: 62)
                             .frame(width: 80)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Andarium").font(.title3.weight(.semibold))
+                            Text("Hyparium").font(.title3.weight(.semibold))
                             Text("Version \(model.system.appVersion)")
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)

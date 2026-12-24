@@ -60,9 +60,9 @@ final class LocationNoticeUITests: XCTestCase {
     func testWhenIOSDoesNotAllowAndroidIsTold() {
         let app = launch("session-location-not-allowed")
         XCTAssertTrue(element(app, "location-notice").waitForExistence(timeout: 20), "no notice")
-        XCTAssertTrue(app.staticTexts["Andarium can\u{2019}t use the location"].exists)
+        XCTAssertTrue(app.staticTexts["Hyparium can\u{2019}t use the location"].exists)
         XCTAssertTrue(
-            app.staticTexts["Android asked for it. Allow Location for Andarium in Settings."].exists)
+            app.staticTexts["Android asked for it. Allow Location for Hyparium in Settings."].exists)
         XCTAssertTrue(app.buttons["Open Settings"].exists)
         XCTAssertTrue(app.buttons["Not now"].exists)
         XCTAssertFalse(app.buttons["Turn On"].exists, "a refusal cannot be turned on from here")

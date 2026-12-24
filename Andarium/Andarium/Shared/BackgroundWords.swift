@@ -10,7 +10,7 @@ enum BackgroundWords {
     static let sectionTitle: LocalizedStringKey = "Background"
     static let rowTitle = String(
         localized: "When you leave",
-        comment: "The row of Home's Background section whose menu says what Android does when the person leaves Andarium. Its current choice is the line under it.")
+        comment: "The row of Home's Background section whose menu says what Android does when the person leaves Hyparium. Its current choice is the line under it.")
 
     /// The name of a choice, in the row and in its menu. A mode that is not
     /// offered is in force as Pause (`BackgroundModeOffer.effective`).
@@ -19,7 +19,7 @@ enum BackgroundWords {
         case .pause:
             return String(
                 localized: "Pause Android",
-                comment: "A choice of Home's \"When you leave\": Android pauses while Andarium is out of the foreground.")
+                comment: "A choice of Home's \"When you leave\": Android pauses while Hyparium is out of the foreground.")
         case .media:
             return String(
                 localized: "Keep media playing",

@@ -573,7 +573,7 @@ struct MicrophoneRow: View {
             ))
             .labelsHidden()
         }
-        .accessibilityHint(denied ? String(localized: "Andarium is not allowed to use the microphone. Turning this on offers to open Settings.") : "")
+        .accessibilityHint(denied ? String(localized: "Hyparium is not allowed to use the microphone. Turning this on offers to open Settings.") : "")
     }
 }
 
@@ -716,7 +716,7 @@ struct MicrophoneAccessAlert: ViewModifier {
             Button("Open Settings") { model.openMicrophoneSettings() }
             Button("Not now", role: .cancel) {}
         } message: {
-            Text(String(localized: "Turn on Microphone for Andarium in Settings.").keepingTogether)
+            Text(String(localized: "Turn on Microphone for Hyparium in Settings.").keepingTogether)
         }
     }
 }

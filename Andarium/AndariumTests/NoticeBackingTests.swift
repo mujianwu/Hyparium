@@ -111,8 +111,8 @@ struct NoticeBackingTests {
     @Test func theWordsOnABorderedButtonAreTheCatalogsColourInItsTwoShades() throws {
         let named = try #require(UIColor(named: "NoticeButtonWords"), "the asset catalog has no NoticeButtonWords")
         let measured: [(Look, (r: CGFloat, g: CGFloat, b: CGFloat))] = [
-            (Look(style: .light, contrast: .normal), (0.04, 0.33, 0.31)),
-            (Look(style: .dark, contrast: .normal), (0.50, 0.86, 0.83)),
+            (Look(style: .light, contrast: .normal), (16.0 / 255, 60.0 / 255, 159.0 / 255)),
+            (Look(style: .dark, contrast: .normal), (193.0 / 255, 226.0 / 255, 1.0)),
         ]
         for (look, expected) in measured {
             for color in [named, NoticeBacking.buttonWords] {
@@ -125,7 +125,7 @@ struct NoticeBackingTests {
     }
 
     /// White words on a prominent button's fill: dark mode uses the notice's
-    /// fill, which is 4.5:1 or more (the dark accent is 3.7:1); light mode keeps
+    /// fill, which is 4.5:1 or more; light mode keeps
     /// the system's, which is the accent.
     @Test func theWhiteWordsOnAProminentButtonReachFourPointFiveToOneInDarkMode() throws {
         let dark = Look(style: .dark, contrast: .normal).traits
@@ -241,8 +241,8 @@ struct NoticeBackingTests {
     // MARK: The cards over a running session
 
     /// The screen reader card is drawn with the notices' prominent button:
-    /// white words on a fill that is 4.5:1 or more in both appearances (the
-    /// system's dark accent is 3.7:1), whether it asks, asks again after a
+    /// white words on a fill that is 4.5:1 or more in both appearances whether
+    /// it asks, asks again after a
     /// failure or says the system has no screen reader. The fill is read from
     /// the pixels of the card as the window draws it.
     @Test(arguments: [Look(style: .light, contrast: .normal), Look(style: .dark, contrast: .normal)])
@@ -269,8 +269,8 @@ struct NoticeBackingTests {
     }
 
     /// The busy card's Done and OK are the notices' prominent button: white
-    /// words on a fill that is 4.5:1 or more in both appearances (the system's
-    /// dark accent is 3.7:1), read from the pixels of the card.
+    /// words on a fill that is 4.5:1 or more in both appearances,
+    /// read from the pixels of the card.
     @Test(arguments: [Look(style: .light, contrast: .normal), Look(style: .dark, contrast: .normal)])
     func theWhiteWordsOnTheBusyCardsProminentButtonReachFourPointFiveToOne(_ look: Look) async throws {
         for style in [BusyResult.Style.success, .failure] {

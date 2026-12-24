@@ -20,7 +20,7 @@ public enum GuestSms {
     public static let maximumNameLength = 11
     public static let maximumNumberDigits = 20
     /// The sender a message carries when the person has kept none.
-    public static let defaultSender = "Andarium"
+    public static let defaultSender = "Hyparium"
 
     /// Use the legacy rules until the running guest declares GSM 7-bit names.
     public enum SenderRules: Equatable, Sendable {

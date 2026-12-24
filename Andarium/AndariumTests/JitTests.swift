@@ -411,7 +411,7 @@ struct JitStatusTests {
                 == "Started without JIT: the launch keeps the gadget engine.")
         var unavailable = JitStatus(available: false, policy: .requireJit)
         unavailable.read(debuggerAttached: false, guest: guest, memoryFitsGuest: false)
-        #expect(unavailable.fallbackLogWhenNotUsed == "Started without JIT: this copy of Andarium cannot use it.")
+        #expect(unavailable.fallbackLogWhenNotUsed == "Started without JIT: this copy of Hyparium cannot use it.")
         // An ordinary launch says nothing where the JIT is not offered.
         #expect(JitStatus(available: false).fallbackLogWhenNotUsed == nil)
     }
@@ -500,7 +500,7 @@ struct JitStatusLookTests {
     }
 
     @Test func theStepsThatTellWhatToOpenSayStikDebug() {
-        #expect(JitStatus.State.off.look.step == "To use JIT, open Andarium from StikDebug.")
+        #expect(JitStatus.State.off.look.step == "To use JIT, open Hyparium from StikDebug.")
         #expect(JitStatus.State.needsReopen.look.step?.contains("StikDebug") == true)
         // "Universal script" is StikDebug's own name and stays English everywhere.
         #expect(JitStatus.State.failed.look.step?.contains("universal script") == true)
@@ -516,7 +516,7 @@ struct JitStatusLookTests {
 
     @Test func aRowWithAStepIsReadAsOneElement() {
         let look = JitStatus.State.off.look
-        #expect(look.spoken == "JIT is off, To use JIT, open Andarium from StikDebug.")
+        #expect(look.spoken == "JIT is off, To use JIT, open Hyparium from StikDebug.")
         #expect(JitStatus.State.active.look.spoken == "JIT is on")
     }
 }
@@ -879,7 +879,7 @@ struct JitModelTests {
         model.jitLog = { lines.append($0) }
         let onJit = await model.startOnJit(standard)
         #expect(!onJit)
-        #expect(lines == ["Started without JIT: this copy of Andarium cannot use it."])
+        #expect(lines == ["Started without JIT: this copy of Hyparium cannot use it."])
         // An ordinary launch says nothing there.
         let (ordinary, _) = self.model(available: false)
         var ordinaryLines: [String] = []
@@ -1043,7 +1043,7 @@ struct JitModelTests {
         let status = model.jitStatus
         #expect(status.state == .off)
         #expect(status.state.look.title == "JIT is off")
-        #expect(status.state.look.step == "To use JIT, open Andarium from StikDebug.")
+        #expect(status.state.look.step == "To use JIT, open Hyparium from StikDebug.")
         let onJit = await model.startOnJit(standard)
         #expect(!onJit)
         // The boot never says it is preparing the JIT, nothing was asked of
@@ -1560,7 +1560,7 @@ struct StikDebugCallLookTests {
     }
 
     @Test func theExistingLooksAreAsTheyWere() {
-        #expect(JitStatus.State.off.look.step == "To use JIT, open Andarium from StikDebug.")
+        #expect(JitStatus.State.off.look.step == "To use JIT, open Hyparium from StikDebug.")
         #expect(JitStatus.State.off.look.opensGuide)
         #expect(JitStatus.State.preparing.look.title == "Preparing JIT")
         #expect(JitStatus.State.active.look.title == "JIT is on")
@@ -2117,8 +2117,8 @@ struct StikDebugCallModelTests {
         let reads = r.driver.attachmentReads
         let waits = r.pacer.waits.count
         await settle()
-        #expect(r.driver.attachmentReads == reads, "read the attachment while Andarium was not active")
-        #expect(r.pacer.waits.count == waits, "slept on while Andarium was not active")
+        #expect(r.driver.attachmentReads == reads, "read the attachment while Hyparium was not active")
+        #expect(r.pacer.waits.count == waits, "slept on while Hyparium was not active")
         #expect(r.model.jitStatus.state == .waiting)
 
         // Back at the front with nothing attached: the wait goes on to the
@@ -2143,7 +2143,7 @@ struct StikDebugCallModelTests {
         r.pacer.holds = false
         r.pacer.release()
         await settle()
-        #expect(r.driver.jitAsked.isEmpty, "the memory was prepared while Andarium was away")
+        #expect(r.driver.jitAsked.isEmpty, "the memory was prepared while Hyparium was away")
 
         r.model.applicationActive = true
         await settle()
@@ -2301,7 +2301,7 @@ struct StikDebugCallModelTests {
         await until { r.model.jitStatus.state == .timedOut }
         #expect(r.model.jitStatus.state == .timedOut)
         #expect(said.texts == [JitStatusLook.timedOut.spoken])
-        #expect(r.driver.attachmentReads == reads, "the attachment was read while Andarium was away")
+        #expect(r.driver.attachmentReads == reads, "the attachment was read while Hyparium was away")
         #expect(r.driver.jitAsked.isEmpty)
         #expect(!r.model.jitCoordinator.startWaitsForStikDebug, "Start stays held by a wait that is over")
         #expect(r.model.jitTurnOnOffered)
@@ -2333,7 +2333,7 @@ struct StikDebugCallModelTests {
 
         r.driver.debuggerAttached = true
         r.model.applicationActive = false
-        #expect(r.model.jit.debuggerAttached, "the refresh as Andarium resigned did not see the debugger")
+        #expect(r.model.jit.debuggerAttached, "the refresh as Hyparium resigned did not see the debugger")
         r.driver.debuggerAttached = staysAttached
         r.pacer.holds = false
         r.pacer.release()
@@ -2345,8 +2345,8 @@ struct StikDebugCallModelTests {
         await until { r.model.jit.call == .timedOut || r.model.jit.call == .none }
         #expect(r.model.jit.call == .timedOut, "the wait did not end as a timeout")
         #expect(said.texts == [JitStatusLook.timedOut.spoken])
-        #expect(r.driver.attachmentReads == reads, "the attachment was read while Andarium was away")
-        #expect(r.driver.jitAsked.isEmpty, "the memory was prepared while Andarium was away")
+        #expect(r.driver.attachmentReads == reads, "the attachment was read while Hyparium was away")
+        #expect(r.driver.jitAsked.isEmpty, "the memory was prepared while Hyparium was away")
         #expect(r.model.jitStatus.state == .timedOut, "the row does not show the timeout")
         #expect(r.model.jitTurnOnOffered, "the call is not offered again")
 
@@ -2390,7 +2390,7 @@ struct StikDebugCallModelTests {
         await until { r.model.jit.call == .timedOut }
         await settle()
         #expect(r.model.jitStatus.state == .timedOut)
-        #expect(r.watch.waits.isEmpty && r.watch.sleepers == 0, "a watch began while Andarium was away")
+        #expect(r.watch.waits.isEmpty && r.watch.sleepers == 0, "a watch began while Hyparium was away")
 
         // The return reads the debugger, finds none, and the watch begins.
         r.model.applicationActive = true
@@ -2426,7 +2426,7 @@ struct StikDebugCallModelTests {
         await until { r.watch.sleepers == 0 }
         let reads = r.driver.attachmentReads
         await settle()
-        #expect(r.watch.sleepers == 0 && r.watch.waits.count == 1, "the watch slept while Andarium was away")
+        #expect(r.watch.sleepers == 0 && r.watch.waits.count == 1, "the watch slept while Hyparium was away")
         #expect(r.driver.attachmentReads == reads)
 
         r.model.applicationActive = true
@@ -2461,7 +2461,7 @@ struct StikDebugCallModelTests {
         let reads = r.driver.attachmentReads
         await settle()
         #expect(r.watch.waits.count == 1, "the watch slept again")
-        #expect(r.driver.attachmentReads == reads, "the attachment was read after Andarium resigned")
+        #expect(r.driver.attachmentReads == reads, "the attachment was read after Hyparium resigned")
     }
 
     /// A debugger that vanished while the first poll slept, a second tap, and

@@ -95,7 +95,7 @@ final class VirtualMachinesUITests: XCTestCase {
         openSheet(app)
         open(app, root: "Work")
         app.buttons["Choose for next start"].tap()
-        let alert = app.alerts["Close and reopen Andarium"]
+        let alert = app.alerts["Close and reopen Hyparium"]
         XCTAssertTrue(alert.waitForExistence(timeout: 5), "choosing another says nothing")
         XCTAssertTrue(alert.staticTexts.containing(NSPredicate(format: "label CONTAINS 'Work' AND label CONTAINS 'Default'")).firstMatch.exists, alert.debugDescription)
         // Nothing ends the application: only OK is offered.
@@ -110,7 +110,7 @@ final class VirtualMachinesUITests: XCTestCase {
         done.tap()
         XCTAssertTrue(row(app).waitForExistence(timeout: 5))
         XCTAssertTrue(row(app).label.contains("Next start: Work"), row(app).label)
-        XCTAssertTrue(app.staticTexts["Close and reopen Andarium to start “Work”."].exists)
+        XCTAssertTrue(app.staticTexts["Close and reopen Hyparium to start “Work”."].exists)
     }
 
     @MainActor
@@ -197,7 +197,7 @@ final class VirtualMachinesUITests: XCTestCase {
         XCTAssertTrue(create.isEnabled)
         create.tap()
         XCTAssertTrue(field.waitForNonExistence(timeout: 5))
-        let alert = app.alerts["Close and reopen Andarium"]
+        let alert = app.alerts["Close and reopen Hyparium"]
         XCTAssertTrue(alert.waitForExistence(timeout: 5), "the new profile is not said to be chosen")
         alert.buttons["OK"].tap()
         XCTAssertTrue(root(app, "Music").waitForExistence(timeout: 5))

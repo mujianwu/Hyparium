@@ -135,7 +135,7 @@ struct SendFeedbackAskScreenTests {
         sheet.sendWithoutBugReport()
         #expect(fixture.composer.opened == 1)
         let request = try #require(fixture.composer.request)
-        #expect(request.address == "feedback@example.com" && request.subject == "Andarium feedback: Game freezes")
+        #expect(request.address == "feedback@example.com" && request.subject == "Hyparium feedback: Game freezes")
         #expect(request.attachments.isEmpty)
         #expect(!sheet.askingForBugReport)
         sheet.close()

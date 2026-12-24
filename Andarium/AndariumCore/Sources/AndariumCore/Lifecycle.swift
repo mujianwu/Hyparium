@@ -207,7 +207,7 @@ public struct RunEnd: Equatable, Sendable {
             String(localized: "runtime result \(Int(result))", bundle: .module)
         }
         return RunReport.text(
-            appName: "Andarium", appVersion: appVersion, release: system.release, kernel: system.kernel,
+            appName: "Hyparium", appVersion: appVersion, release: system.release, kernel: system.kernel,
             vCPUs: guest?.cores ?? 0, memoryMiB: guest?.memoryMiB ?? 0,
             uptimeSeconds: uptimeSeconds, memoryRefused: memoryRefusedMiB != nil
         ) { elapsed in

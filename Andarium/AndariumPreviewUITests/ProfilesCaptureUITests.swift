@@ -138,14 +138,14 @@ final class ProfilesCaptureUITests: XCTestCase {
             let card = app.descendants(matching: .any).matching(
                 NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@",
                             "\u{201C}Maps\u{201D} is in \u{201C}Work\u{201D}",
-                            ", Already chosen for the next start. Close and reopen Andarium.")).firstMatch
+                            ", Already chosen for the next start. Close and reopen Hyparium.")).firstMatch
             XCTAssertTrue(card.waitForExistence(timeout: 20), "no card that names the app and its chosen profile")
             XCTAssertFalse(card.label.contains("Choose"), card.label)
             XCTAssertFalse(app.buttons["profile-icon-choose"].exists)
             XCTAssertFalse(app.buttons["Choose \u{201C}Work\u{201D}"].exists)
             // The note under the Profiles row still says its own sentence, once.
             XCTAssertEqual(app.staticTexts.matching(
-                NSPredicate(format: "label == %@", "Close and reopen Andarium to start \u{201C}Work\u{201D}.")).count, 1)
+                NSPredicate(format: "label == %@", "Close and reopen Hyparium to start \u{201C}Work\u{201D}.")).count, 1)
         }
     }
 

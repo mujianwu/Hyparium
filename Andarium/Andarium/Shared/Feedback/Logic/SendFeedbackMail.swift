@@ -12,7 +12,7 @@ import Foundation
 /// What the mail Send feedback hands to the system's composer says.
 nonisolated enum SendFeedbackMail {
     /// What the subject starts with, so the receiver can filter on it.
-    static let subjectPrefix = "Andarium feedback: "
+    static let subjectPrefix = "Hyparium feedback: "
     /// The line between what the person wrote and the information block.
     static let separator = "--"
 

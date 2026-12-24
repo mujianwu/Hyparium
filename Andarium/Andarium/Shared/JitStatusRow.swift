@@ -49,8 +49,8 @@ extension JitStatusLook {
     static let off = JitStatusLook(
         symbol: "bolt.slash.fill", tone: .off, title: offTitle,
         step: String(
-            localized: "To use JIT, open Andarium from StikDebug.", table: "JIT",
-            comment: "Under JIT is off on Home: no debugger is attached. Opening Andarium from StikDebug works whether or not Andarium is already open. JIT and StikDebug are names and stay as they are."),
+            localized: "To use JIT, open Hyparium from StikDebug.", table: "JIT",
+            comment: "Under JIT is off on Home: no debugger is attached. Opening Hyparium from StikDebug works whether or not Hyparium is already open. JIT and StikDebug are names and stay as they are."),
         opensGuide: true)
 
     /// StikDebug is preparing the memory; it takes a few seconds.
@@ -69,8 +69,8 @@ extension JitStatusLook {
     static let needsReopen = JitStatusLook(
         symbol: "exclamationmark.triangle.fill", tone: .attention, title: offTitle,
         step: String(
-            localized: "The CPU or memory changed. Close Andarium, then open it from StikDebug.", table: "JIT",
-            comment: "Under JIT is off on Home: the virtual machine's CPU or memory changed after JIT was prepared, and only a new Andarium process can prepare it again. JIT and StikDebug are names and stay as they are."),
+            localized: "The CPU or memory changed. Close Hyparium, then open it from StikDebug.", table: "JIT",
+            comment: "Under JIT is off on Home: the virtual machine's CPU or memory changed after JIT was prepared, and only a new Hyparium process can prepare it again. JIT and StikDebug are names and stay as they are."),
         opensGuide: true)
 
     /// The debugger answered but the memory could not be prepared, or it is
@@ -78,7 +78,7 @@ extension JitStatusLook {
     static let failed = JitStatusLook(
         symbol: "exclamationmark.triangle.fill", tone: .attention, title: offTitle,
         step: String(
-            localized: "Close Andarium, then open it from StikDebug with the universal script.", table: "JIT",
+            localized: "Close Hyparium, then open it from StikDebug with the universal script.", table: "JIT",
             comment: "Under JIT is off on Home: a debugger was attached but JIT could not be prepared. StikDebug is another project's name, and \"universal script\" is the name StikDebug gives its script: keep both in English in every language."),
         opensGuide: true)
 
@@ -97,8 +97,8 @@ extension JitStatusLook {
     /// the debugger was right and there is nothing to mend: no remedy, and the
     /// row does not open the guide.
     static let unsupportedSentence = String(
-        localized: "This copy of Andarium cannot use JIT.", table: "JIT",
-        comment: "Under JIT is off on Home, and the reason on the boot screen's question, when this copy of Andarium cannot prepare JIT at all: there is nothing to do about it. JIT is a name and stays as it is.")
+        localized: "This copy of Hyparium cannot use JIT.", table: "JIT",
+        comment: "Under JIT is off on Home, and the reason on the boot screen's question, when this copy of Hyparium cannot prepare JIT at all: there is nothing to do about it. JIT is a name and stays as it is.")
     static let unsupported = JitStatusLook(
         symbol: "exclamationmark.triangle.fill", tone: .attention, title: offTitle, step: unsupportedSentence)
 
@@ -120,7 +120,7 @@ extension JitStatusLook {
     /// The control under the status where Home offers the call.
     static let turnOn = String(
         localized: "Turn on JIT", table: "JIT",
-        comment: "The button under JIT is off on Home that opens StikDebug, which then turns JIT on for Andarium. JIT and StikDebug are names and stay as they are.")
+        comment: "The button under JIT is off on Home that opens StikDebug, which then turns JIT on for Hyparium. JIT and StikDebug are names and stay as they are.")
 
     /// The JIT page of the project's wiki, opened as the sideloading page is.
     static let guidePage = "wiki/JIT"

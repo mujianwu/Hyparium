@@ -297,7 +297,7 @@ struct SessionDiagnosticsTests {
         let (foreground, _) = model()
         foreground.adoptDiagnostics(in: directory, containers: [], endedOutOfForeground: false)
         #expect(foreground.notice == .sessionEnded(SessionEndNotice(
-            title: "iOS ended Andarium",
+            title: "iOS ended Hyparium",
             text: "Android used almost all the memory iOS allows. A smaller size is safer.")))
 
         // Ended paused out of the foreground: the pause marker's notice stays.

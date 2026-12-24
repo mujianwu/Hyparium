@@ -1,0 +1,393 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.98824,0.99216,1.00000,1.00000",
+          "srgb:0.87451,0.91765,1.00000,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.07843,0.13725,0.25490,1.00000",
+          "srgb:0.01176,0.03137,0.09412,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.5,
+            "y": 0
+          },
+          "stop": {
+            "x": 0.5,
+            "y": 1
+          }
+        }
+      }
+    },
+    {
+      "appearance": "tinted",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.11765,0.11765,0.11765,1.00000",
+          "srgb:0.03137,0.03137,0.03137,1.00000"
+        ]
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Orbit",
+      "layers": [
+        {
+          "name": "Satellites",
+          "image-name-specializations": [
+            {
+              "value": "Satellites.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.16863,0.72941,1.00000,1.00000",
+                  "srgb:0.30588,0.34510,0.99608,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.45098,0.91373,1.00000,1.00000",
+                  "srgb:0.50588,0.49804,1.00000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.96078,0.96078,0.96078,1.00000",
+                  "srgb:0.83529,0.83529,0.83529,1.00000"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Orbit",
+          "image-name-specializations": [
+            {
+              "value": "Orbit.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.07843,0.55294,1.00000,1.00000",
+                  "srgb:0.20784,0.25098,0.92941,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.28235,0.87451,1.00000,1.00000",
+                  "srgb:0.38824,0.49804,1.00000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.85098,0.85098,0.85098,1.00000",
+                  "srgb:0.69804,0.69804,0.69804,1.00000"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.29
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.14
+      },
+      "specular": true
+    },
+    {
+      "name": "Halo",
+      "layers": [
+        {
+          "name": "Halo",
+          "image-name-specializations": [
+            {
+              "value": "Halo.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.07843,0.42353,1.00000,1.00000",
+                  "srgb:0.09412,0.22745,0.87451,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.02745,0.66667,1.00000,1.00000",
+                  "srgb:0.28235,0.46275,1.00000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.92549,0.92549,0.92549,1.00000",
+                  "srgb:0.74118,0.74118,0.74118,1.00000"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.4
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.12
+      },
+      "specular": true
+    },
+    {
+      "name": "Guest",
+      "layers": [
+        {
+          "name": "Guest",
+          "image-name-specializations": [
+            {
+              "value": "Guest.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.20784,0.82745,1.00000,1.00000",
+                  "srgb:0.00000,0.32549,0.98039,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 1,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.63922,1.00000,1.00000,1.00000",
+                  "srgb:0.00000,0.51373,1.00000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 1,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.99216,0.99216,0.99216,1.00000",
+                  "srgb:0.81176,0.81176,0.81176,1.00000"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.45
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.42
+      },
+      "specular": true
+    },
+    {
+      "name": "Host",
+      "layers": [
+        {
+          "name": "Host",
+          "image-name-specializations": [
+            {
+              "value": "Host.svg"
+            }
+          ],
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.21569,0.38824,1.00000,1.00000",
+                  "srgb:0.09412,0.04706,0.81176,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.33725,0.54118,1.00000,1.00000",
+                  "srgb:0.26667,0.21176,1.00000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.2,
+                    "y": 0
+                  },
+                  "stop": {
+                    "x": 0.8,
+                    "y": 1
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.74118,0.74118,0.74118,1.00000",
+                  "srgb:0.52157,0.52157,0.52157,1.00000"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.25
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.09
+      },
+      "specular": true
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}

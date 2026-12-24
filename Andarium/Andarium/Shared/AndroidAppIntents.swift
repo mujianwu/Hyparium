@@ -143,7 +143,7 @@ nonisolated struct AndroidAppRequestError: Error, CustomLocalizedStringResourceC
 
     var localizedStringResource: LocalizedStringResource {
         switch reason {
-        case .notAnApp: "This isn\u{2019}t an Android app that Andarium can open."
+        case .notAnApp: "This isn\u{2019}t an Android app that Hyparium can open."
         case let .inMachine(name): "This app is in the profile \u{201C}\(name)\u{201D}."
         case .machineRemoved: "This app\u{2019}s profile no longer exists."
         }

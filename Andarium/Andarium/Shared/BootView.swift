@@ -131,9 +131,6 @@ struct BootView: View {
     /// The dark screen asks for a dark alert; Recovery's follows the system's.
     private var alertIsDark: Bool { dimmed || colorScheme == .dark }
 
-    /// The app's teal, lightened for the dark alert's buttons.
-    private static let darkAlertTint = Color(red: 0.36, green: 0.82, blue: 0.78)
-
     @ViewBuilder
     private var backdrop: some View {
         if dimmed {
@@ -222,7 +219,7 @@ struct BootView: View {
         guest: Guest, system: SystemInfo, steps: [Step], current: Int
     ) -> some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(kind == .recovery ? "Recovery" : "Andarium")
+            Text(kind == .recovery ? "Recovery" : "Hyparium")
                 .font(.largeTitle.weight(.bold))
                 .padding(.horizontal, 4)
                 .accessibilityAddTraits(.isHeader)
@@ -321,7 +318,7 @@ struct BootView: View {
                     .foregroundStyle(Color.accentColor)
             }
             .accessibilityAddTraits(.isHeader)
-            Text("You can keep waiting, or stop it. To start again after a stop, close and reopen Andarium.")
+            Text("You can keep waiting, or stop it. To start again after a stop, close and reopen Hyparium.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -397,17 +394,15 @@ struct BootView: View {
                 Button("Stop", role: .destructive) { model.stopStart() }
                 Button("Cancel", role: .cancel) { model.confirmingStop = false }
             } message: {
-                Text("To start it again, close Andarium in the App Switcher and open it again.")
+                Text("To start it again, close Hyparium in the App Switcher and open it again.")
             }
             .taskFollowingActive(id: model.confirmingStop) { active in
                 guard active else { return }
                 await PresentedAlert.offer(
                     $stopWithdrawn, while: { model.confirmingStop }, unless: { PresentedAlert.isUp })
             }
-            // Cancel takes the tint: the app's teal is 2.1:1 to 2.3:1 on the
-            // dark alert's glass, this one 4.1:1 to 4.7:1. After the alert,
-            // so the alert is inside it; Stop's own red is inside it too.
-            .tint(alertIsDark ? Self.darkAlertTint : Color.accentColor)
+            // Keep the cancellation action readable over the alert’s dark glass.
+            .tint(alertIsDark ? ProfileDialogTint.dark : Color.accentColor)
             #if FEEDBACK_MAIL
             if model.feedbackAddress != nil {
                 Button {

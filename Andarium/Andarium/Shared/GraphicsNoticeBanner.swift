@@ -186,7 +186,7 @@ struct SessionNoticesOverlay: View {
 enum HeatLimitAlert {
     static let title = String(localized: "Turn off the frame rate limit?")
     static let message = String(
-        localized: "This device gets hotter, the battery drains faster, and iOS may close Andarium. You can turn it back on in Settings › Performance.")
+        localized: "This device gets hotter, the battery drains faster, and iOS may close Hyparium. You can turn it back on in Settings › Performance.")
     static let turnOff = String(localized: "Turn Off")
 }
 

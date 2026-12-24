@@ -44,7 +44,7 @@ nonisolated enum ScreenReaderWords {
     /// Under the switch while a screen reader is on and the switch cannot say
     /// which of several services it is.
     static var turnOffInAndroid: String {
-        String(localized: "Turn it off in Android\u{2019}s accessibility settings.", comment: "Line under the Screen reader switch in Settings, which is dimmed because Andarium cannot tell which of several Android services is the screen reader. \"It\" is the screen reader; the settings are Android's own page, opened by the button below.")
+        String(localized: "Turn it off in Android\u{2019}s accessibility settings.", comment: "Line under the Screen reader switch in Settings, which is dimmed because Hyparium cannot tell which of several Android services is the screen reader. \"It\" is the screen reader; the settings are Android's own page, opened by the button below.")
     }
 
     static func didntChange(turningOn on: Bool) -> String {
@@ -110,7 +110,7 @@ nonisolated enum ScreenReaderWords {
     }
     /// While Android's setup wizard runs and no screen reader is on.
     static var displayHintSetup: String {
-        String(localized: "Setup needs the built-in screen reader: use the on-screen side keys to open Settings and turn it on. You can switch to your own later.", comment: "Spoken hint of the display that shows Android, while Android's first-run setup runs and no screen reader of Android is on. The built-in screen reader is TalkBack; the side keys are Andarium's keys on the screen's edge; Settings is Andarium's Settings. Your own is another screen reader the person installs in Android.")
+        String(localized: "Setup needs the built-in screen reader: use the on-screen side keys to open Settings and turn it on. You can switch to your own later.", comment: "Spoken hint of the display that shows Android, while Android's first-run setup runs and no screen reader of Android is on. The built-in screen reader is TalkBack; the side keys are Hyparium's keys on the screen's edge; Settings is Hyparium's Settings. Your own is another screen reader the person installs in Android.")
     }
 
     /// What the display says of the screen reader, from the session's state.
