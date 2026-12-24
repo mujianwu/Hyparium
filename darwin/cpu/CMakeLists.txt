@@ -785,11 +785,12 @@ if(UML_BUILD_UNIT_TESTS)
         PUBLIC uml_arm64_jit uml_arm64_execution_helpers
     )
 
-    # The measurement counters' reporter compiled with the option on, whatever
-    # the build's own value is: the unit test of its sums links it, and the
-    # packaging check is shown to refuse it.
+    # Test the reporter and shadows against the real indirect table with
+    # measurement enabled regardless of the product setting. The packaging
+    # check must reject this probe.
     _uml_add_cpu_objects(uml_arm64_jit_measurement_probe native
         arm64/jit/jit_measurement.cpp
+        arm64/jit/v2/v2_indirect.cpp
     )
     target_compile_definitions(uml_arm64_jit_measurement_probe PRIVATE UML_JIT_MEASUREMENT=1)
 

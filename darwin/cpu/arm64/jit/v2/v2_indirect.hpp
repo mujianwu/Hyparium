@@ -94,6 +94,7 @@ private:
 	/* The rows' view of the overflow state
 	 * (arm64_jit_v2_table_inspectors.hpp). */
 	friend struct IndirectTableInspector;
+	friend class ProbeShadow;
 
 	std::unique_ptr<IndirectEntry[]> entries_;
 	std::unique_ptr<UnitId[]> owners_;

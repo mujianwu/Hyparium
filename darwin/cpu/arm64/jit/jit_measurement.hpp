@@ -239,7 +239,7 @@ namespace uml::cpu::arm64 {
    * of another that holds a tag, of one whose unit was retired already), the \
    * entries a retirement cleared and the whole clearings. The shadow tables  \
    * see every training and retirement and say how many of the trained        \
-   * misses a second way (4096 sets of two, replaced in turn), a table of     \
+   * misses a table of 4096 sets of two (replaced in turn), a table of        \
    * 8192 entries and a table that forgets nothing would have served; the     \
    * desyncs are the misses at which the shadow of the real table differed    \
    * from it (a fault of the shadow, zero when it is right). */               \

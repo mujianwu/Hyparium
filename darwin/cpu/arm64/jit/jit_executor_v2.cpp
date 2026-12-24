@@ -548,13 +548,13 @@ void JitExecutor::Implementation::v2_forget_displaced_contexts() noexcept {
 #if UML_JIT_MEASUREMENT
 void JitExecutor::Implementation::v2_measure_training(
     std::uint64_t target, std::uint64_t tag_bits, v2::UnitId owner,
-    std::uint64_t key_before) {
+    const v2::ProbeShadow::Set &before) {
   auto &links = *v2_context_->links;
   ++measurement_.v2_probe_trains;
   if (probe_shadow_ == nullptr)
     probe_shadow_ = std::make_unique<v2::ProbeShadow>();
   const auto verdict =
-      probe_shadow_->miss(target, tag_bits, owner, key_before);
+      probe_shadow_->miss(target, tag_bits, owner, before);
   measurement_.v2_shadow_served_2way += verdict.two_way;
   measurement_.v2_shadow_served_8k += verdict.wide;
   measurement_.v2_shadow_served_any += verdict.any;
@@ -562,11 +562,11 @@ void JitExecutor::Implementation::v2_measure_training(
   /* The entry the training replaced named another target that was still
    * live, unless its unit has been retired since (a context that was wiped
    * leaves such entries behind). */
-  if (key_before != 0 && key_before != (target | tag_bits)) {
-    if (verdict.prior_owner != v2::no_unit &&
-        links.patches.dead(verdict.prior_owner))
+  if (verdict.displaced.key != 0) {
+    if (verdict.displaced.owner != v2::no_unit &&
+        links.patches.dead(verdict.displaced.owner))
       ++measurement_.v2_probe_displaced_dead;
-    else if ((key_before >> 48U) == (tag_bits >> 48U))
+    else if ((verdict.displaced.key >> 48U) == (tag_bits >> 48U))
       ++measurement_.v2_probe_displaced_same;
     else
       ++measurement_.v2_probe_displaced_other;
@@ -662,13 +662,8 @@ void JitExecutor::Implementation::v2_prepare_entry(
       /* Any unit but one that only a dispatch may enter: the unit tests
        * what it needs of the dispatch at its own entry. */
 #if UML_JIT_MEASUREMENT
-      const auto set_base =
-          v2::IndirectTable::index_of(translation_key_pc(block_key)) *
-          v2::indirect_ways;
-      const auto key_before =
-          links.indirect.entries()[set_base].key == 0
-              ? std::uint64_t{0}
-              : links.indirect.entries()[set_base + 1U].key;
+      const auto before = v2::ProbeShadow::capture(
+          links.indirect, translation_key_pc(block_key));
 #endif
       if (!links.patches.dispatch_only(unit) &&
           links.indirect.train(translation_key_pc(block_key),
@@ -676,7 +671,7 @@ void JitExecutor::Implementation::v2_prepare_entry(
                                links.patches.entry_of(unit), unit)) {
 #if UML_JIT_MEASUREMENT
         v2_measure_training(translation_key_pc(block_key), pending.tag_bits,
-                            unit, key_before);
+                            unit, before);
 #endif
 #if UML_JIT_RUNTIME_DIAGNOSTICS
         ++cache_validation_diagnostics_.v2_indirect_trains;

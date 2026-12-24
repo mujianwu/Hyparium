@@ -124,6 +124,44 @@ void loop_and_retry(Fixture& fixture) {
         "A32 parts cover the request within three percent");
 }
 
+void v2_indirect_collisions(Fixture& fixture) {
+    // All three targets have the same folded set index. A hit on A does
+    // not promote it, so C evicts A and the final branch trains it again.
+    constexpr unsigned a = 0x100, b = a ^ 0x2004, c = a ^ 0x4008;
+    fixture.code32(0, {0xd61f'0020U}); // br x1
+    for (const auto offset : {a, b, c})
+        fixture.code32(offset, {0xd400'0001U}); // svc #0
+    auto engine = Fixture::new_engine();
+    uml::memory::StaticGuestMemory memory;
+    const auto generation = fixture.generation();
+    memory.prepare(generation, darwin_uml_static_vm_sequences(generation).mapping_changes);
+    const auto before = census();
+    for (const auto offset : {a, b, a, c, a}) {
+        arm64::CpuState cpu{};
+        cpu.pc = code_base;
+        cpu.registers[1] = code_base + offset;
+        uml::cpu::ExecutionRequest request{.cpu = cpu,
+            .memory = memory,
+            .translated_memory = &memory,
+            .generation = generation,
+            .instruction_budget = 8};
+        const auto result = engine->run(request);
+        require(result.reason == uml::cpu::ExitReason::system_call &&
+                result.retired_instructions == 2 && cpu.pc == code_base + offset + 4,
+            "the measured branch reaches its target");
+    }
+    const auto after = census();
+    const auto delta = [&](const char* field) {
+        return value(after, field) - value(before, field);
+    };
+    require(delta("v2_probe_trains") == 4 && delta("v2_probe_hits_host") == 1 &&
+            delta("v2_probe_displaced_same") == 2 && delta("v2_probe_displaced_other") == 0 &&
+            delta("v2_probe_displaced_dead") == 0, "only the third and fourth trains evict");
+    require(delta("v2_shadow_desyncs") == 0 && delta("v2_shadow_served_2way") == 1 &&
+            delta("v2_shadow_served_8k") == 1 && delta("v2_shadow_served_any") == 1,
+        "the replica matches both ways and each larger table retains A");
+}
+
 void v2_placement(Fixture& fixture) {
   // The v2 length finder gives every nonempty fetch at least one word.
   // Exercise the actual placement route with a legal terminating unit.
@@ -219,10 +257,11 @@ int main() {
     const auto budget = arm64::minimum_jit_cache_budget_per_executor();
     require(uml::cpu::set_translation_cache_budget(budget * 2, 2, budget),
         "minimum product cache budget");
-    Fixture fixture{0x1a32'0000, 2};
+    Fixture fixture{0x1a32'0000, 5};
     loop_and_retry(fixture);
     v2_placement(fixture);
     v2_tracked_install(fixture);
+    v2_indirect_collisions(fixture);
     a32_executor_counts_svc_and_fault_separately(fixture);
     std::puts("JIT measurement executor tests passed");
 }

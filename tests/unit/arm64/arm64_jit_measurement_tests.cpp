@@ -627,143 +627,123 @@ namespace v2 = ::uml::cpu::arm64::jit::v2;
 
 constexpr std::uint64_t first_tag = v2::indirect_tag_bits(1, 0);
 constexpr std::uint64_t other_tag = v2::indirect_tag_bits(2, 0);
-/* Three targets of one set of the real table (and of the table of twice the
- * entries): flipping bits 14 and 2, or 15 and 3, leaves the folded index the
- * same, and the second flip leaves its thirteenth bit, which the wide table
- * indexes with, the same too; the first flip changes that bit. */
+/* All five targets fold to one real set. B differs at index bit 11,
+ * C at bit 12, and D and E collide with A in both larger tables. */
 constexpr std::uint64_t target_a = 0x7f00'1230ULL;
-constexpr std::uint64_t target_same_set = target_a ^ 0x2004U;
-constexpr std::uint64_t target_same_slot = target_a ^ 0x4008U;
+constexpr std::uint64_t target_b = target_a ^ 0x2004U;
+constexpr std::uint64_t target_c = target_a ^ 0x4008U;
+constexpr std::uint64_t target_d = target_a ^ 0x8010U;
+constexpr std::uint64_t target_e = target_a ^ 0x10020U;
+static_assert(v2::indirect_index_of(target_a) == v2::indirect_index_of(target_b));
+static_assert(v2::indirect_index_of(target_a) == v2::indirect_index_of(target_c));
+static_assert(v2::indirect_index_of(target_a) == v2::indirect_index_of(target_d));
+static_assert(v2::indirect_index_of(target_a) == v2::indirect_index_of(target_e));
 
-/* The real table the dispatcher keeps, as a model: one entry per index, the
- * key it names. A training reports the key it found there. */
-struct RealTable final {
-	std::array<std::uint64_t, v2::indirect_set_count> key{};
+struct MeasuredTable final {
+	v2::IndirectTable real;
 	v2::ProbeShadow shadow;
 
 	v2::ProbeShadow::Verdict train(std::uint64_t target, std::uint64_t tag,
 				       v2::UnitId owner)
 	{
-		const auto index = v2::indirect_index_of(target);
-		const auto before = key[index];
-		key[index] = target | tag;
-		return shadow.miss(target, tag, owner, before);
+		const auto before = v2::ProbeShadow::capture(real, target);
+		require(real.train(target, tag, this, owner), "the real table trained");
+		const auto verdict = shadow.miss(target, tag, owner, before);
+		require(!verdict.desync, "the replica agrees with both ways");
+		return verdict;
+	}
+
+	void retire(v2::UnitId owner)
+	{
+		const auto dead = [](const void *self, v2::UnitId unit) noexcept {
+			return unit == *static_cast<const v2::UnitId *>(self);
+		};
+		require(real.clear_dead(dead, &owner) == 1, "one real entry retired");
+		shadow.retire([owner](v2::UnitId unit) { return unit == owner; });
 	}
 };
 
-void the_shadows_agree_on_where_the_three_targets_collide()
+void only_the_third_collision_displaces_a_target()
 {
-	require(v2::indirect_index_of(target_a) ==
-			v2::indirect_index_of(target_same_set) &&
-		v2::indirect_index_of(target_a) ==
-			v2::indirect_index_of(target_same_slot),
-		"the targets share an entry of the real table");
-	const auto wide = [](std::uint64_t target) {
-		return ((target ^ (target >> v2::indirect_fold_shift)) >>
-			v2::indirect_index_shift) &
-		       (2U * v2::indirect_set_count - 1U);
-	};
-	require(wide(target_a) != wide(target_same_set) &&
-		wide(target_a) == wide(target_same_slot),
-		"the table of twice the entries tells the first two apart only");
-}
-
-void a_second_way_and_a_wider_table_serve_what_the_real_one_lost()
-{
-	RealTable table;
+	MeasuredTable table;
 	auto verdict = table.train(target_a, first_tag, 1);
 	require(!verdict.two_way && !verdict.wide && !verdict.any &&
-		!verdict.desync, "a first miss is served by nothing");
-	verdict = table.train(target_same_set, first_tag, 2);
-	require(!verdict.any && !verdict.desync, "the partner is new");
-	/* The real table now names the partner. */
+		!verdict.displaced.key, "a cold training displaces nothing");
+	verdict = table.train(target_b, first_tag, 2);
+	require(!verdict.any && !verdict.displaced.key, "both targets fit");
+	verdict = table.train(target_c, first_tag, 3);
+	require(verdict.displaced.key == (first_tag | target_a) &&
+		verdict.displaced.owner == 1, "the older training was displaced");
 	verdict = table.train(target_a, first_tag, 1);
-	require(verdict.two_way, "the second way still holds the first target");
-	require(verdict.wide, "so does the table of twice the entries");
-	require(verdict.any && !verdict.desync, "and the one that forgets nothing");
-	require(verdict.prior_owner == 2, "the entry replaced was the partner's");
+	require(verdict.two_way && verdict.wide && verdict.any,
+		"the 4096 sets separate B and the 8192 slots separate B and C");
+	require(verdict.displaced.owner == 2, "the next training displaced B");
 }
 
-void three_targets_of_one_slot_displace_the_second_way_in_turn()
+void the_larger_tables_differ_on_capacity_and_replacement()
 {
-	RealTable table;
+	MeasuredTable table;
 	(void)table.train(target_a, first_tag, 1);
-	(void)table.train(target_same_set, first_tag, 2);
-	(void)table.train(target_same_slot, first_tag, 3);
-	/* The third target took the first way (the toggle began there), and a
-	 * missed first target takes the second, the partner's. */
+	(void)table.train(target_d, first_tag, 2);
+	(void)table.train(target_b, first_tag, 3);
 	auto verdict = table.train(target_a, first_tag, 1);
-	require(!verdict.two_way, "two ways hold two of the three");
-	require(!verdict.wide, "the first and third share the one slot");
-	require(verdict.any && !verdict.desync, "the unbounded one holds all");
-	verdict = table.train(target_same_set, first_tag, 2);
-	require(!verdict.two_way, "the partner was replaced in turn");
-	require(verdict.wide, "the table of twice the entries has its own slot");
-	require(verdict.any && !verdict.desync, "the replica kept up");
+	require(verdict.two_way && !verdict.wide && verdict.any,
+		"D replaced A only in the direct-mapped shadow");
+	(void)table.train(target_e, first_tag, 4);
+	verdict = table.train(target_d, first_tag, 2);
+	require(verdict.two_way && !verdict.wide && verdict.any,
+		"E took the first way, leaving D in the second");
+	verdict = table.train(target_a, first_tag, 1);
+	require(!verdict.two_way && !verdict.wide && verdict.any,
+		"only the unbounded shadow retained A");
+	verdict = table.train(target_e, first_tag, 4);
+	require(verdict.two_way, "A took the second way, leaving E in the first");
 }
 
 void a_key_of_another_tag_serves_nothing()
 {
-	RealTable table;
+	MeasuredTable table;
 	(void)table.train(target_a, first_tag, 1);
-	const auto verdict = table.train(target_a, other_tag, 2);
-	require(!verdict.two_way && !verdict.wide && !verdict.any,
-		"an entry of another address space or mode is a different key");
-	require(!verdict.desync && verdict.prior_owner == 1,
-		"it replaced the first tag's entry");
+	auto verdict = table.train(target_a, other_tag, 2);
+	require(!verdict.two_way && !verdict.wide && !verdict.any &&
+		!verdict.displaced.key, "two tags of the same PC can coexist");
+	verdict = table.train(target_b, other_tag, 3);
+	require(verdict.displaced.key == (first_tag | target_a) &&
+		verdict.displaced.owner == 1, "the displaced tag and owner match");
 }
 
-void a_retirement_forgets_the_units_it_names()
+void a_retirement_can_leave_either_way_empty()
 {
-	/* A target of another set, which no retirement here names. */
-	constexpr std::uint64_t other_set = 0x7f00'2230ULL;
-	RealTable table;
-	(void)table.train(target_a, first_tag, 1);
-	(void)table.train(other_set, first_tag, 2);
-	table.shadow.retire([](v2::UnitId unit) { return unit == 1; });
-	/* The dispatcher clears the real entries of the retired unit as well. */
-	table.key[v2::indirect_index_of(target_a)] = 0;
-	auto verdict = table.train(target_a, first_tag, 1);
-	require(!verdict.two_way && !verdict.wide && !verdict.any,
-		"the retired unit's target is held by no shadow");
-	require(!verdict.desync, "and the replica agrees with the cleared entry");
-	verdict = table.train(other_set, first_tag, 2);
-	require(verdict.two_way && verdict.wide && verdict.any && !verdict.desync,
-		"a unit that was not retired is still held");
+	for (const auto retired : {1U, 2U}) {
+		MeasuredTable table;
+		(void)table.train(target_a, first_tag, 1);
+		(void)table.train(target_b, first_tag, 2);
+		table.retire(retired);
+		auto verdict = table.train(target_c, first_tag, 3);
+		require(!verdict.displaced.key, "refilling a hole evicts nothing");
+		verdict = table.train(retired == 1 ? target_a : target_b, first_tag, retired);
+		require(!verdict.two_way && !verdict.wide && !verdict.any,
+			"every shadow forgot the retired unit");
+		require(verdict.displaced.owner == 3 - retired,
+			"the other way survived until the next training");
+	}
 }
 
 void a_clearing_forgets_everything_and_a_wrong_report_is_a_desync()
 {
-	RealTable table;
+	MeasuredTable table;
 	(void)table.train(target_a, first_tag, 1);
-	(void)table.train(target_same_set, first_tag, 2);
+	(void)table.train(target_b, first_tag, 2);
 	table.shadow.clear();
-	table.key.fill(0);
+	table.real.clear();
 	auto verdict = table.train(target_a, first_tag, 1);
 	require(!verdict.two_way && !verdict.wide && !verdict.any &&
-		!verdict.desync, "nothing is held after a clearing");
-	/* A report of what the real table held that differs from the replica. */
-	verdict = table.shadow.miss(target_a, first_tag, 1, other_tag | target_a);
-	require(verdict.desync, "a replica that was not the real table is named");
-}
-
-/* A retirement reaches the second way of a set: the owner of the target that
- * sits there is retired, and the first way's stays. */
-void a_retirement_reaches_the_second_way_of_a_set()
-{
-	RealTable table;
-	(void)table.train(target_a, first_tag, 1);
-	(void)table.train(target_same_set, first_tag, 2);
-	/* Both ways of the set hold a target; the second owner is retired, and
-	 * the dispatcher clears the real entry that unit owned. */
-	table.shadow.retire([](v2::UnitId unit) { return unit == 2; });
-	table.key[v2::indirect_index_of(target_same_set)] = 0;
-	auto verdict = table.train(target_a, first_tag, 1);
-	require(verdict.two_way && verdict.wide && verdict.any && !verdict.desync,
-		"the first way still holds its target");
-	verdict = table.train(target_same_set, first_tag, 2);
-	require(!verdict.two_way && !verdict.wide && !verdict.any &&
-		!verdict.desync, "the retired owner's target in the second way is gone");
+		!verdict.displaced.key, "nothing is held after a clearing");
+	(void)table.train(target_b, first_tag, 2);
+	auto before = v2::ProbeShadow::capture(table.real, target_c);
+	before[1].owner = 9;
+	verdict = table.shadow.miss(target_c, first_tag, 3, before);
+	require(verdict.desync, "a wrong owner in the second way is detected");
 }
 
 /* ---- the snapshot on SIGINFO ---------------------------------------------- */
@@ -904,13 +884,11 @@ int main()
 	a_window_left_open_is_torn();
 	a_torn_executor_adds_nothing_to_the_sum();
 	timing_line_names_its_fields_in_order();
-	the_shadows_agree_on_where_the_three_targets_collide();
-	a_second_way_and_a_wider_table_serve_what_the_real_one_lost();
-	three_targets_of_one_slot_displace_the_second_way_in_turn();
+	only_the_third_collision_displaces_a_target();
+	the_larger_tables_differ_on_capacity_and_replacement();
 	a_key_of_another_tag_serves_nothing();
-	a_retirement_forgets_the_units_it_names();
+	a_retirement_can_leave_either_way_empty();
 	a_clearing_forgets_everything_and_a_wrong_report_is_a_desync();
-	a_retirement_reaches_the_second_way_of_a_set();
 	the_reporter_left_the_sigusr1_handler_alone();
 	std::puts("jit measurement tests passed");
 	return 0;

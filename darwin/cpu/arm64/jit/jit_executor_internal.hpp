@@ -384,11 +384,11 @@ private:
   void v2_note_exit(CpuState &cpu, unsigned long generation,
                     std::uint64_t code_changes, const CompiledBlock &block);
 #if UML_JIT_MEASUREMENT
-  /* A measurement build's view of the table of indirect targets: a miss that
-   * trained it (`key_before` is what its entry named), the units a
-   * retirement cleared entries of, a clearing of the whole table. */
+  /* Replay trained misses, retirements and clears. Capture both ways
+   * before training moves or replaces either entry. */
   void v2_measure_training(std::uint64_t target, std::uint64_t tag_bits,
-                           jit::v2::UnitId owner, std::uint64_t key_before);
+                           jit::v2::UnitId owner,
+                           const jit::v2::ProbeShadow::Set &before);
   void v2_measure_retirement(std::size_t cleared) noexcept;
   void v2_measure_clear() noexcept;
 #endif
