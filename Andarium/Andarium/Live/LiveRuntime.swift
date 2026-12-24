@@ -292,6 +292,7 @@ final class LiveRuntime: RuntimeDriver {
     private lazy var rotation = GuestRotationController(
         apply: { [weak self] policy in
             guard let self else { throw CancellationError() }
+            if LandscapePanel.active { return }
             let result = try await runtimeShell(policy.command, limit: .seconds(15))
             guard result.exitCode == 0 else {
                 print("Andarium: display rotation command failed: \(result.text)")
@@ -1028,12 +1029,23 @@ final class LiveRuntime: RuntimeDriver {
         bootStartedAt = Date()
         runStartedAt = Date()
         startThermalObservation()
-        let size = GuestInputCoordinateSpace.boundedDisplaySize(geometry.pixelSize)
+        LandscapePanel.active = storage.release.usesFixedLandscapePanel
+        // A mode-list change forces a DRM rebind. Keep this HyperOS panel at
+        // its launch size and let Metal aspect-fit it into the current drawable.
+        // Snapshot on the main actor before handing the boot to its worker.
+        let autoResizeGuest = !LandscapePanel.active
+        let pixels = GuestInputCoordinateSpace.boundedDisplaySize(geometry.pixelSize)
+        let size = PanelLayout.viewport(pixels, portrait: LandscapePanel.active && pixels.height > pixels.width)
+        view.panelDidTurn = { [weak self, weak view] in
+            guard let self, let view, self.view === view, self.runActive, LandscapePanel.active else { return }
+            self.updateMotionSensors()
+        }
+        if let box = view.superview?.bounds { view.fitPanel(in: box) }
         let width = UInt32(size.width.rounded(.down))
         let height = UInt32(size.height.rounded(.down))
         view.setGuestDisplay(width: width, height: height)
-        UIApplication.shared.isIdleTimerDisabled = true
 
+        UIApplication.shared.isIdleTimerDisabled = true
         let dataDiskPath = storage.dataDiskPath
         let releasePath = storage.releaseDirectory.path
         let dataGiB = storage.dataGiB(for: run.guest)
@@ -1092,7 +1104,7 @@ final class LiveRuntime: RuntimeDriver {
             receivesAndroidCopies: model?.clipboardReceivesAndroidCopies(switchOn: run.guest.clipboard) == true)
         beginSpeech()
         let hostFeatures = Self.hostFeatures(
-            hapticsAvailable: hapticsAvailable, followsDeviceOrientation: model?.followsDeviceOrientation == true,
+            hapticsAvailable: hapticsAvailable, followsDeviceOrientation: LandscapePanel.active || model?.followsDeviceOrientation == true,
             compassAvailable: motion.compassAvailable, highRefresh: asksForHighRefresh, bluetooth: bluetoothRequested,
             clipboard: clipboardRequested)
         let stylusRequested = stylus != nil
@@ -1162,6 +1174,7 @@ final class LiveRuntime: RuntimeDriver {
             #endif
             let result = Self.runGuest(
                 view: view, dataDiskPath: dataDiskPath, releasePath: releasePath, dataGiB: dataGiB, bootMode: bootMode,
+                autoResizeGuest: autoResizeGuest,
                 width: width, height: height, dotsPerInch: dotsPerInch, memoryMiB: memoryMiB,
                 processorCount: processorCount, adbKeyLine: adbKeyLine, timeZone: timeZone,
                 sessionRecordPath: sessionRecordPath, hostFeatures: hostFeatures, cameraMode: cameraMode,
@@ -1177,6 +1190,7 @@ final class LiveRuntime: RuntimeDriver {
 
     private nonisolated static func runGuest(
         view: GuestMetalView, dataDiskPath: String, releasePath: String, dataGiB: UInt32, bootMode: UInt32,
+        autoResizeGuest: Bool,
         width: UInt32, height: UInt32, dotsPerInch: UInt32, memoryMiB: UInt32,
         processorCount: UInt32, adbKeyLine: String?, timeZone: String?, sessionRecordPath: String?,
         hostFeatures: UInt32, cameraMode: UInt32, cameraPath: String?, extras: StartExtras, rootBoot: Bool,
@@ -1199,8 +1213,10 @@ final class LiveRuntime: RuntimeDriver {
                                 request.guest_memory_mib = memoryMiB
                                 request.guest_processor_count = processorCount
                                 request.android_boot_mode = bootMode
-                                // The guest's display always follows the window.
-                                request.auto_resize_guest = 1
+                                request.auto_resize_guest = autoResizeGuest ? 1 : 0
+                                if !autoResizeGuest {
+                                    print("HyperOS display fixed=\(width)x\(height) auto=\(request.auto_resize_guest)")
+                                }
                                 request.android_data_disk_path = dataDisk
                                 request.android_release_path = release
                                 request.android_data_gib = dataGiB
@@ -1402,6 +1418,7 @@ final class LiveRuntime: RuntimeDriver {
     /// The run has a new mark, which its write-back is told of as well: a
     /// request made under the mark before this one is over (`GuestWriteBack`).
     private func renewRunMark() {
+        sidePower.cancel()
         runMark = GuestRunMark.random()
         writeBackGate.begin(run: runMark)
     }
@@ -1700,6 +1717,7 @@ final class LiveRuntime: RuntimeDriver {
     /// follows, the run's end, or Android completing its boot again begins anew.
     func androidGoingDown() {
         guard runActive, !androidIsGoingDown else { return }
+        sidePower.cancel()
         androidIsGoingDown = true
         edges.androidGoingDown()
         updateGuestRotation()
@@ -1877,6 +1895,7 @@ final class LiveRuntime: RuntimeDriver {
     }
 
     private func finished(result: Int32) {
+        sidePower.cancel()
         edgesMarkerArmedAfterCompletion = false
         partialSweep?.runEnded()
         partialSweep = nil
@@ -1954,8 +1973,23 @@ final class LiveRuntime: RuntimeDriver {
 
     // MARK: Keys
 
+    private let sidePower = GuestPowerPress()
+
+    func startPowerPress(confirm: @escaping @MainActor () -> Void) -> EndPowerPress? {
+        guard LandscapePanel.active, runActive, normalRun, active, pause.guestIsAwake,
+              !androidIsGoingDown, !holdsGuestStill else { return nil }
+        let mark = runMark
+        return sidePower.begin(send: { down in
+            kernarium_runtime_loader_send_key(GuestKey.power.rawValue, down ? 1 : 0)
+        }, confirm: { [weak self] in
+            guard let self, self.runMark == mark, self.runActive, self.normalRun, self.active,
+                  !self.androidIsGoingDown, !self.holdsGuestStill, self.pause.guestIsAwake else { return }
+            confirm()
+        })
+    }
+
     func press(_ key: GuestKey) {
-        guard !holdsGuestStill else { return }
+        guard !holdsGuestStill, key != .power || !sidePower.isDown else { return }
         kernarium_runtime_loader_send_key(key.rawValue, 1)
         kernarium_runtime_loader_send_key(key.rawValue, 0)
     }
@@ -1963,6 +1997,15 @@ final class LiveRuntime: RuntimeDriver {
     /// Holds the key down for `seconds`, as Power is for Android's power menu.
     func hold(_ key: GuestKey, seconds: Double = LiveRuntime.powerMenuHold) {
         guard !holdsGuestStill else { return }
+        if key == .power && LandscapePanel.active && normalRun {
+            // VoiceOver's discrete long-press action shares the same key owner.
+            guard let end = startPowerPress(confirm: {}) else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(seconds))
+                end()
+            }
+            return
+        }
         kernarium_runtime_loader_send_key(key.rawValue, 1)
         Task {
             try? await Task.sleep(for: .seconds(seconds))
@@ -2068,17 +2111,22 @@ final class LiveRuntime: RuntimeDriver {
         // own behaviour, not a reading an application takes, so the sensors do
         // not decide it.
         let follows = model?.followsDeviceOrientation == true && rotationPolicy == .guest
+        let portrait = LandscapePanel.active && view?.portraitPanel == true
         motion.update(
             foreground: foreground,
-            axes: motionMount.axes,
-            followsOrientation: follows
+            axes: PanelMotion.axes(motionMount.axes, mounted: LandscapePanel.active && !portrait),
+            followsOrientation: LandscapePanel.active || follows
         )
-        deviceOrientation.observe(follows && foreground)
+        deviceOrientation.observe(!LandscapePanel.active && follows && foreground)
+        if LandscapePanel.active {
+            motion.setOrientation(foreground ? PanelMotion.orientation(portrait: portrait) : nil)
+        }
     }
 
     /// The device's orientation changed, or nil once it is no longer observed.
     /// The guest is given it if its image takes orientations.
     func deviceOrientationChanged(_ orientation: GuestOrientation?) {
+        guard !LandscapePanel.active else { return }
         motion.setOrientation(orientation)
     }
 
@@ -2538,6 +2586,7 @@ final class LiveRuntime: RuntimeDriver {
 
     private func pauseForSpace(freeBytes: UInt64) {
         guard pause.beginSpacePause() else { return }
+        sidePower.cancel()
         background.spacePauseChanged()
         print("Andarium: the guest is pausing: \(Formats.size(bytes: freeBytes)) of the device's space is free")
         spaceAlertOpen = true
@@ -2603,6 +2652,24 @@ final class LiveRuntime: RuntimeDriver {
             shuttingDown = false
             throw AdbFailure(message: String(localized: "Android is still paused."))
         }
+        try await requestAndroidPowerOff()
+    }
+
+    // A confirmed action in the HyperOS session. Never force-stop
+    // the emulator or open a network listener when the guest does not answer.
+    func powerOffFromSideKey() async throws {
+        guard LandscapePanel.active, runActive, normalRun, reachedBootCompleted, active,
+              !androidIsGoingDown, !holdsGuestStill, pause.guestIsAwake else {
+            throw AdbFailure(message: String(localized: "Android could not be shut down"))
+        }
+        shuttingDown = true
+        updateSpaceWatch()
+        updateGuestRotation()
+        print("HyperOS power off requested")
+        try await requestAndroidPowerOff()
+    }
+
+    private func requestAndroidPowerOff() async throws {
         do {
             let result = try await operations.shell("reboot -p", limit: .seconds(30))
             if let code = result.exitCode, code != 0 {
@@ -2650,6 +2717,7 @@ final class LiveRuntime: RuntimeDriver {
                 // clipboard's due work, and nothing may be written to the pasteboard once the application is inactive.
                 $0.clipboard?.willResignActive()
                 print(ConsoleReport.application(active: false))
+                $0.sidePower.cancel()
                 $0.active = false
                 $0.speechCheck?.cancel()
                 $0.model?.applicationActive = false
@@ -3050,5 +3118,24 @@ extension LiveRuntime: SnapshotDriver {
         // A restore or a delete changes what the device has free.
         model?.host.freeStorageBytes = AppEntry.freeStorageBytes()
         return result
+    }
+}
+
+// The guest compositor mounts the display at 270°. UIKit already turns the window.
+// Landscape cancels the mount in Android. Portrait cancels it in UIKit.
+enum PanelMotion {
+    static func orientation(portrait: Bool) -> GuestOrientation {
+        portrait ? .upright : .turnedCounterClockwise
+    }
+
+    static func axes(_ window: MotionSample.Axes, mounted: Bool) -> MotionSample.Axes {
+        guard mounted else { return window }
+        // Map window (right, up) to natural panel (up, -right).
+        switch window {
+        case .portrait: return .landscapeLeft
+        case .landscapeLeft: return .portraitUpsideDown
+        case .portraitUpsideDown: return .landscapeRight
+        case .landscapeRight: return .portrait
+        }
     }
 }

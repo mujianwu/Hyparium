@@ -89,6 +89,20 @@ is `NO` in `Config/Info.plist`.
   iPad, splitting Home/sheets around the hinge when bent and using a laptop
   deck pose when bent sideways (`FoldLayout.swift`, `FoldSceneReader`).
 
+### HyperOS proof images
+
+For a HyperOS proof declaring `natural-portrait-rot270-v1`, the release ID,
+producer and staging hashes must agree with the partition layout
+(`ReleaseIdentity.usesFixedLandscapePanel`). Changing the advertised display
+mode can leave this guest with a black screen. Keep the boot mode fixed,
+fit the Metal view to the window and report turns through Android's orientation
+sensor. Touch, pointer and stylus coordinates use the same panel mount.
+
+In a normal run of this image, Power stays down in Android while the finger
+rests on it. The keys stay open. After 12 seconds the host releases Power
+before asking whether to shut down. Only confirmation requests an orderly
+guest shutdown through the existing internal connection.
+
 ### The screen area
 
 "Screen area" in Home's Display sheet, beside the resolution (shown on devices

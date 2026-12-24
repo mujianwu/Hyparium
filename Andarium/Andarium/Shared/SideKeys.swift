@@ -14,6 +14,58 @@ struct SideKeyActions {
     var back: () -> Void
     var home: () -> Void
     var settings: () -> Void
+    var startPower: StartPowerPress? = nil
+}
+
+// The owner returns a release action for this press only. Keep that action
+// across SwiftUI updates, even while UIKit moves the control during a resize.
+struct StartPowerPress {
+    let begin: @MainActor () -> EndPowerPress?
+}
+
+private struct PowerContact: UIViewRepresentable {
+    let start: StartPowerPress
+
+    final class Surface: UIControl {
+        var start: StartPowerPress?
+        private var releaseKey: EndPowerPress?
+
+        override func beginTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+            guard releaseKey == nil, let release = start?.begin() else { return false }
+            releaseKey = release
+            return true
+        }
+
+        override func continueTracking(_ touch: UITouch, with event: UIEvent?) -> Bool {
+            // Allow the finger to drift out of the capsule during a long press.
+            releaseKey != nil
+        }
+
+        override func endTracking(_ touch: UITouch?, with event: UIEvent?) { release() }
+        override func cancelTracking(with event: UIEvent?) { release() }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            if window == nil { release() }
+        }
+
+        func release() {
+            let end = releaseKey
+            releaseKey = nil
+            end?()
+        }
+    }
+
+    func makeUIView(context: Context) -> Surface {
+        let surface = Surface()
+        surface.isMultipleTouchEnabled = false
+        surface.isAccessibilityElement = false
+        surface.start = start
+        return surface
+    }
+
+    func updateUIView(_ surface: Surface, context: Context) { surface.start = start }
+    static func dismantleUIView(_ surface: Surface, coordinator: ()) { surface.release() }
 }
 
 /// Where VoiceOver goes as the keys open and close.
@@ -275,7 +327,14 @@ struct SideKeysOverlay: View {
             space: keysSpace, recovery: mode == .recovery,
             lit: lit, focus: $focus,
             power: { pressed(actions.power) }, powerHold: holdPower,
-            volumeUp: { pressed(actions.volumeUp) }, volumeDown: { pressed(actions.volumeDown) }
+            volumeUp: { pressed(actions.volumeUp) }, volumeDown: { pressed(actions.volumeDown) },
+            startPower: actions.startPower.map { start in
+                StartPowerPress {
+                    guard let release = start.begin() else { return nil }
+                    keyPresses += 1
+                    return release
+                }
+            }
         )
     }
 
@@ -300,11 +359,11 @@ struct SideKeysOverlay: View {
         action()
     }
 
-    /// Android's power menu opens over the guest, so the keys step aside.
+    /// Only the discrete power-menu gesture closes the keys.
     private func holdPower() {
         guard mode == .normal else { return }
         actions.powerHold()
-        withAnimation(.snappy) { open = false }
+        if actions.startPower == nil { withAnimation(.snappy) { open = false } }
     }
 
     private func openSettings() {
@@ -416,10 +475,11 @@ struct OpenKeys: View {
     let powerHold: () -> Void
     let volumeUp: () -> Void
     let volumeDown: () -> Void
+    var startPower: StartPowerPress? = nil
 
     var body: some View {
         VStack(spacing: KeyMetrics.rowGap) {
-            PowerKey(recovery: recovery, lit: lit, power: power, powerHold: powerHold)
+            PowerKey(recovery: recovery, lit: lit, power: power, powerHold: powerHold, startPower: startPower)
                 .matchedGeometryEffect(id: "power", in: space)
                 .accessibilityFocused(focus, equals: .power)
 
@@ -441,8 +501,9 @@ struct PowerKey: View {
     var size = CGSize(width: KeyMetrics.width, height: KeyMetrics.keyHeight)
     let power: () -> Void
     let powerHold: () -> Void
+    var startPower: StartPowerPress? = nil
 
-    var body: some View {
+    private var cap: some View {
         ZStack {
             Capsule().fill(.clear)
             VStack(spacing: 3) {
@@ -457,11 +518,21 @@ struct PowerKey: View {
         .frame(width: size.width, height: size.height)
         .glassEffect(.regular.interactive(), in: .capsule)
         .contentShape(.capsule)
-        .onTapGesture(perform: power)
-        .onLongPressGesture(minimumDuration: 0.6, perform: powerHold)
+    }
+
+    var body: some View {
+        Group {
+            if let startPower {
+                cap.overlay { PowerContact(start: startPower).contentShape(.capsule) }
+            } else {
+                cap.onTapGesture(perform: power)
+                    .onLongPressGesture(minimumDuration: 0.6, perform: powerHold)
+            }
+        }
         .accessibilityElement()
         .accessibilityLabel("Power")
-        .accessibilityHint(recovery ? "Chooses the highlighted item" : "Hold for the power menu")
+        .accessibilityHint(startPower != nil ? "Hold for 12 seconds to confirm shutdown." :
+            (recovery ? "Chooses the highlighted item" : "Hold for the power menu"))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction { power() }
         .accessibilityAction(named: "Power menu", powerHold)
@@ -573,7 +644,10 @@ struct KeyRail: View {
         let recovery = mode == .recovery
         let key = CGSize(width: KeyMetrics.width, height: KeyMetrics.railKeyHeight)
         VStack(spacing: KeyMetrics.railGap) {
-            PowerKey(recovery: recovery, lit: lit, size: key, power: { pressed(actions.power) }, powerHold: holdPower)
+            PowerKey(
+                recovery: recovery, lit: lit, size: key, power: { pressed(actions.power) },
+                powerHold: holdPower, startPower: actions.startPower
+            )
             KeyPair(
                 top: (recovery ? "chevron.up" : "plus", recovery ? String(localized: "Up") : String(localized: "Volume up"), { pressed(actions.volumeUp) }),
                 bottom: (recovery ? "chevron.down" : "minus", recovery ? String(localized: "Down") : String(localized: "Volume down"), { pressed(actions.volumeDown) }),
@@ -640,7 +714,7 @@ struct KeyDeck: View {
             .padding(.trailing, 14)
             PowerKey(
                 recovery: recovery, lit: lit, size: KeyMetrics.deckKey,
-                power: { pressed(actions.power) }, powerHold: holdPower)
+                power: { pressed(actions.power) }, powerHold: holdPower, startPower: actions.startPower)
         }
         .foregroundStyle(.primary)
         .environment(\.colorScheme, .dark)

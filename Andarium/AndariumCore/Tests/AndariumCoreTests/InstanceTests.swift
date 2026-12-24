@@ -841,6 +841,33 @@ struct UnsignedProofInstanceTests {
         #expect(try Data(contentsOf: files.data) == Data("proof data".utf8))
     }
 
+    @Test func fixedPanelRequiresMatchingProofAndLayout() throws {
+        let sha = String(repeating: "a", count: 64)
+        let id = "unsigned-proof-hyperos-piano-" + sha.prefix(12)
+        func enabled(
+            acceptance: String = "unsigned-proof", release: String, panel: String = "natural-portrait-rot270-v1",
+            source: String, staged: String
+        ) throws -> Bool {
+            let manifest: [String: Any] = [
+                "release_id": release, "acceptance": acceptance,
+                "android": ["fingerprint": "f", "build_number": 1, "security_patch": "2026-10-01"],
+                "producer": ["panel_input": panel, "system_disk_sha256": source],
+                "proof_staging": ["staged_disk_sha256": staged]
+            ]
+            let layout = #"{"system_disk":{"sha256":"\#(sha)"},"data_disk":{"layout_version":1,"capacity_gib":{"minimum":4,"default":8,"maximum":64}}}"#
+            return try ReleaseIdentity(
+                manifest: JSONSerialization.data(withJSONObject: manifest), layout: Data(layout.utf8)
+            ).usesFixedLandscapePanel
+        }
+        #expect(try enabled(release: id, source: sha, staged: sha))
+        #expect(try !enabled(acceptance: "accepted", release: id, source: sha, staged: sha))
+        #expect(try !enabled(release: Self.proof, source: sha, staged: sha))
+        #expect(try !enabled(release: id, panel: "", source: sha, staged: sha))
+        #expect(try !enabled(release: id, source: "", staged: sha))
+        #expect(try !enabled(release: id, source: sha, staged: ""))
+        #expect(!release().usesFixedLandscapePanel)
+    }
+
     @Test func aReleaseIdentityKnowsAProofFromItsManifestsAcceptanceAlone() throws {
         let layout = #"{"system_disk": {"sha256": "\#(String(repeating: "c", count: 64))"}, "data_disk": {"layout_version": 1, "capacity_gib": {"minimum": 4, "default": 8, "maximum": 64}}}"#
         func identity(_ id: String, acceptance: String?) throws -> ReleaseIdentity {

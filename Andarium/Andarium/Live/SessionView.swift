@@ -9,6 +9,9 @@ import SwiftUI
 struct SessionView: View {
     @Environment(AppModel.self) private var model
     let mode: StartMode
+    @State private var showPowerActions = false
+    @State private var powerPending = false
+    @State private var powerFailed = false
 
     var body: some View {
         @Bindable var model = model
@@ -16,6 +19,33 @@ struct SessionView: View {
             // The text message bar, over Android and above the keyboard.
             .overlay(alignment: .bottom) { TextMessageBarOverlay() }
             .statusBarHidden(true)
+            .alert("Shut down HyperOS?", isPresented: $showPowerActions) {
+                Button("Shut down", role: .destructive) {
+                    guard !powerPending, let runtime else { return }
+                    powerPending = true
+                    Task { @MainActor in
+                        defer { powerPending = false }
+                        do { try await runtime.powerOffFromSideKey() }
+                        catch { powerFailed = true }
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Save your work first. Only the virtual machine will shut down.")
+            }
+            .alert("Android could not be shut down", isPresented: $powerFailed) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Keep Hyparium open and check whether HyperOS is still running.")
+            }
+            .overlay {
+                if powerPending {
+                    ProgressView("Shutting down…")
+                        .padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .contentShape(Rectangle()).onTapGesture {}
+                }
+            }
             // The system honours the bottom edge's deferral only while the
             // home indicator is visible: with it hidden, one swipe goes Home.
             .persistentSystemOverlays(.visible)
@@ -69,6 +99,17 @@ struct SessionView: View {
 
     private var runtime: LiveRuntime? { model.driver as? LiveRuntime }
 
+    private var startPower: StartPowerPress? {
+        guard mode == .normal, LandscapePanel.active else { return nil }
+        return StartPowerPress {
+            guard !powerPending, !showPowerActions, !powerFailed, let runtime else { return nil }
+            return runtime.startPowerPress {
+                print("HyperOS power confirmation")
+                showPowerActions = true
+            }
+        }
+    }
+
     private var actions: SideKeyActions {
         SideKeyActions(
             power: { runtime?.press(.power) },
@@ -77,7 +118,8 @@ struct SessionView: View {
             volumeDown: { runtime?.press(.volumeDown) },
             back: { runtime?.press(.back) },
             home: { runtime?.press(.home) },
-            settings: { model.sessionSettingsOpen = true }
+            settings: { model.sessionSettingsOpen = true },
+            startPower: startPower
         )
     }
 }

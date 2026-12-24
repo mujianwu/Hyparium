@@ -50,7 +50,8 @@ final class LoaderHardwareInputRuntime: HardwareInputRuntime {
     }
 
     func sendPointer(_ report: PointerReport) {
-        _ = kernarium_runtime_loader_send_pointer(report.x, report.y, report.buttons, report.inRange)
+        let raw = LandscapePanel.raw(report.x, report.y)
+        _ = kernarium_runtime_loader_send_pointer(raw.x, raw.y, report.buttons, report.inRange)
     }
 
     func sendMouse(dx: Int32, dy: Int32, buttons: UInt32, wheel: Int32, horizontalWheel: Int32) {

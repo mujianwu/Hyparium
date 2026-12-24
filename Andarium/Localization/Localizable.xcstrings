@@ -11070,6 +11070,40 @@
         }
       }
     },
+    "Hold for 12 seconds to confirm shutdown." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الضغط مطولًا لمدة 12 ثانية لإظهار تأكيد إيقاف التشغيل."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén pulsado durante 12 segundos para confirmar el apagado."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "12秒間押し続けると、シャットダウンの確認画面が表示されます。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住电源键12秒后显示关机确认。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住電源鍵12秒後顯示關機確認。"
+          }
+        }
+      }
+    },
     "Hold for the power menu" : {
       "localizations" : {
         "ar" : {
@@ -12575,6 +12609,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "繼續傳輸"
+          }
+        }
+      }
+    },
+    "Keep Hyparium open and check whether HyperOS is still running." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرجى إبقاء Hyparium مفتوحًا والتحقق مما إذا كان HyperOS لا يزال قيد التشغيل."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén Hyparium abierto y comprueba si HyperOS sigue en marcha."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hypariumを開いたまま、HyperOSがまだ動作しているか確認してください。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请保持Hyparium打开，检查HyperOS是否仍在运行。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請保持Hyparium開啟，檢查HyperOS是否仍在執行。"
           }
         }
       }
@@ -18358,6 +18426,40 @@
         }
       }
     },
+    "Save your work first. Only the virtual machine will shut down." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يُرجى حفظ العمل أولًا. سيتوقف تشغيل الجهاز الافتراضي فقط."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guarda tu trabajo primero. Solo se apagará la máquina virtual."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先に作業内容を保存してください。仮想マシンのみがシャットダウンします。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先保存工作。只有虚拟机会关机。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先儲存工作。只有虛擬機器會關機。"
+          }
+        }
+      }
+    },
     "Screen area" : {
       "comment" : "Heading over the screen area choices in the Display sheet: how much of the screen the virtual machine's display takes. Applies at the next start.",
       "localizations" : {
@@ -19417,6 +19519,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "關機"
+          }
+        }
+      }
+    },
+    "Shut down HyperOS?" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "هل تريد إيقاف تشغيل HyperOS؟"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Apagar HyperOS?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HyperOSをシャットダウンしますか？"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭HyperOS？"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉HyperOS？"
           }
         }
       }

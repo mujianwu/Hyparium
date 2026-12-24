@@ -16,10 +16,12 @@ extension GuestStylusState {
             if sample.eraser { flags |= UInt32(KERNARIUM_RUNTIME_STYLUS_ERASER) }
             if sample.button { flags |= UInt32(KERNARIUM_RUNTIME_STYLUS_BUTTON) }
             if sample.noForce { flags |= UInt32(KERNARIUM_RUNTIME_STYLUS_NO_FORCE) }
+            let raw = LandscapePanel.active ? (x: Double(KERNARIUM_RUNTIME_TOUCH_MAXIMUM) - sample.y, y: sample.x) : (x: sample.x, y: sample.y)
             var report = kernarium_runtime_stylus_sample(
                 struct_size: UInt32(MemoryLayout<kernarium_runtime_stylus_sample>.size), flags: flags,
-                x: sample.x, y: sample.y, force: sample.force, altitude: sample.altitude,
-                azimuth_x: sample.azimuthX, azimuth_y: sample.azimuthY, distance: sample.distance)
+                x: raw.x, y: raw.y, force: sample.force, altitude: sample.altitude,
+                azimuth_x: LandscapePanel.active ? -sample.azimuthY : sample.azimuthX,
+                azimuth_y: LandscapePanel.active ? sample.azimuthX : sample.azimuthY, distance: sample.distance)
             kernarium_runtime_loader_send_stylus(&report)
         }
     }

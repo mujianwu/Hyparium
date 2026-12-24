@@ -193,7 +193,15 @@ final class GuestDisplayViewController: UIViewController {
     }
 
     override func loadView() {
-        view = metalView
+        // Keep a single Metal layer and let UIKit invert its transform for input.
+        let container = UIView()
+        container.addSubview(metalView)
+        view = container
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        metalView.fitPanel(in: view.bounds)
     }
 
     override func viewWillTransition(
@@ -300,6 +308,27 @@ class GuestMetalView: MTKView, UIGestureRecognizerDelegate, UIPointerInteraction
     @objc private(set) var umlGuestResizeInProgress = false
     /// A host resize has ended: the final layout was reported while it ran, and the flag is clear.
     var resizeDidEnd: (@MainActor () -> Void)?
+    private(set) var portraitPanel = false
+    var panelDidTurn: (@MainActor () -> Void)?
+
+    func fitPanel(in box: CGRect) {
+        guard box.width > 0, box.height > 0 else { return }
+        let next = PanelLayout.portrait(box.size, enabled: LandscapePanel.active, previous: portraitPanel)
+        let changed = portraitPanel != next
+        if changed {
+            cancelTrackedTouches()
+            releaseStylus()
+        }
+        portraitPanel = next
+        bounds = CGRect(origin: .zero, size: PanelLayout.viewport(box.size, portrait: next))
+        center = CGPoint(x: box.midX, y: box.midY)
+        transform = PanelLayout.transform(portrait: next)
+        if changed {
+            pointerStyleDidChange()
+            panelDidTurn?()
+        }
+    }
+
     fileprivate var windowDidChange: (@MainActor () -> Void)?
     fileprivate var softwareKeyboardDidResign: (@MainActor (GuestMetalView) -> Void)?
     private var touchContacts = GuestTouchContacts<ObjectIdentifier>()
@@ -664,10 +693,10 @@ class GuestMetalView: MTKView, UIGestureRecognizerDelegate, UIPointerInteraction
                 contactDidChange?(Int(contact.slot), false)
                 continue
             }
+            let raw = LandscapePanel.raw(contact.event.x, contact.event.y)
             kernarium_runtime_loader_send_touch(
                 contact.slot,
-                contact.event.x,
-                contact.event.y,
+                raw.x, raw.y,
                 contact.event.pressed ? 1 : 0
             )
             contactDidChange?(Int(contact.slot), contact.event.pressed)
@@ -1249,4 +1278,16 @@ extension GuestMetalView {
         return GuestStylusScriptRun(state: stylus, owner: stylusOwner)
     }
     #endif
+}
+
+// The physical display is mounted 270 degrees relative to Android's natural
+// portrait panel. Apply that fixed offset once, after viewport normalization.
+// InputReader continues to handle the live logical rotation of the display.
+@MainActor enum LandscapePanel {
+    static var active = false
+    static func raw(_ x: UInt32, _ y: UInt32) -> (x: UInt32, y: UInt32) {
+        guard active else { return (x, y) }
+        let maximum = UInt32(KERNARIUM_RUNTIME_TOUCH_MAXIMUM)
+        return (maximum - min(y, maximum), min(x, maximum))
+    }
 }
