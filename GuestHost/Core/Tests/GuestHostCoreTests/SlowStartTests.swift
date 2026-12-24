@@ -7,20 +7,20 @@ import Testing
 struct SlowStartTests {
     private let t0: TimeInterval = 1_000
 
-    @Test func theNoticeComesAtThreeMinutesAndOnlyOnce() {
+    @Test func theNoticeComesAtTenMinutesAndOnlyOnce() {
         var start = SlowStart()
         start.begin(at: t0, longByNature: false)
-        let result1 = start.update(at: t0 + 179.9)
+        let result1 = start.update(at: t0 + 599.9)
         #expect(!result1)
         #expect(!start.showing)
-        let result2 = start.update(at: t0 + 180)
+        let result2 = start.update(at: t0 + 600)
         #expect(result2)
         #expect(start.showing)
         // Looking again, later, says nothing new.
-        let result3 = start.update(at: t0 + 181)
+        let result3 = start.update(at: t0 + 601)
         #expect(!result3)
         #expect(start.showing)
-        #expect(SlowStart.threshold == 180)
+        #expect(SlowStart.threshold == 600)
     }
 
     @Test func noStartIsNeverSlow() {
@@ -48,12 +48,12 @@ struct SlowStartTests {
         #expect(start.elapsedSeconds(at: t0 + 150) == 150)
         // So a slow loop of restarts reaches the notice.
         start.guestRestarted(at: t0 + 170, startUnfinished: true)
-        let result7 = start.update(at: t0 + 181)
+        let result7 = start.update(at: t0 + 601)
         #expect(result7)
         // The notice, once up, and the stop asked for, survive the next restart.
         let result8 = start.requestStop()
         #expect(result8)
-        start.guestRestarted(at: t0 + 200, startUnfinished: true)
+        start.guestRestarted(at: t0 + 620, startUnfinished: true)
         #expect(start.showing && start.stopping && start.began == t0)
     }
 
@@ -67,7 +67,7 @@ struct SlowStartTests {
         #expect(start.began == t0 + 500 && start.restarts == 0)
         let result9 = start.update(at: t0 + 600)
         #expect(!result9)
-        let result10 = start.update(at: t0 + 680)
+        let result10 = start.update(at: t0 + 1100)
         #expect(result10)
     }
 
@@ -80,19 +80,19 @@ struct SlowStartTests {
     @Test func finishingTheBootTakesTheNoticeAway() {
         var start = SlowStart()
         start.begin(at: t0, longByNature: false)
-        start.update(at: t0 + 200)
+        start.update(at: t0 + 620)
         let result11 = start.requestStop()
         #expect(result11)
         start.finish()
         #expect(start == SlowStart())
-        let result12 = start.update(at: t0 + 400)
+        let result12 = start.update(at: t0 + 800)
         #expect(!result12)
     }
 
     @Test func aNewStartForgetsTheLastOnesNotice() {
         var start = SlowStart()
         start.begin(at: t0, longByNature: false)
-        start.update(at: t0 + 200)
+        start.update(at: t0 + 620)
         start.begin(at: t0 + 1000, longByNature: false)
         #expect(!start.showing && !start.stopping)
         #expect(start.elapsedSeconds(at: t0 + 1010) == 10)

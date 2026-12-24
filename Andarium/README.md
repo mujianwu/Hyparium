@@ -389,8 +389,9 @@ show the end screen and require reopening the app.
 - **No Google apps, on purpose.** First-boot screen and every Send feedback
   sheet state that Android ships without Google apps; these are the sole
   strings permitted to name Google (`scripts/localization.py`).
-- **Slow start.** After a patience threshold on the pause-aware `GuestRunClock`
-  (`SlowStart`), the boot screen offers synced Stop (`RunStop`/`StopSettle`)
+- **Slow start.** The boot screen shows elapsed time on the pause-aware
+  `GuestRunClock`. After ten active minutes without completing startup,
+  `SlowStart` offers synced Stop (`RunStop`/`StopSettle`)
   and Send feedback with a masked start log attached. The log includes stage
   times and session-record diagnostics for the current boot, and can quote
   the app's console tail when the record has no output (`BootRecordBinding`).

@@ -15,9 +15,7 @@ import SwiftUI
 /// that ended before Android booted; no other start does, and nothing is kept
 /// for it (`NoGoogleNotice.showsOnBoot`).
 ///
-/// A start that has run for three minutes (`SlowStart`; eight for a first
-/// start and for the first after an update, unless that one boots Magisk)
-/// without reaching Android puts a notice
+/// After ten active minutes without reaching Android, a notice appears
 /// above the steps: what the screen is waiting for, the step and the time, Stop
 /// (which asks first) and, where Send feedback is compiled in, Send feedback.
 /// The boot goes on behind it, and it goes away when the boot completes. There
@@ -198,13 +196,22 @@ struct BootView: View {
                 // goes on counting; this screen's, where none is kept.
                 let seconds = frozen ? model.frozenElapsed
                     : model.slowStart.began != nil ? model.bootElapsedSeconds()
-                    : Int(timeline.date.timeIntervalSince(startedAt))
-                Text(Formats.elapsed(seconds))
-                    .font(.system(.subheadline, design: .rounded).weight(.medium))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
-                    .accessibilityLabel(Self.spokenElapsed(seconds))
+                    : max(0, Int(timeline.date.timeIntervalSince(startedAt)))
+                HStack(spacing: 5) {
+                    ViewThatFits(in: .horizontal) {
+                        Label("Startup time", systemImage: "stopwatch").fixedSize()
+                        Image(systemName: "stopwatch")
+                    }
+                    Text(Formats.elapsed(seconds))
+                        .monospacedDigit()
+                        .fixedSize()
+                        .contentTransition(.numericText())
+                }
+                .font(.system(.subheadline, design: .rounded).weight(.medium))
+                .foregroundStyle(.secondary)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text("Startup time"))
+                .accessibilityValue(Text(verbatim: Self.spokenElapsed(seconds)))
             }
         }
         // What is starting and how long it has taken, read as one.
@@ -254,14 +261,15 @@ struct BootView: View {
             .padding(.vertical, 4)
             .modifier(BootPanel(dimmed: dimmed, radius: 26))
 
-            if let note = Self.note(kind, from: model.bootFrom, system: system) {
+            let noteKind: BootKind = kind == .normal && model.bootStartedUnfinished ? .firstStart : kind
+            if let note = Self.note(noteKind, from: model.bootFrom, system: system) {
                 Label {
                     Text(note.keepingTogether)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 } icon: {
-                    Image(systemName: Self.noteSymbol(kind))
+                    Image(systemName: Self.noteSymbol(noteKind))
                         .foregroundStyle(Color.accentColor)
                         .accessibilityHidden(true)
                 }
@@ -517,7 +525,7 @@ struct BootView: View {
     static func note(_ kind: BootKind, from: String?, system: SystemInfo) -> String? {
         switch kind {
         case .firstStart:
-            String(localized: "The first-run setup may take a few minutes.")
+            String(localized: "The first-run setup can take nearly 10 minutes. After startup, wait for CPU usage to drop before using the virtual machine.")
         case .upgrade:
             if let from {
                 String(localized: "Updating from \(ReleaseLabel.revision(of: from)) to \(system.releaseRevision). Apps and files are kept.")

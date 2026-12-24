@@ -504,7 +504,7 @@ struct StartHandoverTests {
     /// The guest's data disk exists and its record says the first boot did
     /// not complete (an earlier start ended before Android booted): the start
     /// the model begins is long by its nature, as the first start is.
-    @Test func aGuestWhoseFirstBootDidNotCompleteStartsWithTheLongerTime() throws {
+    @Test func aGuestWhoseFirstBootDidNotCompleteKeepsTheFirstStartTitle() throws {
         let rig = try rig()
         defer { try? FileManager.default.removeItem(at: rig.directory) }
         let systemDirectory = try #require(Bundle.main.resourceURL).appendingPathComponent(SystemFolder.name)
@@ -514,14 +514,14 @@ struct StartHandoverTests {
         try Data("data".utf8).write(to: files.data)
         #expect(rig.runtime.firstBootPending())
         rig.model.start(.normal)
-        #expect(rig.model.slowStart.longByNature && rig.model.slowStart.patience == SlowStart.firstStartThreshold)
+        #expect(rig.model.slowStart.longByNature)
         rig.model.slowStart.finish()
         rig.model.phase = .home
         // Android booted: the next start is an ordinary one.
         try files.booted(release: current)
         #expect(!rig.runtime.firstBootPending())
         rig.model.start(.normal)
-        #expect(!rig.model.slowStart.longByNature && rig.model.slowStart.patience == SlowStart.threshold)
+        #expect(!rig.model.slowStart.longByNature)
     }
 
     // MARK: The clock

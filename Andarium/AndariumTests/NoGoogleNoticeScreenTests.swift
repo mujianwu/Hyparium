@@ -22,6 +22,8 @@ import UIKit
 @Suite(.serialized)
 @MainActor
 struct NoGoogleNoticeScreenTests {
+    private static let setupNote =
+        "The first-run setup can take nearly 10 minutes. After startup, wait for CPU usage to drop before using the virtual machine."
     private static let title = "No Google apps"
     private static let reason = "Google licenses them only to makers of certified devices."
 
@@ -121,7 +123,7 @@ struct NoGoogleNoticeScreenTests {
         #expect(label.hasPrefix("No Google apps"))
         #expect(label.contains(Self.reason))
         #expect(label.contains("Install apps from files; many work without them."))
-        #expect(labelled("The first-run setup may take a few minutes.", in: controller.view) != nil)
+        #expect(labelled(Self.setupNote, in: controller.view) != nil)
 
         // The runtime's boot ends: the session replaces the screen, and the panel goes with it.
         fixture.model.finishBoot(.firstStart)
@@ -162,6 +164,7 @@ struct NoGoogleNoticeScreenTests {
             Issue.record("the boot screen was not found: is application accessibility on in this Simulator?")
             return
         }
+        #expect((labelled(Self.setupNote, in: controller.view) != nil) == pending)
         if pending {
             #expect(await eventually { labelled(Self.title, in: controller.view) != nil }, "the retry has no panel")
         } else {
@@ -197,8 +200,8 @@ struct NoGoogleNoticeScreenTests {
             Issue.record("the panel was not found: is application accessibility on in this Simulator?")
             return
         }
-        // Eight minutes of a first start: the slow-start notice sits above the steps and the panel stays.
-        fixture.clock.now += 481
+        // Ten minutes of a first start: the slow-start notice sits above the steps and the panel stays.
+        fixture.clock.now += 601
         fixture.model.updateSlowStart()
         #expect(fixture.model.slowStart.showing)
         #expect(await eventually { button("Stop", in: controller.view) != nil }, "the slow-start notice did not come")

@@ -973,6 +973,25 @@ struct UnsignedProofInstanceTests {
         #expect(try JSONDecoder().decode(InstanceState.self, from: encoder.encode(previous)) == signed)
     }
 
+    @Test func aNewClientReopeningTheSameProofKeepsTheDiskAndBothIdentities() throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let files = InstanceFiles(directory: root)
+        let proof = release(Self.proof, build: 300, sha: sha, proof: true)
+        try files.apply(try files.decide(for: proof), release: proof)
+        let payloads = [files.data, files.identity, files.bluetooth].map { ($0, Data($0.lastPathComponent.utf8)) }
+        for (url, bytes) in payloads { try bytes.write(to: url) }
+        try files.booted(release: proof)
+        try files.complete(release: proof)
+
+        let reopened = InstanceFiles(directory: root)
+        let decision = try reopened.decide(for: proof)
+        try #require(decision.action == .boot)
+        try reopened.apply(decision, release: proof)
+        #expect(!reopened.firstBootPending)
+        for (url, bytes) in payloads { #expect(try Data(contentsOf: url) == bytes) }
+    }
+
     @Test func anInstanceAProofCreatesRecordsItAndKeepsTheWordThroughItsLife() throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -995,7 +1014,7 @@ struct UnsignedProofInstanceTests {
 }
 
 /// Whether a guest's first Android boot has been seen to complete, which the
-/// slow-start notice reads to give a first boot its longer time: a persisted
+/// boot screen reads to choose the first-start wording: a persisted
 /// fact, since the plan from the files says only that the data disk exists.
 struct FirstBootMarkerTests {
     @Test func aGuestsFirstBootIsPendingUntilAndroidBootedOnce() throws {

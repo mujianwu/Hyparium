@@ -55,8 +55,8 @@ struct SlowStartCaptureTests {
         model.driver = StubDriver(plan: .normal)
         model.phase = .booting(.normal)
         model.frozenBootStage = 3
-        model.frozenElapsed = 197
-        model.slowStart.begin(at: model.clock() - 197)
+        model.frozenElapsed = 617
+        model.slowStart.begin(at: model.clock() - 617)
         model.updateSlowStart()
         #if FEEDBACK_MAIL
         var services = SendFeedbackServices()

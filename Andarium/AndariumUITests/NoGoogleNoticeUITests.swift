@@ -53,10 +53,12 @@ final class NoGoogleNoticeUITests: XCTestCase {
         let panel = labelled("No Google apps", in: app)
         XCTAssertTrue(panel.waitForExistence(timeout: 120), "the first start has no panel")
         XCTAssertTrue(panel.label.contains(reason), "the panel says \(panel.label)")
-        XCTAssertTrue(
-            labelled("The first-run setup may take a few minutes.", in: app).exists, "the boot's own note is not there")
+        let note = "The first-run setup can take nearly 10 minutes. After startup, wait for CPU usage to drop before using the virtual machine."
+        XCTAssertTrue(labelled(note, in: app).exists, "the boot's own note is not there")
         // The status line is one element with the elapsed time.
-        XCTAssertTrue(labelled("First start", in: app).exists, "this is not the first start's screen")
+        let status = labelled("First start", in: app)
+        XCTAssertTrue(status.exists, "this is not the first start's screen")
+        XCTAssertTrue(status.label.contains("Startup time"))
 
         // Android's first boot ends: the session replaces the screen, and the panel goes with it.
         XCTAssertTrue(

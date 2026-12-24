@@ -8,7 +8,7 @@ import UIKit
 @testable import Andarium
 
 /// The boot screen's notice for a slow start, in the application: when the
-/// model puts it up (by a clock the test moves, so nothing waits three
+/// model puts it up (by a clock the test moves, so nothing waits ten
 /// minutes), what Stop does, which controls the screen has with and without a
 /// receiver for feedback, and that the notice goes with the boot.
 @Suite(.serialized)
@@ -52,17 +52,26 @@ struct SlowStartScreenTests {
 
     // MARK: When
 
-    @Test func theStartBeginsTheTimeAndThreeMinutesPutTheNoticeUp() {
+    @Test func theStartBeginsTheTimeAndTenMinutesPutTheNoticeUp() {
         let fixture = fixture()
         fixture.model.start(.normal)
         #expect(fixture.driver.begun.count == 1)
         #expect(fixture.model.slowStart.began == t0)
-        fixture.clock.advance(179)
+        fixture.clock.advance(599)
         #expect(!fixture.model.updateSlowStart() && !fixture.model.slowStart.showing)
-        #expect(fixture.model.bootElapsedSeconds() == 179)
+        #expect(fixture.model.bootElapsedSeconds() == 599)
         fixture.clock.advance(1)
         #expect(fixture.model.updateSlowStart() && fixture.model.slowStart.showing)
         #expect(!fixture.model.updateSlowStart(), "the notice came twice")
+    }
+
+    @Test func androidReadyBeforeTheDeadlineDoesNotOfferStopDuringFinalSetup() {
+        let fixture = fixture()
+        begun(fixture)
+        fixture.clock.advance(599)
+        fixture.model.bootTracker.reach(.ready, atSeconds: 599)
+        fixture.clock.advance(2)
+        #expect(!fixture.model.updateSlowStart() && !fixture.model.slowStart.showing)
     }
 
     @Test func noNoticeOutsideAStart() {
@@ -83,7 +92,7 @@ struct SlowStartScreenTests {
         fixture.model.restart()
         #expect(fixture.model.phase == .booting(.restart))
         #expect(fixture.model.slowStart.began == t0 && fixture.model.slowStart.restarts == 1)
-        fixture.clock.advance(80)
+        fixture.clock.advance(500)
         #expect(fixture.model.updateSlowStart(), "a slow loop of restarts must reach the notice")
     }
 
@@ -96,23 +105,23 @@ struct SlowStartScreenTests {
         fixture.clock.advance(4_000)
         fixture.model.restart()
         #expect(fixture.model.slowStart.began == fixture.clock.now)
-        fixture.clock.advance(179)
+        fixture.clock.advance(599)
         #expect(!fixture.model.updateSlowStart())
     }
 
     @Test func theNoticeGoesWhenTheBootCompletesOrTheRunEnds() {
         let fixture = fixture()
         fixture.model.start(.normal)
-        fixture.clock.advance(200)
+        fixture.clock.advance(620)
         #expect(fixture.model.updateSlowStart())
         fixture.model.finishBoot(.normal)
         #expect(fixture.model.slowStart == SlowStart() && fixture.model.phase == .running(.normal))
 
         fixture.model.runEnded(RunEnd(result: 0), uptimeSeconds: 1)
         fixture.model.start(.normal)
-        fixture.clock.advance(200)
+        fixture.clock.advance(620)
         #expect(fixture.model.updateSlowStart())
-        fixture.model.runEnded(RunEnd(result: -5), uptimeSeconds: 200)
+        fixture.model.runEnded(RunEnd(result: -5), uptimeSeconds: 620)
         #expect(fixture.model.slowStart == SlowStart() && fixture.model.phase == .failed)
     }
 
@@ -128,7 +137,7 @@ struct SlowStartScreenTests {
             fixture.model.bootTracker.reach(milestone, atSeconds: 20)
         }
         #expect(!fixture.model.bootTracker.isReady)
-        fixture.clock.advance(181)
+        fixture.clock.advance(601)
         #expect(fixture.model.updateSlowStart())
         fixture.model.stopStart()
         #expect(fixture.driver.guestStops == 1 && fixture.model.slowStart.stopping)
@@ -136,10 +145,10 @@ struct SlowStartScreenTests {
         fixture.model.stopStart()
         #expect(fixture.driver.guestStops == 1)
         // The runtime's run returns and the application says whose choice it was.
-        fixture.model.runEnded(RunEnd(result: -5, stoppedByUser: true), uptimeSeconds: 181)
+        fixture.model.runEnded(RunEnd(result: -5, stoppedByUser: true), uptimeSeconds: 601)
         #expect(fixture.model.phase == .failed)
         #expect(fixture.model.runEnd.stoppedByUser && !fixture.model.runEnd.poweredOff)
-        #expect(fixture.model.runReport.hasSuffix("Virtual machine ended: it was stopped from the boot screen after 3:01"))
+        #expect(fixture.model.runReport.hasSuffix("Virtual machine ended: it was stopped from the boot screen after 10:01"))
         #expect(fixture.model.slowStart == SlowStart())
     }
 
@@ -148,11 +157,11 @@ struct SlowStartScreenTests {
         fixture.model.plan = .update(from: "r1", to: "r2")
         fixture.driver.plan = .update(from: "r1", to: "r2")
         fixture.model.start(.normal)
-        fixture.clock.advance(200)
+        fixture.clock.advance(620)
         fixture.model.updateSlowStart()
         fixture.model.stopStart()
         #expect(fixture.driver.guestStops == 1)
-        fixture.model.runEnded(RunEnd(result: -5, stoppedByUser: true), uptimeSeconds: 200)
+        fixture.model.runEnded(RunEnd(result: -5, stoppedByUser: true), uptimeSeconds: 620)
         // The update has not finished: what the files say is still an update,
         // which the next launch offers again (`InstanceRules`).
         #expect(fixture.model.plan == .update(from: "r1", to: "r2"))
@@ -169,7 +178,7 @@ struct SlowStartScreenTests {
     @Test func thePreviewEndsTheStartItself() {
         let fixture = fixture(driver: false)
         begun(fixture)
-        fixture.clock.advance(181)
+        fixture.clock.advance(601)
         fixture.model.updateSlowStart()
         fixture.model.stopStart()
         #expect(fixture.model.phase == .failed && fixture.model.runEnd.stoppedByUser)
@@ -194,7 +203,7 @@ struct SlowStartScreenTests {
         let guest = try #require(fixture.model.guest)
         begun(fixture)
         runtime.begin(guest: guest, mode: .normal, kind: .normal)
-        fixture.clock.advance(181)
+        fixture.clock.advance(601)
         fixture.model.updateSlowStart()
         fixture.model.stopStart()
         #expect(fixture.model.phase == .home)
@@ -239,7 +248,7 @@ struct SlowStartScreenTests {
     @Test func theNoticeHasStopAndItReachesTheRuntime() async throws {
         let fixture = fixture()
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }
@@ -295,7 +304,7 @@ struct SlowStartScreenTests {
         fixture.model.feedbackServices = services
         #endif
         begun(fixture, kind: kind)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         let style = lease.window.overrideUserInterfaceStyle
@@ -351,7 +360,7 @@ struct SlowStartScreenTests {
         fixture.model.askToStop()
         #expect(!fixture.model.confirmingStop)
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         fixture.model.askToStop()
         #expect(fixture.model.confirmingStop)
@@ -365,7 +374,7 @@ struct SlowStartScreenTests {
     @Test func theNoticeCountsOnWhileItIsOnScreen() async throws {
         let fixture = fixture()
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }
@@ -383,40 +392,40 @@ struct SlowStartScreenTests {
             }
             return false
         }
-        guard try await settle("3 minutes, 5 seconds") else {
+        guard try await settle("10 minutes, 5 seconds") else {
             Issue.record("the notice's time was not found: is application accessibility on in this Simulator?")
             return
         }
         fixture.clock.advance(5)
-        #expect(try await settle("3 minutes, 10 seconds"), "the notice's time stayed where it was")
+        #expect(try await settle("10 minutes, 10 seconds"), "the notice's time stayed where it was")
     }
 
     // MARK: A first start
 
-    @Test func aFirstStartAndTheFirstAfterAnUpdateGetTheLaterNoticeAndAPlainTitle() {
+    @Test func aFirstStartAndTheFirstAfterAnUpdateGetTheNoticeWithAPlainTitle() {
         for plan in [StartPlan.firstStart, .update(from: "r1", to: "r2")] {
             let fixture = fixture()
             fixture.model.plan = plan
             fixture.driver.plan = plan
             fixture.model.start(.normal)
             #expect(fixture.model.slowStart.longByNature)
-            fixture.clock.advance(300)
-            #expect(!fixture.model.updateSlowStart(), "\(plan): the ordinary threshold applied")
-            fixture.clock.advance(180)
-            #expect(fixture.model.updateSlowStart() && fixture.model.slowStart.showing, "\(plan): no notice at 480 s")
+            fixture.clock.advance(599)
+            #expect(!fixture.model.updateSlowStart(), "\(plan): notice before ten minutes")
+            fixture.clock.advance(1)
+            #expect(fixture.model.updateSlowStart() && fixture.model.slowStart.showing, "\(plan): no notice at 600 s")
         }
         #expect(BootView.slowTitle(longByNature: true) == "Starting is taking a long time")
         #expect(BootView.slowTitle(longByNature: false) == "Starting is taking longer than usual")
-        // Recovery and the rest keep the ordinary three minutes.
+        // Recovery and the rest keep the ordinary title.
         let fixture = fixture()
         fixture.model.start(.recovery)
         #expect(!fixture.model.slowStart.longByNature)
     }
 
-    @Test func aBootBeforeThreeMinutesShowsNoNotice() async throws {
+    @Test func aBootBeforeTenMinutesShowsNoNotice() async throws {
         let fixture = fixture()
         begun(fixture)
-        fixture.clock.advance(120)
+        fixture.clock.advance(508)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }
@@ -441,7 +450,7 @@ struct SlowStartScreenTests {
     private func noticeFixture() -> Fixture {
         let fixture = fixture()
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         return fixture
     }
@@ -478,7 +487,7 @@ struct SlowStartScreenTests {
         services.address = { "feedback@example.com" }
         fixture.model.feedbackServices = services
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }
@@ -504,7 +513,7 @@ struct SlowStartScreenTests {
         fixture.model.feedbackServices = services
         fixture.model.phase = .booting(.normal)
         fixture.model.slowStart.begin(at: fixture.clock.now)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }
@@ -526,7 +535,7 @@ struct SlowStartScreenTests {
         if how == "completes" {
             fixture.model.finishBoot(.normal)
         } else {
-            fixture.model.runEnded(RunEnd(result: -11), uptimeSeconds: 190)
+            fixture.model.runEnded(RunEnd(result: -11), uptimeSeconds: 610)
         }
         try await Task.sleep(for: .milliseconds(2500))
         #expect(fixture.model.feedbackFromBoot, "the sheet was closed when the boot \(how)")
@@ -582,7 +591,7 @@ struct SlowStartScreenTests {
     @Test func theMailNamesTheStepTheNoticeShows() {
         let fixture = fixture()
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         #expect(fixture.model.feedbackInformation().boot?.step == "Linux kernel")
         fixture.model.preparingDisk = true
@@ -599,7 +608,7 @@ struct SlowStartScreenTests {
         services.address = { nil }
         fixture.model.feedbackServices = services
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }
@@ -623,7 +632,7 @@ struct SlowStartScreenTests {
     @Test func aBuildWithoutSendFeedbackHasStopAlone() async throws {
         let fixture = fixture()
         begun(fixture)
-        fixture.clock.advance(185)
+        fixture.clock.advance(605)
         fixture.model.updateSlowStart()
         let lease = try await HostWindow.take()
         defer { lease.give() }

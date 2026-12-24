@@ -21023,6 +21023,40 @@
         }
       }
     },
+    "Startup time" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "وقت بدء التشغيل"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo de arranque"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "起動経過時間"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "启动用时"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "啟動用時"
+          }
+        }
+      }
+    },
     "Stats" : {
       "localizations" : {
         "ar" : {
@@ -22331,36 +22365,36 @@
         }
       }
     },
-    "The first-run setup may take a few minutes." : {
+    "The first-run setup can take nearly 10 minutes. After startup, wait for CPU usage to drop before using the virtual machine." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "قد يستغرق الإعداد الأول بضع دقائق."
+            "value" : "قد يستغرق الإعداد الأولي قرابة 10 دقائق. بعد بدء التشغيل، يُنصح بالانتظار حتى ينخفض استخدام المعالج قبل استخدام الجهاز الافتراضي."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La configuración de primera ejecución puede tardar unos minutos."
+            "value" : "La configuración inicial puede tardar casi 10 minutos. Tras el arranque, espera a que baje el uso de la CPU antes de usar la máquina virtual."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "初回セットアップには数分かかることがあります。"
+            "value" : "初回設定には10分近くかかる場合があります。起動後はCPU使用率が下がるのを待ってから操作することをおすすめします。"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "首次设置可能需要几分钟。"
+            "value" : "首次设置可能需要近 10 分钟，开机后建议等待 CPU 占用降低后再进行操作"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "首次設定可能需要幾分鐘。"
+            "value" : "首次設定可能需要近 10 分鐘，開機後建議等待 CPU 使用率降低後再操作"
           }
         }
       }

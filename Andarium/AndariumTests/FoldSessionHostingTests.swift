@@ -1569,9 +1569,9 @@ struct FoldSessionHostingTests {
             case .lowSpace:
                 model.spacePause = SpacePause(freeBytes: 820 * Limits.bytesPerMiB, stage: .notPaused)
             case .slowBoot:
-                // A start that has run 3 minutes 17 seconds, by the model's own clock.
+                // A start that has run 10 minutes 17 seconds, by the model's own clock.
                 let now = model.clock()
-                model.slowStart.begin(at: now - 197)
+                model.slowStart.begin(at: now - 617)
                 _ = model.slowStart.update(at: now)
             case .stopped:
                 model.runEnd = RunEnd(result: -5, stoppedByUser: true)

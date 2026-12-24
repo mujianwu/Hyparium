@@ -58,11 +58,11 @@ struct SendFeedbackStartLogTests {
 
         /// The session record a start under way leaves, with `output` as what the
         /// guest printed: of this process, begun in this run (the start under way
-        /// began 3:17 before `moment`) and of the guest's `restarts`th boot. The
+        /// began 10:17 before `moment`) and of the guest's `restarts`th boot. The
         /// other arguments make the records that are not this boot's.
         func writeRecord(
             output: String, state: String = "running", end: String = "running", pid: Int32 = getpid(),
-            started: Int = Int(SendFeedbackStartLogTests.moment.timeIntervalSince1970) - 190, restarts: Int = 0
+            started: Int = Int(SendFeedbackStartLogTests.moment.timeIntervalSince1970) - 610, restarts: Int = 0
         ) throws {
             var text = "uml-session 7\nstate \(state)\nend \(end)\nstatus 0\npid \(pid)\nstarted \(started)\n"
             if state != "running" { text += "ended \(started + 5)\n" }
@@ -83,10 +83,10 @@ struct SendFeedbackStartLogTests {
             guest: Guest.fresh(on: host), host: host, system: system, capabilities: .device, createRequirementBytes: 1)
         app.driver = StubDriver(plan: .normal)
         app.phase = phase
-        // A clock that stands still: the start has run 3:17.
+        // A clock that stands still: the start has run 10:17.
         app.clock = { 5000 }
         if case .booting = phase {
-            app.slowStart.begin(at: 5000 - 197)
+            app.slowStart.begin(at: 5000 - 617)
             app.updateSlowStart()
         }
         let root = FileManager.default.temporaryDirectory
@@ -157,7 +157,7 @@ struct SendFeedbackStartLogTests {
         let text = try contents(of: log)
         #expect(UInt64(text.utf8.count) == log.bytes)
         let lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
-        #expect(lines.starts(with: ["Start log", "Step: \(sheet.information.boot?.step ?? "?")", "Time: 3:17", "Start: ordinary start"]))
+        #expect(lines.starts(with: ["Start log", "Step: \(sheet.information.boot?.step ?? "?")", "Time: 10:17", "Start: ordinary start"]))
         #expect(!lines.contains { $0.contains("Made") }, "the moment is in the name alone")
         #expect(lines.contains("[  102.9] init: starting service 'netd'..."))
         // It counts with the rest.
@@ -196,7 +196,7 @@ struct SendFeedbackStartLogTests {
             #expect(!text.contains(quote) && text.hasSuffix("(nothing yet)\n"), "\(name)")
         }
         // The record of this boot is quoted, whatever second it says: the clock may have stepped back.
-        for started in [Int(Self.moment.timeIntervalSince1970) - 190, 1_000_000, 0] {
+        for started in [Int(Self.moment.timeIntervalSince1970) - 610, 1_000_000, 0] {
             try fixture.writeRecord(output: Self.output, started: started)
             #expect(try logText(fixture).contains(quote), "started \(started)")
         }

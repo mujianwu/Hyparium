@@ -220,28 +220,18 @@ final class RootRecoveryTests {
 
     // MARK: A slow start
 
-    @Test func aRootedUpdateStartShowsTheStopNoticeAfterThreeMinutes() {
-        let (model, _) = model(plan: .update(from: from, to: to))
-        var now: TimeInterval = 1000
-        model.clock = { now }
-        model.start(.normal)
-        #expect(model.slowStart.longByNature && model.slowStart.rootedUpdate)
-        now += 179
-        #expect(!model.updateSlowStart())
-        now += 2
-        #expect(model.updateSlowStart())
-        #expect(model.slowStart.showing && model.slowStart.longByNature)
-        // Without root the same update keeps its eight minutes.
-        let (plain, _) = self.model(rootOn: false, plan: .update(from: from, to: to))
-        var later: TimeInterval = 1000
-        plain.clock = { later }
-        plain.start(.normal)
-        #expect(!plain.slowStart.rootedUpdate)
-        later += 400
-        #expect(!plain.updateSlowStart())
-        // A start without root of a rooted guest ("Start without root") is no rooted start.
-        let (without, _) = self.model(plan: .update(from: from, to: to))
-        without.start(.normal, withoutRoot: true)
-        #expect(!without.slowStart.rootedUpdate)
+    @Test func anUpdateOffersStopAfterTenMinutesWithOrWithoutRoot() {
+        for (rootOn, withoutRoot) in [(true, false), (false, false), (true, true)] {
+            let (model, _) = model(rootOn: rootOn, plan: .update(from: from, to: to))
+            var now: TimeInterval = 1000
+            model.clock = { now }
+            model.start(.normal, withoutRoot: withoutRoot)
+            #expect(model.slowStart.longByNature)
+            now += 599
+            #expect(!model.updateSlowStart())
+            now += 1
+            #expect(model.updateSlowStart())
+            #expect(model.slowStart.showing && !model.slowStart.stopping)
+        }
     }
 }

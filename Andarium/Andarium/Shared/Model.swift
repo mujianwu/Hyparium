@@ -2789,7 +2789,7 @@ final class AppModel {
             let rooted = bootGuest?.bootsRooted(
                 mode: mode, releaseCarriesRoot: rootAvailable, withoutRootOnce: withoutRoot) ?? false
             let reading = clock()
-            slowStart.begin(at: reading, kind: kind, firstBootPending: bootStartedUnfinished, rooted: rooted)
+            slowStart.begin(at: reading, kind: kind, firstBootPending: bootStartedUnfinished)
             startTimeline = StartTimeline(at: reading)
             // The record the file holds now is not the run's: the runtime rewrites it for the run, after this.
             bootRecord = BootRecordBinding(
@@ -3009,7 +3009,7 @@ final class AppModel {
     /// has run for `SlowStart.threshold`. Returns whether it just appeared.
     @discardableResult
     func updateSlowStart() -> Bool {
-        guard case .booting = phase else { return false }
+        guard case .booting = phase, !bootTracker.isReady else { return false }
         return slowStart.update(at: clock())
     }
 

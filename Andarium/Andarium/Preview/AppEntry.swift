@@ -534,34 +534,34 @@ struct AppEntry {
         case "boot-restart":
             boot(.restart, stage: 3, seconds: 8)
         case "boot-slow":
-            slowBoot(stage: 3, seconds: 197)
+            slowBoot(stage: 3, seconds: 617)
         case "boot-slow-stopping":
-            slowBoot(stage: 3, seconds: 203, stopping: true)
+            slowBoot(stage: 3, seconds: 623, stopping: true)
         case "boot-slow-first":
-            // A first start eight minutes in: the later notice, with a plain title.
+            // A first start ten minutes in: the notice, with a plain title.
             model.guest = model.guest?.erased
             model.plan = .firstStart
-            slowBoot(.firstStart, stage: 3, seconds: 497)
+            slowBoot(.firstStart, stage: 3, seconds: 617)
         case "boot-slow-upgrade":
             model.bootFrom = PreviewData.previousSystemRelease
-            slowBoot(.upgrade, stage: 3, seconds: 491)
+            slowBoot(.upgrade, stage: 3, seconds: 611)
         case "boot-slow-recovery":
-            slowBoot(.recovery, stage: 3, seconds: 197)
+            slowBoot(.recovery, stage: 3, seconds: 617)
         case "boot-slow-live":
             // The steps held, the clock running: the status line and the notice count one time.
-            slowBoot(stage: 3, seconds: 197)
+            slowBoot(stage: 3, seconds: 617)
             model.previewClockRuns = true
         case "boot-slow-stop":
             // Stop chosen: the dialog that asks first.
-            slowBoot(stage: 3, seconds: 197)
+            slowBoot(stage: 3, seconds: 617)
             asksToStopOnceSettled()
         case "boot-slow-recovery-stop":
             // The same dialog over Recovery's own, light screen.
-            slowBoot(.recovery, stage: 3, seconds: 197)
+            slowBoot(.recovery, stage: 3, seconds: 617)
             asksToStopOnceSettled()
         case "boot-slow-storage":
             // The same notice over an earlier step, as a start stuck on the disk shows it.
-            slowBoot(stage: 2, seconds: 184)
+            slowBoot(stage: 2, seconds: 604)
         case "boot-jit":
             model.preparingJit = true
             boot(.normal, stage: 0, seconds: 3)
@@ -721,7 +721,7 @@ struct AppEntry {
             model.fail(RunEnd(result: -5, stoppedByUser: true), uptimeSeconds: 203)
         case "feedback-boot", "feedback-boot-filled", "feedback-boot-details", "feedback-boot-finished",
              "feedback-boot-removed":
-            slowBoot(stage: 3, seconds: 197)
+            slowBoot(stage: 3, seconds: 617)
         case let name where AddToHomePreview.handles(name):
             AddToHomePreview.prepare(screen: name, model: model, freeze: freeze)
         default:

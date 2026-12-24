@@ -171,8 +171,7 @@ final class RootSafeStartTests {
         #expect(driver.begun.last?.kind == .upgrade)
         #expect(driver.begunGuests.last?.root.startRooted == true)
         #expect(driver.begunGuests.last?.root.startSafe == true)
-        // A rooted update waits as long as an ordinary start before it offers Stop.
-        #expect(model.slowStart.patience == SlowStart.threshold)
+        #expect(model.slowStart.longByNature)
     }
 
     // MARK: A start that ends before the runtime ran
