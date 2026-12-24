@@ -35,7 +35,7 @@ NOT_ACKNOWLEDGED = ("Andarium", "System", "User-Mode Linux")
 # (British spelling as approved), and the title of the row that opens the
 # notices. The application's code and catalog carry them word for word.
 APPROVED_PARAGRAPH = (
-    "Andarium contains machine code translated from the libraries of the Android system it runs, "
+    "Hyparium contains machine code translated from the libraries of the Android system it runs, "
     "so that those libraries start and run faster. The translated code is derived from the original "
     "libraries and stays under their licences: Apache License 2.0 for the Android Open Source Project "
     "and LineageOS, and the BSD, MIT, zlib and other licences of the libraries they include. Every "
