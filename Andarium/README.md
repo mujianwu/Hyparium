@@ -160,7 +160,10 @@ reports, and copy-mode document picking (`Shared/CopyDocumentPicker.swift`,
 enforced by the "Check document pickers" build phase running
 [`scripts/check-document-pickers.py`](scripts/check-document-pickers.py),
 staging copies under `tmp/PickedFiles/` and sweeping stale temporary folders on
-startup). JIT policy and UI live in the app target (`Shared/Jit.swift`,
+startup). Debug and Release redirect piped output to `/dev/null` to avoid
+a stall when a debugger stops reading. Test hosts, hosted runs, Mac launches
+and automation (including `VMTEST_` and `HYPARIUM_` variables) keep their
+console output. JIT policy and UI live in the app target (`Shared/Jit.swift`,
 `Live/JitDebugger.swift`), not `AndariumCore`.
 
 Release is used by Archive (`xcodebuild -project Andarium/Andarium.xcodeproj
