@@ -1773,6 +1773,35 @@ void the_vectors_stay_loaded_for_the_dispatches_after_a_unit_that_held_them()
 	require(!cpu.gadget_fp_active);
 }
 
+/* Link an integer unit to a SIMD unit, leaving its successor unlinked.
+ * The second run opens a window, then enters both linked units in one
+ * dispatch. Only the SIMD successor can renew the full sixteen dispatches. */
+void a_chained_vector_unit_renews_the_window()
+{
+	auto words = unit_chain(mov_v0_v1, vector_window + 3);
+	words[4] = add_v0;
+	Machine machine{next_generation++, words};
+	Driver driver;
+	auto cpu = fp_state(0);
+	cpu.pc += unit_bytes;
+	driver.begin(machine, cpu);
+	require(driver.step(cpu) == 0);
+	require(driver.step(cpu) == vectors_flag);
+	require(cpu.pc == code_base + 3 * unit_bytes);
+	driver.end();
+
+	cpu = fp_state(0);
+	driver.begin(machine, cpu);
+	require(driver.step(cpu) == vectors_flag);
+	require(cpu.pc == code_base + unit_bytes);
+	require(driver.step(cpu) == vectors_flag);
+	require(cpu.pc == code_base + 3 * unit_bytes);
+	for (unsigned index = 0; index < vector_window; ++index)
+		require(driver.step(cpu) == vectors_flag);
+	require(driver.step(cpu) == 0);
+	driver.end();
+}
+
 /* The guest's FP environment, once installed, is advertised with the vectors
  * to the dispatches of the window, and to nothing else: not after the window
  * (the flag implies loaded vectors), not in the AArch32 engine's Standard
@@ -2089,6 +2118,7 @@ int main(int argc, char **argv)
 	ROW(each_word_that_needs_the_environment_matches_the_gadget_engine);
 	ROW(each_environment_free_word_matches_the_gadget_engine);
 	ROW(the_vectors_stay_loaded_for_the_dispatches_after_a_unit_that_held_them);
+	ROW(a_chained_vector_unit_renews_the_window);
 	ROW(the_environment_that_is_installed_is_advertised_with_the_vectors);
 	ROW(the_window_ends_with_the_run_the_vcpu_and_the_cache);
 	ROW(a_recycled_cache_ends_the_window);
