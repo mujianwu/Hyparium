@@ -1101,3 +1101,9 @@ Cache single-slot direct verdicts by mapping epoch and reuse the native space
 on each thread to avoid shared lock contention. Accepted, with larger copy and
 signal gains on the phone than on the Mac. Cache only locally owned direct
 slots so that one writer guard can invalidate verdicts before slot changes.
+
+## SLiRP queue notifications
+
+| Attempt | Disposition and lesson |
+| --- | --- |
+| Batch transmit wakes and receive pipe reads for bursts | Accepted. The worker drains the transmit ring before polling again, so the first queued frame can wake it for the burst. Receive interrupts are edge-triggered. Signal every frame and batch only the reads, retaining readiness until the queue empties. Host queue timings do not predict end-to-end guest throughput. |
