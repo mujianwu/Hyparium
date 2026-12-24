@@ -627,7 +627,7 @@ namespace v2 = ::uml::cpu::arm64::jit::v2;
 
 constexpr std::uint64_t first_tag = v2::indirect_tag_bits(1, 0);
 constexpr std::uint64_t other_tag = v2::indirect_tag_bits(2, 0);
-/* All five targets fold to one real set. B differs at index bit 11,
+/* All five targets fold to one primary index. B differs at index bit 11,
  * C at bit 12, and D and E collide with A in both larger tables. */
 constexpr std::uint64_t target_a = 0x7f00'1230ULL;
 constexpr std::uint64_t target_b = target_a ^ 0x2004U;
@@ -663,21 +663,22 @@ struct MeasuredTable final {
 	}
 };
 
-void only_the_third_collision_displaces_a_target()
+void a_spill_displaces_only_the_owner_of_its_destination()
 {
 	MeasuredTable table;
-	auto verdict = table.train(target_a, first_tag, 1);
-	require(!verdict.two_way && !verdict.wide && !verdict.any &&
-		!verdict.displaced.key, "a cold training displaces nothing");
-	verdict = table.train(target_b, first_tag, 2);
-	require(!verdict.any && !verdict.displaced.key, "both targets fit");
-	verdict = table.train(target_c, first_tag, 3);
-	require(verdict.displaced.key == (first_tag | target_a) &&
-		verdict.displaced.owner == 1, "the older training was displaced");
-	verdict = table.train(target_a, first_tag, 1);
-	require(verdict.two_way && verdict.wide && verdict.any,
-		"the 4096 sets separate B and the 8192 slots separate B and C");
-	require(verdict.displaced.owner == 2, "the next training displaced B");
+	(void)table.train(target_a, first_tag, 1);
+	(void)table.train(target_b, first_tag, 2);
+	auto verdict = table.train(target_c, first_tag, 3);
+	require(!verdict.displaced.key && !verdict.any, "three distinct slots fit");
+	verdict = table.train(target_c, other_tag, 4);
+	require(!verdict.displaced.key, "A moved into an empty alternate");
+	verdict = table.train(target_a, other_tag, 5);
+	require(verdict.displaced.key == (first_tag | target_c) &&
+		verdict.displaced.owner == 3, "C was displaced outside A's slots");
+	table.retire(1);
+	table.retire(2);
+	table.retire(4);
+	table.retire(5);
 }
 
 void the_larger_tables_differ_on_capacity_and_replacement()
@@ -707,9 +708,9 @@ void a_key_of_another_tag_serves_nothing()
 	auto verdict = table.train(target_a, other_tag, 2);
 	require(!verdict.two_way && !verdict.wide && !verdict.any &&
 		!verdict.displaced.key, "two tags of the same PC can coexist");
-	verdict = table.train(target_b, other_tag, 3);
-	require(verdict.displaced.key == (first_tag | target_a) &&
-		verdict.displaced.owner == 1, "the displaced tag and owner match");
+	verdict = table.train(target_a, v2::indirect_tag_bits(3, 0), 3);
+	require(verdict.displaced.key == (other_tag | target_a) &&
+		verdict.displaced.owner == 2, "the displaced tag and owner match");
 }
 
 void a_retirement_can_leave_either_way_empty()
@@ -724,8 +725,8 @@ void a_retirement_can_leave_either_way_empty()
 		verdict = table.train(retired == 1 ? target_a : target_b, first_tag, retired);
 		require(!verdict.two_way && !verdict.wide && !verdict.any,
 			"every shadow forgot the retired unit");
-		require(verdict.displaced.owner == 3 - retired,
-			"the other way survived until the next training");
+		require(!verdict.displaced.key, "the third target uses its own slot");
+		table.retire(3 - retired);
 	}
 }
 
@@ -741,7 +742,7 @@ void a_clearing_forgets_everything_and_a_wrong_report_is_a_desync()
 		!verdict.displaced.key, "nothing is held after a clearing");
 	(void)table.train(target_b, first_tag, 2);
 	auto before = v2::ProbeShadow::capture(table.real, target_c);
-	before[1].owner = 9;
+	before.alternate.owner = 9;
 	verdict = table.shadow.miss(target_c, first_tag, 3, before);
 	require(verdict.desync, "a wrong owner in the second way is detected");
 }
@@ -884,7 +885,7 @@ int main()
 	a_window_left_open_is_torn();
 	a_torn_executor_adds_nothing_to_the_sum();
 	timing_line_names_its_fields_in_order();
-	only_the_third_collision_displaces_a_target();
+	a_spill_displaces_only_the_owner_of_its_destination();
 	the_larger_tables_differ_on_capacity_and_replacement();
 	a_key_of_another_tag_serves_nothing();
 	a_retirement_can_leave_either_way_empty();

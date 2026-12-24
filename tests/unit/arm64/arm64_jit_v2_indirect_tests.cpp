@@ -111,7 +111,7 @@ void change_code(unsigned long generation, std::uint64_t address,
 	return ((target ^ (target >> 11U)) >> 2U) & 0x7ffU;
 }
 
-/* The index folds bits 23:13 of a target into bits 12:2: two targets a
+/* The primary index folds bits 23:13 of a target into bits 12:2: two targets a
  * multiple of 8 KiB apart do not share a set, and a target 4 KiB apart never
  * did. The oracle is the formula itself, spelled out, so that a change to the
  * constants is seen here. */
@@ -139,7 +139,12 @@ void the_index_folds_the_bits_above_the_span_of_the_entry()
 	for (int step = 0; step < 4096; ++step) {
 		state = state * 6364136223846793005ULL + 1442695040888963407ULL;
 		const auto target = (state >> 16U) & 0x0000'ffff'ffff'fffcULL;
-		require(v2::indirect_index_of(target) == model_index(target));
+		require(v2::indirect_primary_slot(target) == 2U * model_index(target));
+		const auto alternate =
+			((target >> 2U) ^ (target >> 13U) ^ (target >> 12U)) & 0x7ffU;
+		require(v2::indirect_alternate_slot(target) == 2U * alternate + 1U);
+		require(v2::indirect_alternate_slot(target | (0xffffULL << 48U)) ==
+			v2::indirect_alternate_slot(target));
 		require(v2::indirect_index_of(target | (0xffffULL << 48U)) ==
 			model_index(target));
 	}
@@ -149,6 +154,23 @@ void the_index_folds_the_bits_above_the_span_of_the_entry()
 		/* The bits of the fold (23:13) and of the set's own span (12:2)
 		 * move the index; the bits above 23 do not. */
 		require((bit <= 23U) == (v2::indirect_index_of(target) != 0));
+	}
+}
+
+/* For every primary index, one address in each 8 KiB interval of an
+ * aligned 16 MiB region maps there. All 2048 alternates must differ. */
+void a_primary_collision_has_a_distinct_alternate_within_the_region()
+{
+	for (const auto primary : {0U, 1U, 0x345U, 0x7ffU}) {
+		std::array<bool, v2::indirect_set_count> seen{};
+		for (unsigned high = 0; high < seen.size(); ++high) {
+			const auto target = (high << 13U) | ((primary ^ high) << 2U);
+			require(v2::indirect_primary_slot(target) == 2U * primary);
+			const auto slot = v2::indirect_alternate_slot(target);
+			require(slot < v2::indirect_entry_count && (slot & 1U));
+			require(!seen[slot / 2U]);
+			seen[slot / 2U] = true;
+		}
 	}
 }
 
@@ -227,9 +249,9 @@ void two_targets_a_page_and_sixteen_kib_apart_stay_trained()
 	require(model_index(first) != model_index(first + 0x4000));
 }
 
-/* A hit in way 1 does not promote its target. A third training evicts
- * the older training. Both register paths must agree on the surviving PC. */
-void colliding_targets_share_a_set_until_a_third_training()
+/* A three-target cycle on one primary index must stop missing after
+ * warmup. Exercise both forms of the emitted probe and both tag modes. */
+void three_colliding_targets_stay_trained_in_distinct_alternates()
 {
 	constexpr auto a = at(0x1000);
 	constexpr auto b = a ^ 0x2004;
@@ -244,28 +266,39 @@ void colliding_targets_share_a_set_until_a_third_training()
 		put_function(image, c, 3);
 		Machine machine{next_generation++, image.words, data_pages, true, 6};
 		auto executor = make_with();
-		const auto check = [&](std::uint64_t target, unsigned add, bool miss) {
+		const auto check = [&](std::uint64_t target, unsigned add, bool miss,
+				       bool tbi = false) {
 			auto cpu = jump_to(target);
 			cpu.registers[reg] = target;
+			cpu.tbi_enabled = tbi;
 			const auto result = step(executor, machine, cpu);
 			require_indirect_function_result(result, target, add);
 			require(result.counts.indirect_misses == unsigned(miss));
 			require(result.counts.indirect_trains == unsigned(miss));
+			if (!miss)
+				require(result.dispatches == 1);
 		};
-		check(a, 1, true);
-		check(b, 2, true);
+		for (unsigned lap = 0; lap < 4; ++lap) {
+			check(a, 1, lap == 0);
+			check(b, 2, lap == 0);
+			check(c, 3, lap == 0);
+		}
+		/* Both of C's slots are busy. C with TBI moves A into
+		 * A's empty alternate. A with TBI then displaces plain C. */
+		check(c, 3, true, true);
 		check(a, 1, false);
-		check(c, 3, true);
-		check(b, 2, false);
-		check(a, 1, true);
 		check(c, 3, false);
-		/* Retire just way 1. The other way must survive both the
-		 * retirement and the refill of the vacated slot. */
-		change_code(machine.generation(), c, add_x0(7));
+		check(a, 1, true, true);
 		check(a, 1, false);
-		check(c, 7, true);
-		check(a, 1, false);
-		check(c, 7, false);
+		check(c, 3, false, true);
+		check(b, 2, false);
+		check(c, 3, true);
+		/* Retire and refill B in its separate alternate. */
+		change_code(machine.generation(), b, add_x0(7));
+		check(c, 3, false);
+		check(b, 7, true);
+		check(b, 7, false);
+		check(a, 1, false, true);
 	}
 }
 
@@ -326,8 +359,7 @@ void a_trained_target_losing_execute_permission_faults_at_its_pc()
 		restored.counts.indirect_trains == 1);
 }
 
-/* The second pass over these targets hits both ways of six sets and
- * way 0 of the remaining sets. */
+/* Six primary collisions exercise the alternate path on the second pass. */
 void the_probe_and_the_trainer_agree_on_every_entry()
 {
 	std::vector<std::uint64_t> target;
@@ -692,8 +724,9 @@ int main(int argc, char **argv)
 		only_row = argv[1];
 	std::signal(SIGABRT, &report_row);
 	ROW(the_index_folds_the_bits_above_the_span_of_the_entry);
+	ROW(a_primary_collision_has_a_distinct_alternate_within_the_region);
 	ROW(two_targets_a_page_and_sixteen_kib_apart_stay_trained);
-	ROW(colliding_targets_share_a_set_until_a_third_training);
+	ROW(three_colliding_targets_stay_trained_in_distinct_alternates);
 	ROW(a_valid_indirect_target_trains_separately_when_tbi_changes);
 	ROW(a_trained_target_losing_execute_permission_faults_at_its_pc);
 	ROW(the_probe_and_the_trainer_agree_on_every_entry);

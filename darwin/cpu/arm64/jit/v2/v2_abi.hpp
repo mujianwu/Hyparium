@@ -322,8 +322,8 @@ struct ExitRow final {
 /* An entry of the table of indirect targets that an indirect branch probes:
  * its key is the guest target with the dispatch's tag (a nonzero value in the
  * bits above 47, which no guest address has), and the unit's host entry. The
- * entries are 16 bytes each, organized as 2-way sets (32 bytes per set, so
- * both ways sit in one host cache line). */
+ * entries are interleaved: even slots for the first probe and odd slots for
+ * the independently indexed second probe. */
 struct alignas(16) IndirectEntry final {
 	std::uint64_t key{};
 	std::uint64_t entry{};
@@ -335,15 +335,15 @@ inline constexpr std::size_t indirect_set_count =
 static_assert(sizeof(IndirectEntry) == 16);
 static_assert(indirect_entry_count == indirect_set_count * indirect_ways);
 
-/* The set index of a target: its bits 12:2 xor-ed with its bits 23:13, so that
- * targets a multiple of 8 KiB apart do not share a set unless the upper bits
- * cancel. The probe a unit holds and the trainer both take it from here. A
- * probe's index only picks the set: the comparison of the whole key decides a
- * hit, so two targets that share a set occupy the two ways or cost a miss,
- * never a wrong jump. */
+/* The primary folds bits 23:13 into 12:2. The alternate also folds in
+ * 22:12. Together the indices distinguish every aligned PC within a
+ * 16 MiB region: their xor recovers 22:12 and the primary supplies the
+ * remaining bits. Only a comparison of the full tagged key decides a hit. */
 inline constexpr unsigned indirect_index_shift = 2;
 inline constexpr unsigned indirect_index_bits = 11;
 inline constexpr unsigned indirect_fold_shift = 11;
+inline constexpr unsigned indirect_extra_shift = indirect_fold_shift - 1U;
+static_assert(indirect_fold_shift + indirect_index_shift + indirect_index_bits <= 48);
 static_assert(indirect_set_count == (std::size_t{1} << indirect_index_bits));
 
 [[nodiscard]] constexpr std::size_t indirect_index_of(
@@ -352,6 +352,18 @@ static_assert(indirect_set_count == (std::size_t{1} << indirect_index_bits));
 	return static_cast<std::size_t>(
 		((target ^ (target >> indirect_fold_shift)) >> indirect_index_shift) &
 		(indirect_set_count - 1U));
+}
+
+[[nodiscard]] constexpr std::size_t indirect_primary_slot(std::uint64_t key) noexcept
+{
+	return indirect_index_of(key) * indirect_ways;
+}
+
+[[nodiscard]] constexpr std::size_t indirect_alternate_slot(std::uint64_t key) noexcept
+{
+	const auto extra = key >> (indirect_index_shift + indirect_extra_shift);
+	const auto index = (indirect_index_of(key) ^ extra) & (indirect_set_count - 1U);
+	return index * indirect_ways + 1U;
 }
 
 /* A table that names no target, which a context that has no links probes. */

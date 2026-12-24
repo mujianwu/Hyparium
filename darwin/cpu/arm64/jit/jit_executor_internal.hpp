@@ -384,11 +384,11 @@ private:
   void v2_note_exit(CpuState &cpu, unsigned long generation,
                     std::uint64_t code_changes, const CompiledBlock &block);
 #if UML_JIT_MEASUREMENT
-  /* Replay trained misses, retirements and clears. Capture both ways
-   * before training moves or replaces either entry. */
+  /* Replay trained misses, retirements and clears. Capture both probes
+   * and the primary entry's alternate before training. */
   void v2_measure_training(std::uint64_t target, std::uint64_t tag_bits,
                            jit::v2::UnitId owner,
-                           const jit::v2::ProbeShadow::Set &before);
+                           const jit::v2::ProbeShadow::Snapshot &before);
   void v2_measure_retirement(std::size_t cleared) noexcept;
   void v2_measure_clear() noexcept;
 #endif

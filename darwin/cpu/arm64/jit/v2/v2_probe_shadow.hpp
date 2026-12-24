@@ -30,18 +30,23 @@ public:
 		UnitId owner{};
 		bool operator==(const Entry &) const = default;
 	};
-	using Set = std::array<Entry, indirect_ways>;
-	static_assert(indirect_ways == 2);
+	struct Snapshot final {
+		Entry primary;
+		Entry alternate;
+		Entry spill;
+		bool operator==(const Snapshot &) const = default;
+	};
 
-	/* Capture before train() moves way 0 over way 1. */
-	[[nodiscard]] static Set capture(const IndirectTable &table,
-					 std::uint64_t target) noexcept
+	/* A full probe can displace an entry outside the probed pair. */
+	[[nodiscard]] static Snapshot capture(const IndirectTable &table,
+					      std::uint64_t target) noexcept
 	{
-		const auto base = indirect_index_of(target) * indirect_ways;
-		Set before{};
-		for (std::size_t i = 0; i < before.size(); ++i)
-			before[i] = {table.entries_[base + i].key, table.owners_[base + i]};
-		return before;
+		const auto read = [&](std::size_t slot) -> Entry {
+			return {table.entries_[slot].key, table.owners_[slot]};
+		};
+		const auto primary = read(indirect_primary_slot(target));
+		return {primary, read(indirect_alternate_slot(target)),
+			primary.key ? read(indirect_alternate_slot(primary.key)) : Entry{}};
 	}
 
 	/* What each shadow held of the missed target before the training. */
@@ -63,24 +68,31 @@ public:
 	/* A new key allocates in the unbounded table. The engine handles
 	 * allocation failure at its own error boundary. */
 	[[nodiscard]] Verdict miss(std::uint64_t target, std::uint64_t tag_bits,
-				   UnitId owner, const Set &before)
+				   UnitId owner, const Snapshot &before)
 	{
 		const auto key = target | tag_bits;
-		auto &real = replica_[indirect_index_of(target)];
+		auto &primary = replica_[indirect_primary_slot(target)];
+		auto &alternate = replica_[indirect_alternate_slot(target)];
+		auto &spill = replica_[indirect_alternate_slot(primary.key)];
 		Verdict verdict;
-		verdict.desync = real != before;
-		if (before[0].key != 0 && before[0].key != key && before[1].key != key)
-			verdict.displaced = before[1];
+		verdict.desync = before != Snapshot{primary, alternate,
+						    primary.key ? spill : Entry{}};
+		if (before.primary.key && before.primary.key != key &&
+		    before.alternate.key && before.alternate.key != key)
+			verdict.displaced = before.spill;
 
-		/* A retirement may leave either way empty. Filling an empty
-		 * way 0 preserves way 1 unless it holds the same key. */
-		if (real[0].key == 0) {
-			if (real[1].key == key)
-				real[1] = {};
-		} else if (real[0].key != key) {
-			real[1] = real[0];
+		if (primary.key == key) {
+			primary.owner = owner;
+		} else if (alternate.key == key) {
+			alternate.owner = owner;
+		} else if (!primary.key) {
+			primary = {key, owner};
+		} else if (!alternate.key) {
+			alternate = {key, owner};
+		} else {
+			spill = primary;
+			primary = {key, owner};
 		}
-		real[0] = {key, owner};
 
 		const auto wide = wide_index(target);
 		const auto set = wide & (indirect_entry_count - 1U);
@@ -117,9 +129,8 @@ public:
 			if (entry.key != 0 && dead(entry.owner))
 				entry = {};
 		};
-		for (auto &set : replica_)
-			for (auto &entry : set)
-				sweep(entry);
+		for (auto &entry : replica_)
+			sweep(entry);
 		for (auto &entry : wide_)
 			sweep(entry);
 		for (auto &entry : two_)
@@ -152,7 +163,7 @@ private:
 			(2U * indirect_entry_count - 1U));
 	}
 
-	std::array<Set, indirect_set_count> replica_{};
+	std::array<Entry, indirect_entry_count> replica_{};
 	std::array<Entry, 2U * indirect_entry_count> wide_{};
 	std::array<Entry, 2U * indirect_entry_count> two_{};
 	std::array<std::uint8_t, indirect_entry_count> toggle_{};

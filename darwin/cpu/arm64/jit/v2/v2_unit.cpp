@@ -256,14 +256,22 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		emit(encode::store_w(work, base, UML_V2_CTX_PROBE_HITS));
 	};
 #endif
-	/* The set index of the target in `source`, in `dest`: the same function
-	 * as indirect_index_of (v2_abi.hpp), from the same three constants, and the
-	 * only place that emits it. */
-	const auto emit_index = [this](unsigned dest, unsigned source) noexcept {
-		emit(encode::eor_shifted_right(dest, source, source,
-					       indirect_fold_shift));
+	/* The primary and alternate indices from v2_abi.hpp. The alternate
+	 * needs the original source for both folds, so it cannot alias dest. */
+	const auto emit_index = [this](unsigned dest, unsigned source, bool alternate) noexcept {
+		emit(encode::eor_shifted_right(dest, source, source, indirect_fold_shift));
+		if (alternate)
+			emit(encode::eor_shifted_right(dest, dest, source, indirect_extra_shift));
 		emit(encode::ubfx(dest, dest, indirect_index_shift,
 				  indirect_index_bits));
+	};
+	/* T2 still holds the full key. Recompute the alternate from it only
+	 * after a primary miss, preserving the straight-line hit path. */
+	const auto load_alternate = [&](unsigned work, unsigned base) noexcept {
+		emit(encode::load_x(base, 31, UML_V2_SLOT_ITAB));
+		emit_index(work, scratch2, true);
+		emit(encode::add_shifted(base, base, work, 5));
+		emit(encode::load_pair(work, base, base, 16));
 	};
 	if (host == scratch0) {
 		/* The target is in T0 and no other register holds it: all of bits
@@ -275,7 +283,7 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 				    FixupKind::condition19);
 		emit(encode::load_pair(scratch1, scratch2, 31, UML_V2_SLOT_ITAB));
 		emit(encode::orr_x(scratch2, scratch2, scratch0));
-		emit_index(scratch0, scratch0);
+		emit_index(scratch0, scratch0, false);
 		emit(encode::add_shifted(scratch1, scratch1, scratch0, 5));
 		/* Way 0 (straight-line hit). */
 		emit(encode::load_x(scratch0, scratch1, 0));
@@ -287,9 +295,8 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		count_hit(scratch0, scratch2, true);
 #endif
 		emit(encode::branch_register(scratch1));
-		/* Way 1 (same cache line). */
 		bind_forward(way1);
-		emit(encode::load_pair(scratch0, scratch1, scratch1, 16));
+		load_alternate(scratch0, scratch1);
 		emit(encode::eor_shifted_right(scratch0, scratch0, scratch2, 0));
 		differs = emit_forward(encode::compare_nonzero(scratch0),
 				       FixupKind::condition19);
@@ -305,7 +312,7 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		emit(encode::ubfx(scratch1, host, 48, 16));
 		high = emit_forward(encode::compare_nonzero(scratch1),
 				    FixupKind::condition19);
-		emit_index(scratch1, host);
+		emit_index(scratch1, host, false);
 		emit(encode::add_shifted(scratch0, scratch0, scratch1, 5));
 		emit(encode::orr_x(scratch2, scratch2, host));
 		/* Way 0 (straight-line hit). */
@@ -318,9 +325,8 @@ void UnitBuilder::exit_indirect(ExitKind kind, std::uint32_t index,
 		count_hit(scratch1, scratch2, false);
 #endif
 		emit(encode::branch_register(scratch0));
-		/* Way 1 (same cache line). */
 		bind_forward(way1);
-		emit(encode::load_pair(scratch1, scratch0, scratch0, 16));
+		load_alternate(scratch1, scratch0);
 		emit(encode::eor_shifted_right(scratch1, scratch1, scratch2, 0));
 		differs = emit_forward(encode::compare_nonzero(scratch1),
 				       FixupKind::condition19);

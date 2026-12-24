@@ -125,8 +125,8 @@ void loop_and_retry(Fixture& fixture) {
 }
 
 void v2_indirect_collisions(Fixture& fixture) {
-    // All three targets have the same folded set index. A hit on A does
-    // not promote it, so C evicts A and the final branch trains it again.
+    // All three targets have the same primary index. B and C have
+    // separate alternates, so all subsequent branches hit.
     constexpr unsigned a = 0x100, b = a ^ 0x2004, c = a ^ 0x4008;
     fixture.code32(0, {0xd61f'0020U}); // br x1
     for (const auto offset : {a, b, c})
@@ -136,10 +136,11 @@ void v2_indirect_collisions(Fixture& fixture) {
     const auto generation = fixture.generation();
     memory.prepare(generation, darwin_uml_static_vm_sequences(generation).mapping_changes);
     const auto before = census();
-    for (const auto offset : {a, b, a, c, a}) {
+    const auto branch = [&](unsigned offset, bool tbi = false) {
         arm64::CpuState cpu{};
         cpu.pc = code_base;
         cpu.registers[1] = code_base + offset;
+        cpu.tbi_enabled = tbi;
         uml::cpu::ExecutionRequest request{.cpu = cpu,
             .memory = memory,
             .translated_memory = &memory,
@@ -149,17 +150,33 @@ void v2_indirect_collisions(Fixture& fixture) {
         require(result.reason == uml::cpu::ExitReason::system_call &&
                 result.retired_instructions == 2 && cpu.pc == code_base + offset + 4,
             "the measured branch reaches its target");
-    }
+    };
+    for (const auto offset : {a, b, a, c, a, b, c})
+        branch(offset);
     const auto after = census();
     const auto delta = [&](const char* field) {
         return value(after, field) - value(before, field);
     };
-    require(delta("v2_probe_trains") == 4 && delta("v2_probe_hits_host") == 1 &&
-            delta("v2_probe_displaced_same") == 2 && delta("v2_probe_displaced_other") == 0 &&
-            delta("v2_probe_displaced_dead") == 0, "only the third and fourth trains evict");
-    require(delta("v2_shadow_desyncs") == 0 && delta("v2_shadow_served_2way") == 1 &&
-            delta("v2_shadow_served_8k") == 1 && delta("v2_shadow_served_any") == 1,
-        "the replica matches both ways and each larger table retains A");
+    require(delta("v2_probe_trains") == 3 && delta("v2_probe_hits_host") == 4 &&
+            delta("v2_probe_displaced_same") == 0 && delta("v2_probe_displaced_other") == 0 &&
+            delta("v2_probe_displaced_dead") == 0, "all three targets remain trained");
+    require(delta("v2_shadow_desyncs") == 0 && delta("v2_shadow_served_2way") == 0 &&
+            delta("v2_shadow_served_8k") == 0 && delta("v2_shadow_served_any") == 0,
+        "the replica matches and all trainings are cold");
+
+    // The first move has space. The next two evict plain C and plain A,
+    // each outside the slots the guest probed. Only the first changes mode.
+    branch(c, true);
+    branch(a, true);
+    branch(c);
+    const auto full = census();
+    const auto extra = [&](const char* field) {
+        return value(full, field) - value(after, field);
+    };
+    require(extra("v2_probe_trains") == 3 && extra("v2_probe_displaced_same") == 1 &&
+            extra("v2_probe_displaced_other") == 1 && extra("v2_probe_displaced_dead") == 0 &&
+            extra("v2_shadow_desyncs") == 0 && extra("v2_shadow_served_any") == 1,
+        "the displaced tags belong to the spill destinations");
 }
 
 void v2_placement(Fixture& fixture) {

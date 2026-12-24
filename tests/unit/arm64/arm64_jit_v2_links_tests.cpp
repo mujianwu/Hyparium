@@ -464,11 +464,8 @@ void an_indirect_entry_names_its_target_under_the_tag_of_its_dispatch()
 	require(tag == ((std::uint64_t{5} << 51U) | (std::uint64_t{4} << 48U)));
 	const std::uint64_t target = 0x4000'1234 & ~std::uint64_t{3};
 	const char host = 0;
-	const auto slot = [](std::uint64_t address, std::size_t way = 0) noexcept {
-		return v2::IndirectTable::index_of(address) * v2::indirect_ways + way;
-	};
 	require(table.train(target, tag, &host, 3));
-	const auto &entry = table.entries()[slot(target)];
+	const auto &entry = table.entries()[v2::indirect_primary_slot(target)];
 	require(entry.key == (target | tag));
 	require(entry.entry == reinterpret_cast<std::uint64_t>(&host));
 	/* No entry of a probe can hold these: a bit above 47 (the probe misses
@@ -479,11 +476,14 @@ void an_indirect_entry_names_its_target_under_the_tag_of_its_dispatch()
 	require(!table.train(target, 0, &host, 3));
 	require(!table.train(target, tag, nullptr, 3));
 	require(!table.train(target, tag, &host, v2::no_unit));
-	/* Another tag is another key: way 0 takes the new key and way 1 keeps the prior one. */
+	/* Three tags of the same PC compete for exactly two slots. */
 	const auto other = v2::indirect_tag_bits(6, 4);
-	require(table.train(target, other, &host, 3));
-	require(table.entries()[slot(target, 0)].key == (target | other));
-	require(table.entries()[slot(target, 1)].key == (target | tag));
+	const auto third = v2::indirect_tag_bits(7, 4);
+	const auto &alternate = table.entries()[v2::indirect_alternate_slot(target)];
+	require(table.train(target, other, &host, 4));
+	require(entry.key == (target | tag) && alternate.key == (target | other));
+	require(table.train(target, third, &host, 5));
+	require(entry.key == (target | third) && alternate.key == (target | tag));
 }
 
 bool is_dead_unit(const void *self, UnitId unit) noexcept

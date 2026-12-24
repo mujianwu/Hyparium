@@ -548,7 +548,7 @@ void JitExecutor::Implementation::v2_forget_displaced_contexts() noexcept {
 #if UML_JIT_MEASUREMENT
 void JitExecutor::Implementation::v2_measure_training(
     std::uint64_t target, std::uint64_t tag_bits, v2::UnitId owner,
-    const v2::ProbeShadow::Set &before) {
+    const v2::ProbeShadow::Snapshot &before) {
   auto &links = *v2_context_->links;
   ++measurement_.v2_probe_trains;
   if (probe_shadow_ == nullptr)

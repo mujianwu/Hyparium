@@ -68,29 +68,28 @@ bool IndirectTable::train(std::uint64_t target, std::uint64_t tag_bits,
 			}
 		}
 	};
-	const auto base = index_of(target) * indirect_ways;
+	const auto primary = indirect_primary_slot(target);
+	const auto alternate = indirect_alternate_slot(target);
 	const auto key = target | tag_bits;
-	const auto entry = reinterpret_cast<std::uint64_t>(host_entry);
-	if (entries_[base].key == key) {
-		entries_[base].entry = entry;
-		owners_[base] = owner;
-		mark_dirty(base);
-	} else if (owners_[base] == no_unit) {
-		if (entries_[base + 1U].key == key) {
-			entries_[base + 1U] = {};
-			owners_[base + 1U] = no_unit;
+	auto slot = primary;
+	/* Refresh in place and fill holes first. When both slots are busy,
+	 * move the primary to its own alternate, which may still be empty. */
+	if (entries_[alternate].key == key) {
+		slot = alternate;
+	} else if (entries_[primary].key != key && owners_[primary] != no_unit) {
+		if (owners_[alternate] == no_unit) {
+			slot = alternate;
+		} else {
+			const auto spill = indirect_alternate_slot(entries_[primary].key);
+			entries_[spill] = entries_[primary];
+			owners_[spill] = owners_[primary];
+			mark_dirty(spill);
 		}
-		entries_[base] = {.key = key, .entry = entry};
-		owners_[base] = owner;
-		mark_dirty(base);
-	} else {
-		entries_[base + 1U] = entries_[base];
-		owners_[base + 1U] = owners_[base];
-		mark_dirty(base + 1U);
-		entries_[base] = {.key = key, .entry = entry};
-		owners_[base] = owner;
-		mark_dirty(base);
 	}
+	entries_[slot] = {.key = key,
+			  .entry = reinterpret_cast<std::uint64_t>(host_entry)};
+	owners_[slot] = owner;
+	mark_dirty(slot);
 	return true;
 }
 

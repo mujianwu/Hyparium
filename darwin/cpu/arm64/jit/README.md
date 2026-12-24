@@ -174,9 +174,12 @@ cold path of a memory run that shares one probe decodes its members again.
 patching only `nop` to `b` words through the arena's writer and only between
 units of the same mode. An indirect branch (BR, BLR and RET through any
 register, BLR x30 included, but not XZR) probes a table of targets keyed by
-address space and mode; a target with a bit set above 47 (a tag, a non-canonical
-address) leaves for the dispatcher with all of it as the PC. A change to guest
-code retires the units it touches and takes back the links to them. A full table
+address space and mode. The two probes use different folds of the guest PC
+and compare the entire tagged key. Training a new key prefers a free slot.
+When both slots are occupied, the primary entry moves to its own alternate
+and the new target takes the primary slot. A target with a bit set above 47
+leaves for the dispatcher with its full PC. A change to guest code retires
+the units it touches and takes back the links to them. A full table
 of units, of the stubs' records or of links, or a full arena, recycles the cache
 once the next unit is compiled, before any unit is entered. If placement
 still fails, the executor runs the first word in the single-instruction arena.
