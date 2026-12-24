@@ -56,10 +56,14 @@ class DesktopImageTests(unittest.TestCase):
         accepted = descriptor["images"]["kde"]["accepted"]["file"]
         kernarium = DESKTOP.parents[2] / "Kernarium"
         source = (kernarium / "Kernarium/EmulatorConfiguration.swift").read_text(encoding="utf-8")
-        self.assertEqual(
-            re.findall(r'static let defaultFilename = "([^"]*)"', source),
-            [accepted],
-        )
+        # A Debug build may override the image. Check the unconditional
+        # fallback at the end of the property, outside the Debug guard.
+        property_body = source.partition("static var defaultFilename: String {")[2].partition("\n    }")[0]
+        debug, guard, fallback = property_body.partition("#endif")
+        self.assertTrue(debug.strip().startswith("#if DEBUG"))
+        self.assertNotIn("#else", debug)
+        self.assertTrue(guard)
+        self.assertEqual(fallback.strip(), f'return "{accepted}"')
         tests = (kernarium / "KernariumTests/KernariumTests.swift").read_text(encoding="utf-8")
         self.assertEqual(
             set(re.findall(r'rootfsFilename == "(kde-[^"]*)"', tests)),
