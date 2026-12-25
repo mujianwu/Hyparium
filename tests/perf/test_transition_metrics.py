@@ -4,10 +4,24 @@
 import unittest
 from struct import pack
 
-from transition_metrics import MS, bracket, decode, fit_idle_clock, gaps, overlap_cpu, presentation
+from transition_metrics import MS, bracket, decode, fit_idle_clock, gaps, overlap_cpu, paired_changes, presentation
 
 
 class Metrics(unittest.TestCase):
+    def test_balanced_order(self):
+        order = ["direct", "spacing", "spacing", "direct"]
+        rows = [dict(op="start", policy=p, delay=v) for p, v in zip(order, [15, 10, 9, 8])]
+        rows[1]["late"] = 100
+        rows[0]["late"] = 0
+        result = paired_changes(rows, ["delay", "late"], order)
+        self.assertEqual(result["deltas_ms"], [{"delay": -5, "late": 100}, {"delay": 1}])
+        self.assertEqual(result["median_delta_ms"], {"delay": -2})
+        for group in [rows[:-1], rows[::-1][1:] + rows[:1], [*rows[:-1], dict(rows[-1], op="return")]]:
+            with self.assertRaises(ValueError):
+                paired_changes(group, ["delay"], order)
+        with self.assertRaises(ValueError):
+            paired_changes(rows[1:3], ["delay"], order[1:3])
+
     def test_clock(self):
         self.assertEqual(bracket([(20 * MS, 0, 21 * MS), (40 * MS, 10 * MS, 42 * MS)]), (20 * MS, 21 * MS))
         with self.assertRaises(ValueError):

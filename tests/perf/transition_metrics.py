@@ -43,6 +43,31 @@ def gaps(stamps):
     }
 
 
+def paired_changes(records, keys, order):
+    """Compare consecutive opposite policies. Keep missing measures in their original pair."""
+    if not records or len(records) % 2 or [r["policy"] for r in records] != list(order):
+        raise ValueError("incomplete or reordered trial")
+    differences = []
+    for index in range(0, len(records), 2):
+        pair = {r["policy"]: r for r in records[index:index + 2]}
+        if set(pair) != {"direct", "spacing"}:
+            raise ValueError("unbalanced pair")
+        direct, spacing = pair["direct"], pair["spacing"]
+        if direct["op"] != spacing["op"] or direct["op"] != records[0]["op"]:
+            raise ValueError("mixed directions")
+        differences.append({
+            key: round(spacing[key] - direct[key], 3)
+            for key in keys if direct.get(key) is not None and spacing.get(key) is not None
+        })
+    return {
+        "deltas_ms": differences,
+        "median_delta_ms": {
+            key: round(median(row[key] for row in differences), 3)
+            for key in keys if all(key in row for row in differences)
+        },
+    }
+
+
 def presentation(events, command, end):
     """Describe both displayed content and observed motion, without bridging a missing timestamp."""
     sent, shown, flags, callbacks = {}, {}, {}, {}
@@ -72,6 +97,7 @@ def presentation(events, command, end):
         if shown[b] - shown[a] <= 180 * MS:
             dense.update((a, b))
     latency = [shown[k] - sent[k][1] for k in valid]
+
     def stage(values):
         return millis(median(values)) if values else None
 
