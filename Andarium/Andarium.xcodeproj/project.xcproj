@@ -114,7 +114,6 @@
         { "path": "../.build/kernarium-xcframeworks/KosmicKrisp.xcframework" },
       ],
     },
-    { "path": "../.build/andarium-system", "target-membership": [ "Andarium/resources" ] },
     { "path": "AndariumCore" },
     { "path": "../GuestHost/Core" },
     {
@@ -169,6 +168,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "script",
+          "name": "Embed Xiaomi HyperOS",
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "/usr/bin/env python3 -B \"$SRCROOT/scripts/stage-system-image.py\" --output \"$TARGET_BUILD_DIR/$WRAPPER_NAME/andarium-system\"\n",
+        },
         {
           "kind": "copy",
           "name": "Embed Frameworks",

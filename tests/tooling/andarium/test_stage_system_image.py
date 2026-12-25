@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Andarium/scripts/stage-system-image.py stages a checked, accepted release.
+"""Hyparium embeds the pinned HyperOS image. Explicit releases use upstream staging.
 
 A fake release carries the files and manifest fields the script reads: the
 system disk (any bytes), the partition layout that declares the disk's size
@@ -270,6 +270,72 @@ def tree(directory: pathlib.Path) -> list[str]:
     return sorted(
         str(path.relative_to(directory)) for path in directory.rglob("*") if path.is_file()
     )
+
+
+class HyperOSImageTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        root = pathlib.Path(scratch.name)
+        self.script = make_checkout(root).script
+        self.output = root / "Hyparium.app/andarium-system"
+        self.source = make_release(root / "images", acceptance="unsigned-proof")
+        self.files = tree(self.source)
+        pins = {
+            name: hashlib.sha256((self.source / name).read_bytes()).hexdigest()
+            for name in self.files
+        }
+        config = root / "Andarium/Config"
+        config.mkdir()
+        (config / "HyperOS.json").write_text(json.dumps(pins))
+        self.link = root / ".build/hyperos-system"
+        self.link.parent.mkdir(exist_ok=True)
+        self.link.symlink_to(self.source, target_is_directory=True)
+
+    def embed(self):
+        return run_script(self.script, "--output", str(self.output))
+
+    def test_preflight_and_embed_use_only_pinned_files(self):
+        (self.source / "data.img").write_bytes(b"private")
+        check = run_script(self.script)
+        self.assertEqual(check.returncode, 0, check.stderr)
+        self.assertFalse(self.output.exists())
+        result = self.embed()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(tree(self.output), self.files)
+        for name in self.files:
+            self.assertEqual((self.output / name).read_bytes(), (self.source / name).read_bytes())
+
+    def test_no_fallback_to_the_upstream_resource(self):
+        self.link.unlink()
+        shutil.copytree(self.source, self.link.parent / "andarium-system")
+        result = self.embed()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("HyperOS image missing", result.stderr)
+        self.assertFalse(self.output.exists())
+
+    def test_mismatch_never_replaces_the_previous_bundle(self):
+        self.assertEqual(self.embed().returncode, 0)
+        for name in self.files:
+            with self.subTest(name=name):
+                source = self.source / name
+                original = source.read_bytes()
+                source.write_bytes(original + b"x")
+                result = self.embed()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
+                self.assertEqual((self.output / name).read_bytes(), original)
+                source.write_bytes(original)
+
+    def test_refuses_to_overwrite_source_or_embed_linked_disk(self):
+        result = run_script(self.script, "--output", str(self.link))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("must be separate", result.stderr)
+        disk = self.source / "guest/system.img"
+        elsewhere = disk.rename(self.source / "elsewhere.img")
+        disk.symlink_to(elsewhere)
+        self.assertNotEqual(self.embed().returncode, 0)
+        self.assertFalse(self.output.exists())
 
 
 class StageSystemImageTests(unittest.TestCase):

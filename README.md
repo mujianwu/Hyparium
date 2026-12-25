@@ -9,7 +9,7 @@
 
 <h1 align="center">Hyparium</h1>
 
-<p align="center">在 iPhone 和 iPad 上本地运行 Android，实验性支持小米澎湃 OS。</p>
+<p align="center">在 iPhone 和 iPad 上本地运行小米澎湃 OS。</p>
 
 <p align="center">
   <strong>简体中文</strong> · <a href="docs/README.en.md">English</a>
@@ -17,13 +17,14 @@
 
 ## 关于 Hyparium
 
-Hyparium 是基于 Andarium 开发的独立 Android 客户端，使用 [Kernarium](https://github.com/imxieyi/Kernarium) 运行时。
-Android 系统在设备本地运行。你可以创建多个虚拟机，每次运行一个。Hyparium 使用独立的应用沙盒，不会自动导入 Andarium 或 Kernarium 的虚拟磁盘。
+**Hyparium 是一款内置小米澎湃 OS（Xiaomi HyperOS）的虚拟机应用。**
+它基于 Andarium 开发，使用 [Kernarium](https://github.com/imxieyi/Kernarium) 运行时。系统镜像随应用一起打包，创建虚拟机时无需另外导入 ROM。
 
-**默认构建使用 [LineageOS 24（Android 17）](android/lineage-24/README.md)。**
-小米澎湃 OS（HyperOS）支持仍处于实验阶段。仓库不附带澎湃 OS 镜像，开发者需自行准备[与客户端匹配的测试镜像](Andarium/README.md#hyperos-proof-images)。
+Hyparium 在独立的应用沙盒中管理虚拟磁盘。你可以创建多台虚拟机，每次运行一台。应用不会自动导入 Andarium 或 Kernarium 的虚拟磁盘。
 
-在适配的澎湃 OS 镜像上，Hyparium 针对以下交互做了调整。
+## 为澎湃 OS 优化
+
+后续开发将围绕澎湃 OS 的日常使用体验展开，优先改善应用切换时的响应速度、滚动流畅度和长时间运行的稳定性。目前已适配以下交互。
 
 - **转屏与窗口缩放**　旋转设备时，Android 通过方向传感器切换横竖屏。调整窗口大小时，画面随窗口缩放，虚拟屏幕的物理分辨率保持不变。
 - **触控与指针**　手指、鼠标和触控笔共用同一套坐标转换，转屏后仍能点中画面上的对应位置。
@@ -35,7 +36,7 @@ Android 系统在设备本地运行。你可以创建多个虚拟机，每次运
 
 | 应用 | 用途 | 入口 |
 | --- | --- | --- |
-| **Hyparium** | 本分支的 Android 客户端，重点适配澎湃 OS | [项目说明](Andarium/README.md) |
+| **Hyparium** | 内置小米澎湃 OS，针对 iPhone 和 iPad 优化 | [项目说明](Andarium/README.md) |
 | **Andarium** | 上游 Android 客户端，已从 App Store 下架 | [上游源码](https://github.com/imxieyi/Kernarium/tree/main/Andarium) · [AltStore / SideStore 安装指南](https://kernarium.com/andarium/#install) |
 | **Kernarium** | 面向开发者的通用客户端，可运行 Linux 发行版和 Android 来宾系统 | [项目说明](Kernarium/README.md) |
 
@@ -57,10 +58,9 @@ Linux 内核直接在设备上执行，用户空间程序由解释器或 JIT 执
 
 ## 构建与开发
 
-本分支沿用上游的工程名和 Scheme。按照[客户端构建指南](Andarium/README.md#build)准备运行时框架和系统镜像后，在 Xcode 中打开 [Andarium.xcodeproj](Andarium/Andarium.xcodeproj/)，选择 `Andarium` Scheme，生成的应用是 `Hyparium.app`。
+**默认构建直接打包澎湃 OS 镜像。** 源码仓库只保存[镜像校验清单](Andarium/Config/HyperOS.json)。从源码构建时，请按[构建指南](Andarium/README.md#build)将适配好的镜像目录放在或链接到 `.build/hyperos-system`。镜像缺失或校验失败时，构建会停止，不会回退到 LineageOS。
 
-构建默认系统时，可以使用[上游发布的预构建镜像](https://github.com/imxieyi/Kernarium/releases)。
-如需从源码构建 Android 镜像，请在符合 [Android 构建要求](https://source.android.com/docs/setup/start/requirements)的 x86_64 Linux 主机上按[镜像构建指南](android/lineage-24/README.md)操作。
+在 Xcode 中打开 [Andarium.xcodeproj](Andarium/Andarium.xcodeproj/)，选择 `Andarium` Scheme 构建 `Hyparium.app`。当前[澎湃 OS 镜像](Andarium/README.md#hyperos-proof-images)用于开发和测试，尚未通过 Release 或 AltStore 的归档验收。
 
 [文档索引](docs/README.md) · [运行时架构](docs/architecture.md) · [构建与测试](docs/testing.md) · [开发约定](AGENTS.md)
 

@@ -9,7 +9,7 @@
 
 <h1 align="center">Hyparium</h1>
 
-<p align="center">Run Android locally on iPhone and iPad with experimental support for Xiaomi HyperOS.</p>
+<p align="center">Run Xiaomi HyperOS locally on iPhone and iPad.</p>
 
 <p align="center">
   <a href="../README.md">简体中文</a> · <strong>English</strong>
@@ -17,17 +17,20 @@
 
 ## About Hyparium
 
-Hyparium is a standalone fork of Andarium, the Android client for
-[Kernarium](https://github.com/imxieyi/Kernarium). Android runs on your device.
-You can create multiple virtual machines and run one at a time. Hyparium has
-its own app sandbox and does not automatically import virtual disks from
-Andarium or Kernarium.
+**Hyparium is a virtual machine app with Xiaomi HyperOS built in.**
+It builds on Andarium and uses the [Kernarium](https://github.com/imxieyi/Kernarium)
+runtime. The system image ships inside the app, so you can create a virtual
+machine without importing a separate ROM.
 
-**The default build uses [LineageOS 24 (Android 17)](../android/lineage-24/README.md).**
-Xiaomi HyperOS support is experimental. This repository does not include a
-HyperOS image. Developers need to supply a [compatible test image](../Andarium/README.md#hyperos-proof-images).
+Hyparium manages virtual disks in its own app sandbox. You can create multiple
+virtual machines and run one at a time. It does not automatically import disks
+from Andarium or Kernarium.
 
-Hyparium adapts these controls for compatible HyperOS images.
+## Optimizing for HyperOS
+
+Development focuses on faster app switching, smoother scrolling and stability
+during extended HyperOS sessions. Hyparium already adapts these interactions
+for iPhone and iPad.
 
 - **Rotation and resizing** — Android uses its orientation sensor to switch
   between portrait and landscape. The display scales to fit the window while
@@ -44,7 +47,7 @@ Hyparium adapts these controls for compatible HyperOS images.
 
 | App | Purpose | Resources |
 | --- | --- | --- |
-| **Hyparium** | The Android client in this fork, with a focus on HyperOS | [Project guide](../Andarium/README.md) |
+| **Hyparium** | Built-in Xiaomi HyperOS, optimized for iPhone and iPad | [Project guide](../Andarium/README.md) |
 | **Andarium** | The upstream Android client, removed from the App Store | [Upstream source](https://github.com/imxieyi/Kernarium/tree/main/Andarium) · [AltStore / SideStore installation guide](https://kernarium.com/andarium/#install) |
 | **Kernarium** | A general-purpose developer app for Linux distributions and Android guests | [Project guide](../Kernarium/README.md) |
 
@@ -71,14 +74,16 @@ on the client, guest image and device configuration.
 
 ## Build and development
 
-This fork keeps the upstream Xcode project and scheme names. Follow the
-[client build guide](../Andarium/README.md#build) to prepare the runtime
-frameworks and system image. Open [Andarium.xcodeproj](../Andarium/Andarium.xcodeproj/)
-in Xcode and select the `Andarium` scheme to build `Hyparium.app`.
+**The default build embeds the HyperOS image directly.** The repository tracks
+only the [image checksums](../Andarium/Config/HyperOS.json). When building from
+source, follow the [build guide](../Andarium/README.md#build) to place or link
+the prepared image directory at `.build/hyperos-system`. The build stops if the
+image is missing or fails verification. It never falls back to LineageOS.
 
-The default build can use [prebuilt images from upstream releases](https://github.com/imxieyi/Kernarium/releases).
-To build Android from source, follow the [image build guide](../android/lineage-24/README.md)
-on an x86_64 Linux host that meets the [Android build requirements](https://source.android.com/docs/setup/start/requirements).
+Open [Andarium.xcodeproj](../Andarium/Andarium.xcodeproj/) in Xcode and select the
+`Andarium` scheme to build `Hyparium.app`. The current [HyperOS image](../Andarium/README.md#hyperos-proof-images)
+is for development and testing. It has yet to pass the Release and AltStore
+archive checks.
 
 [Documentation map](README.md) · [Runtime architecture](architecture.md) · [Build and test workflows](testing.md) · [Contributor guide](../AGENTS.md)
 

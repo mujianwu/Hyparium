@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Stage the accepted Android release as the system image Andarium carries.
+"""Verify Hyparium's HyperOS image or embed it in the app with --output.
 
-The application bundles the staged directory as it stands, laid out as the
-installed release: the read-only system disk `guest/system.img`, its
+Without an explicit upstream release, use the prepared HyperOS directory
+at .build/hyperos-system. The four digests bind the complete input, including
+the staged proof manifest. Never reseal it or change its acceptance.
+
+Explicit upstream release preparation keeps the installed layout:
+the read-only system disk `guest/system.img`, its
 `guest/partition-layout.json`, `boot/kernel-command-line.txt` and
 `release-manifest.json`, and, when the release carries them, the Magisk root
 files under `root/` (a patched copy of its `init_boot` and the official APK),
@@ -47,6 +51,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ACCEPTANCE = ROOT / "android/lineage-24/metadata/accepted-release.env"
 DEFAULT_RELEASES = ROOT / ".build/android/releases"
 DEFAULT_OUTPUT = ROOT / ".build/andarium-system"
+HYPEROS_SYSTEM = ROOT / ".build/hyperos-system"
+HYPEROS_PINS = ROOT / "Andarium/Config/HyperOS.json"
 # The tracked metadata of this checkout that an unsigned proof's missing fields
 # come from: the image line's, and the accepted Android kernel's, whose runtime
 # the application packages.
@@ -676,10 +682,37 @@ def check_aot_artifact(artifact: Path, staged: Path) -> None:
         )
 
 
+def embed_hyperos(output: Path | None, artifact: Path | None) -> None:
+    source = HYPEROS_SYSTEM.resolve()
+    if not source.is_dir():
+        raise StageError("HyperOS image missing: set up .build/hyperos-system (Andarium/README.md)")
+    pins = read_strict_json(HYPEROS_PINS)
+    if set(pins) != set(FILES):
+        raise StageError("incomplete HyperOS image descriptor")
+
+    def verify(directory: Path, *, hash_disk: bool = True) -> None:
+        for name in FILES:
+            path = magisk_image.real_path_below(directory, name, StageError)
+            if (name != SYSTEM_DISK or hash_disk) and sha256_of(path) != pins[name]:
+                raise StageError(f"HyperOS digest mismatch: {name}")
+        if hash_disk and artifact is not None:
+            check_aot_artifact(artifact, directory)
+
+    # Reject stale metadata before copying. Hash the large disk only once,
+    # on the bytes about to be published, or in place for a preflight.
+    verify(source, hash_disk=output is None)
+    if output is not None:
+        target = output.resolve()
+        if source == target or source in target.parents or target in source.parents:
+            raise StageError("HyperOS input and output must be separate")
+        stage(source, output, check=verify)
+    print(f"verified HyperOS {pins[SYSTEM_DISK][:12]}: {output or source}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--release", type=Path, help="a release directory (default: the accepted release)"
+        "--release", type=Path, help="prepare an explicit upstream release separately"
     )
     parser.add_argument(
         "--unsigned-proof",
@@ -694,17 +727,24 @@ def main(argv: list[str] | None = None) -> int:
         help="refuse unless this AOT artifact (tools/aot/release_artifact.py) was made from the "
         "system being staged, as the launch compares them",
     )
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument(
-        "--acceptance", type=Path, default=DEFAULT_ACCEPTANCE, help=argparse.SUPPRESS
+        "--output", type=Path, help="destination directory (HyperOS default: verify only)"
     )
-    parser.add_argument("--releases", type=Path, default=DEFAULT_RELEASES, help=argparse.SUPPRESS)
+    parser.add_argument("--acceptance", type=Path, help=argparse.SUPPRESS)
+    parser.add_argument("--releases", type=Path, help=argparse.SUPPRESS)
     arguments = parser.parse_args(argv)
 
     notes: list[str] = []
     root_files: list[str] = []
     seal = None
     try:
+        upstream = (arguments.release, arguments.acceptance, arguments.releases)
+        if not arguments.unsigned_proof and not any(upstream):
+            embed_hyperos(arguments.output, arguments.aot_artifact)
+            return 0
+        arguments.acceptance = arguments.acceptance or DEFAULT_ACCEPTANCE
+        arguments.releases = arguments.releases or DEFAULT_RELEASES
+        arguments.output = arguments.output or DEFAULT_OUTPUT
         accepted = None
         release = arguments.release
         if release is None:

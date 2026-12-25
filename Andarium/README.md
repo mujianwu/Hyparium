@@ -5,8 +5,9 @@ This fork builds **Hyparium.app** (`com.mujianwu.hyparium`) and
 `Andarium` or `AndariumPreview` scheme. The project, target, Swift module,
 package, launch variables and guest storage formats retain their upstream
 names. The new app has its own sandbox. It does not import disks from
-Andarium or Kernarium. The image in `.build/andarium-system` still determines
-which guest ships in a build.
+Andarium or Kernarium. Hyparium embeds Xiaomi HyperOS from
+`.build/hyperos-system` and focuses on HyperOS responsiveness, frame pacing
+and stability. The preview target uses mock screens.
 
 All configurations use [Hyparium.icon](Andarium/Shared/Hyparium.icon).
 Its two floating plates and three rings are mirrored by
@@ -131,28 +132,37 @@ told crease geometry.
 
 ## Build
 
-Packaging the Android runtime and staging the accepted release require no Linux
-runtime build:
+The app target embeds Xiaomi HyperOS. Supply the prepared system directory
+matching [HyperOS.json](Config/HyperOS.json) at `.build/hyperos-system` in the
+repository root. The directory itself may be a symlink to a mounted volume.
+Its files must be regular files. A stock phone ROM cannot be used directly.
+
+Run these commands from the repository root. The first checks the image in
+place before building the runtime.
 
 ```sh
+Andarium/scripts/stage-system-image.py
 cmake --preset kernarium-ios-device-android
 cmake --build --preset kernarium-ios-device-android
 Kernarium/scripts/package-ios-frameworks.sh --runtimes android
-Andarium/scripts/stage-system-image.py
 xcodebuild -project Andarium/Andarium.xcodeproj -scheme Andarium \
-    -destination 'generic/platform=iOS' build
+    -configuration Debug -destination 'generic/platform=iOS' build
 ```
+
+The Xcode build phase copies only the release manifest, kernel command line,
+partition layout and system disk into `Hyparium.app/andarium-system`. It checks
+their SHA-256 digests before replacing any previous copy. Missing or mismatched
+inputs stop the build. Upstream staging with an explicit `--release` remains
+separate. The app ignores the upstream `.build/andarium-system` directory.
+
+The current [HyperOS image](#hyperos-proof-images) retains its `unsigned-proof`
+identity. Use a fresh or [isolated development instance](#isolated-development-builds).
+Release and AltStore archive checks reject unsigned proofs.
 
 Frameworks write to `.build/kernarium-xcframeworks` (shared with Kernarium).
 `UmlArm64Aot.xcframework` is packaged for Simulator runtimes from the accepted
 AOT artifact and for device runtimes when `accepted-aot.env` accepts it for
 archives (or via `-DUML_AOT_ARTIFACT=DIR` for measurement builds).
-`stage-system-image.py` verifies the accepted release manifest, layout and any
-Magisk `root/` files (`verify-magisk-boot.py`) into `.build/andarium-system`.
-Developer builds may stage an unsigned proof image (`--release DIR
---unsigned-proof`, optionally `--aot-artifact DIR`), which runs only on a fresh
-or isolated guest instance (`ANDARIUM_GUEST_INSTANCE`) and is refused by
-Release archives.
 
 Run hosted tests in the Simulator (after packaging Simulator slices with
 `package-ios-frameworks.sh --sdk simulator --runtimes android`; test action
