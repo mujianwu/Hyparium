@@ -158,6 +158,11 @@ void a_unit_only_a_dispatch_may_enter_is_not_linked_to()
 	/* It links onward as a source as any unit does. */
 	require(table.link(memory.writer(), b, memory.at(39), a, epoch) ==
 		LinkOutcome::linked);
+	/* Retiring a dispatch-only unit preserves its independent entry flag. */
+	const std::array<v2::CodeRange, 1> change{{{pc_b + 4, 4}}};
+	require(table.retire_overlapping(memory.writer(), 0, change) == 1);
+	require(table.dead(b) && table.dispatch_only(b));
+	require(!table.dead(a) && !table.dispatch_only(a));
 }
 
 /* A unit keyed with the tracked bit, or with it and the top-byte-ignore bit,

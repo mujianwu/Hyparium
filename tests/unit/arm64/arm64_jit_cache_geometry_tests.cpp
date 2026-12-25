@@ -717,7 +717,7 @@ void the_v2_geometry_keeps_the_total_and_leaves_the_legacy_geometry_alone()
 		const auto v2_geometry = arm64::rebalance_jit_cache_geometry_for_v2(legacy);
 		require(v2_geometry.valid(), "the v2 geometry is invalid");
 		const auto tables = arm64::jit_v2_tables(v2_geometry.arena_bytes);
-		const auto v2_total = arm64::jit_v2_total_bytes(v2_geometry);
+		const auto v2_total = arm64::jit_v2_previous_total_bytes(v2_geometry);
 		std::printf("  %zu MiB/%u/%zu MiB: arena %zu -> %zu KiB, records %zu "
 			    "-> %zu, v2 %zu units %zu edges %zu sites, total %zu "
 			    "-> %zu KiB\n",
@@ -913,7 +913,7 @@ void a_tight_cap_is_pinned_in_bytes()
 	require(v2_geometry.arena_bytes == 14'499'840U &&
 			v2_geometry.block_links == 18'124U && tables.units == 64'731U &&
 			tables.edges == 129'462U &&
-			arm64::jit_v2_total_bytes(v2_geometry) == 33'543'160U,
+			arm64::jit_v2_previous_total_bytes(v2_geometry) == 33'543'160U,
 		"the v2 geometry of the tight cap moved");
 }
 
@@ -1025,7 +1025,7 @@ void the_phone_geometry_is_pinned_per_executor_count()
 				"the v2 arena of a phone budget moved");
 			/* The accounted bytes are what they were before the context
 			 * grew: its compile arena pays for the growth. */
-			require(arm64::jit_v2_total_bytes(v2_geometry) == row.v2_total,
+			require(arm64::jit_v2_previous_total_bytes(v2_geometry) == row.v2_total,
 				"the accounted bytes of a v2 executor moved");
 			/* Net memory is zero or less, in the accounted bytes and in the
 			 * executable memory. */
@@ -1061,7 +1061,7 @@ void the_phone_geometry_is_pinned_per_executor_count()
 			 * arena's bytes at the arena's size. */
 			auto words_only = v2_geometry;
 			words_only.indirect_links = legacy.indirect_links;
-			require(arm64::jit_v2_total_bytes(words_only) > legacy.total_bytes(),
+			require(arm64::jit_v2_previous_total_bytes(words_only) > legacy.total_bytes(),
 				"the saved words alone fit the legacy bytes");
 		}
 	}
@@ -1126,7 +1126,7 @@ void the_v2_link_table_accounts_no_more_than_the_quarter_did()
 					arm64::rebalance_jit_cache_geometry_for_v2(legacy);
 				require(v2_geometry.valid(), "a phone budget has no v2 geometry");
 				const auto before = quarter[without][tier][executors - 1U];
-				const auto now = arm64::jit_v2_total_bytes(v2_geometry);
+				const auto now = arm64::jit_v2_previous_total_bytes(v2_geometry);
 				require(now <= before,
 					"the v2 link table grew the executor's accounted bytes");
 				require(before - now < 16U * 1024U,
@@ -1160,6 +1160,17 @@ void shipping_pairs_keep_the_previous_cache_capacity()
 			const auto legacy = arm64::derive_jit_cache_geometry(total, executors);
 			const auto previous = arm64::rebalance_jit_cache_geometry_for_v2(legacy);
 			const auto current = arm64::tiered_jit_cache_geometry_for_v2(legacy);
+			const auto units = arm64::jit_v2_tables(previous.arena_bytes).units;
+			const auto ceiling = arm64::jit_v2_previous_total_bytes(previous);
+			std::printf("shipping %u CPUs AOT %s: arena %zu -> %zu bytes, "
+				    "charge %zu -> %zu bytes\n",
+				    executors, aot ? "on" : "off", previous.arena_bytes,
+				    current.arena_bytes, ceiling, arm64::jit_v2_total_bytes(current));
+			require(ceiling == arm64::jit_v2_total_bytes(previous) + 8U * units,
+				"the compact record did not save eight bytes per unit");
+			require(current.arena_bytes > previous.arena_bytes &&
+					arm64::jit_v2_total_bytes(current) <= ceiling,
+				"the arena did not grow within the previous charge");
 			const auto expected = sets[executors - 1U];
 			require(previous.cache_sets == expected, "the previous set count changed");
 			if (current.cache_sets != expected) {
@@ -1191,8 +1202,8 @@ void every_admitted_tier_funds_v2_within_the_previous_charge()
 	using Tier = arm64::JitCacheTier;
 	const auto check = [&](const arm64::JitCacheGeometry &legacy) {
 		const auto previous = arm64::rebalance_jit_cache_geometry_for_v2(legacy);
-		const auto ceiling = previous.valid() ? arm64::jit_v2_total_bytes(previous)
-						      : legacy.total_bytes();
+		const auto ceiling = previous.valid()
+			? arm64::jit_v2_previous_total_bytes(previous) : legacy.total_bytes();
 		const auto current = arm64::tiered_jit_cache_geometry_for_v2(legacy);
 		require(current.valid(), "an admitted budget has no v2 tier");
 		const auto allowance = legacy.allowance;

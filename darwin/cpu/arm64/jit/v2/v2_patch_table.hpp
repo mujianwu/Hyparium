@@ -210,9 +210,12 @@ private:
 		std::uint32_t code_bytes;
 		std::uint16_t span_bytes;
 		std::uint8_t context;
-		bool dead;
-		bool dispatch_only;
+		/* Share the last byte so alignment adds no tail padding. */
+		bool dead : 1;
+		bool dispatch_only : 1;
 	};
+	static_assert(sizeof(Unit) == 40);
+
 	struct Edge final {
 		std::uint32_t site;
 		std::uint32_t source;

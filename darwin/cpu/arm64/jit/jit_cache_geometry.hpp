@@ -187,6 +187,10 @@ struct JitV2Tables final {
 [[nodiscard]] std::size_t jit_v2_total_bytes(
 	const JitCacheGeometry &geometry) noexcept;
 
+/* The same geometry charged with the previous 48-byte unit records. */
+[[nodiscard]] std::size_t jit_v2_previous_total_bytes(
+	const JitCacheGeometry &geometry) noexcept;
+
 /* The previous v2 geometry, which caps the charge of the tiered geometry
  * where it funded v2. An invalid result means that budget previously ran
  * the legacy geometry. */

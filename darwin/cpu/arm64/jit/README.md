@@ -179,7 +179,10 @@ and compare the entire tagged key. Training a new key prefers a free slot.
 When both slots are occupied, the primary entry moves to its own alternate
 and the new target takes the primary slot. A target with a bit set above 47
 leaves for the dispatcher with its full PC. A change to guest code retires
-the units it touches and takes back the links to them. A full table
+the units it touches and takes back the links to them. Each 40-byte patch
+record stores the retirement and dispatch-only flags in one byte. The tiered
+arena and its tables share the saving under the previous 48-byte record
+budget. A full table
 of units, of the stubs' records or of links, or a full arena, recycles the cache
 once the next unit is compiled, before any unit is entered. If placement
 still fails, the executor runs the first word in the single-instruction arena.

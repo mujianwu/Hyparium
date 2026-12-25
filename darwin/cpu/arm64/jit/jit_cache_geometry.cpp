@@ -290,6 +290,17 @@ std::size_t jit_v2_compile_arena_bytes() noexcept
 	return compile_arena_bytes - growth;
 }
 
+std::size_t jit_v2_previous_total_bytes(const JitCacheGeometry &geometry) noexcept
+{
+	/* Reconstruct the ceiling with the old 48-byte unit. Resizing the
+	 * reference arena with smaller records would move the ceiling itself
+	 * as the mappings round up. Only the active tier spends the saving. */
+	const auto tables = jit_v2_tables(geometry.arena_bytes);
+	auto total = jit_v2_total_bytes(geometry);
+	checked_add_product(total, tables.units, 8U);
+	return total;
+}
+
 JitCacheGeometry rebalance_jit_cache_geometry_for_v2(
 	const JitCacheGeometry &legacy) noexcept
 {
@@ -323,12 +334,12 @@ JitCacheGeometry rebalance_jit_cache_geometry_for_v2(
 		auto high = legacy.arena_bytes;
 		if (low > high)
 			low = high;
-		if (jit_v2_total_bytes(with_arena(low, block_link_divisor)) >
+		if (jit_v2_previous_total_bytes(with_arena(low, block_link_divisor)) >
 		    ceiling)
 			return JitCacheGeometry{};
 		while (low < high) {
 			const auto candidate = low + (high - low + 1U) / 2U;
-			if (jit_v2_total_bytes(with_arena(
+			if (jit_v2_previous_total_bytes(with_arena(
 				    candidate, block_link_divisor)) <= ceiling)
 				low = candidate;
 			else
@@ -345,9 +356,9 @@ JitCacheGeometry rebalance_jit_cache_geometry_for_v2(
 	/* The records are kept at a half of the legacy count in the bytes the
 	 * quarter accounts, never past them: the slack that a mapping granule
 	 * leaves there is not the arena's to spend. */
-	const auto accounted = jit_v2_total_bytes(quarter);
+	const auto accounted = jit_v2_previous_total_bytes(quarter);
 	const auto geometry = largest(accounted, v2_block_link_divisor);
-	return geometry.valid() && jit_v2_total_bytes(geometry) <= accounted
+	return geometry.valid() && jit_v2_previous_total_bytes(geometry) <= accounted
 		? geometry : quarter;
 }
 
@@ -358,8 +369,8 @@ JitCacheGeometry tiered_jit_cache_geometry_for_v2(
 		return {};
 
 	const auto previous = rebalance_jit_cache_geometry_for_v2(legacy);
-	const auto ceiling = previous.valid() ? jit_v2_total_bytes(previous)
-					      : legacy.total_bytes();
+	const auto ceiling = previous.valid()
+		? jit_v2_previous_total_bytes(previous) : legacy.total_bytes();
 	const auto executable_ceiling = legacy.executable_bytes();
 	const auto &previous_active = previous.valid() ? previous : legacy;
 	constexpr std::size_t mib = 1024U * 1024U;
