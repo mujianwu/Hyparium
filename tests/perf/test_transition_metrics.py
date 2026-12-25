@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Synthetic tests for transition timing and host attribution."""
+
+import unittest
+from struct import pack
+
+from transition_metrics import MS, bracket, decode, fit_idle_clock, gaps, overlap_cpu, presentation
+
+
+class Metrics(unittest.TestCase):
+    def test_clock(self):
+        self.assertEqual(bracket([(20 * MS, 0, 21 * MS), (40 * MS, 10 * MS, 42 * MS)]), (20 * MS, 21 * MS))
+        with self.assertRaises(ValueError):
+            bracket([(0, 0, 1), (20 * MS, 0, 21 * MS)])
+
+    def test_bounds(self):
+        self.assertEqual(decode(bytes(56)), [(0,) * 6])
+        for data in (bytes(3), bytes(10), pack("<Q", 1)):
+            with self.assertRaises(ValueError):
+                decode(data)
+        self.assertEqual(gaps([0, 33_300_000, 83_300_000])["ge33"], 2)
+        self.assertEqual(gaps([0, 33_300_000, 83_300_000])["ge50"], 1)
+
+    def test_stationary_and_missing(self):
+        events = []
+        for frame, stamp in enumerate((20, 500, 517, 740, 757, 1800)):
+            events.extend(
+                [
+                    (1, stamp * MS, frame, (stamp - 1) * MS, 0, 0),
+                    (2, 0, frame, (stamp + 4) * MS, 0, 0),
+                    (3, 0, frame, int(frame != 0), 0, 0),
+                ]
+            )
+        result = presentation(events, 0, 2000 * MS)
+        self.assertEqual(result["first_change_ms"], 504)
+        self.assertEqual(result["display"]["max_ms"], 223)
+        self.assertEqual(result["motion"]["intervals"], 3)
+        del events[7]
+        self.assertNotIn("display", presentation(events, 0, 2000 * MS))
+
+    def test_idle_mapping(self):
+        switches = [
+            {"prev": 1, "cpu": cpu, "ns": t * MS, "next": int(t == 10)}
+            for t in (0, 10, 20)
+            for cpu in (0, 1)
+        ]
+        samples = [
+            (4, (t + 5) * MS, cpu, 0, 3 if t < 10 else 1, int(t < 10))
+            for cpu in (0, 1)
+            for t in range(5, 15)
+        ]
+        result = fit_idle_clock(samples, switches, (MS, 9 * MS), MS)
+        self.assertEqual(result["shift"], 5 * MS)
+        self.assertEqual(result["peak_pct"], 100)
+        self.assertEqual(result["even_odd_delta_ms"], 0)
+
+    def test_migration_and_wait(self):
+        events = [(4, t * MS, 1, 0, 1, word) for t, word in [(0, 0), (2, 0), (4, 0), (6, 257), (8, 257)]]
+        result = overlap_cpu(events, [(0, 0, 10 * MS), (1, 0, 8 * MS)], 0)
+        self.assertEqual(result["covered_ms"], 8)
+        self.assertEqual(result["longest_ms"], 4)
+        self.assertEqual(result["marked_wait_ms"], 2)
+        self.assertEqual(overlap_cpu(events, [(1, 1, 2 * MS)], 0)["covered_ms"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
