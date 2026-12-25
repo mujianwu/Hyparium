@@ -74,11 +74,14 @@ on the client, guest image and device configuration.
 
 ## Build and development
 
-**The default build embeds the HyperOS image directly.** The repository tracks
-only the [image checksums](../Andarium/Config/HyperOS.json). When building from
-source, follow the [build guide](../Andarium/README.md#build) to place or link
-the prepared image directory at `.build/hyperos-system`. The build stops if the
-image is missing or fails verification. It never falls back to LineageOS.
+**The build prefers Xiaomi HyperOS.** The repository tracks the
+[image checksums](../Andarium/Config/HyperOS.json). Follow the
+[build guide](../Andarium/README.md#build) to place or link the prepared
+HyperOS directory at `.build/hyperos-system`.
+
+If the HyperOS system disk is missing, the build falls back to the accepted
+local LineageOS 24 release. You can also pass `HYPARIUM_SYSTEM=lineageos` to
+`xcodebuild`. Each build embeds one system and stops if verification fails.
 
 Open [Andarium.xcodeproj](../Andarium/Andarium.xcodeproj/) in Xcode and select the
 `Andarium` scheme to build `Hyparium.app`. The current [HyperOS image](../Andarium/README.md#hyperos-proof-images)

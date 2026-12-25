@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Hyparium embeds the pinned HyperOS image. Explicit releases use upstream staging.
+"""Hyparium prefers HyperOS and can embed the accepted LineageOS release.
 
 A fake release carries the files and manifest fields the script reads: the
 system disk (any bytes), the partition layout that declares the disk's size
@@ -21,6 +21,7 @@ import atexit
 import hashlib
 import importlib.util
 import json
+import os
 import pathlib
 import shutil
 import subprocess
@@ -274,6 +275,9 @@ def tree(directory: pathlib.Path) -> list[str]:
 
 class HyperOSImageTests(unittest.TestCase):
     def setUp(self):
+        environment = mock.patch.dict(os.environ, HYPARIUM_SYSTEM="auto")
+        environment.start()
+        self.addCleanup(environment.stop)
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         root = pathlib.Path(scratch.name)
@@ -291,6 +295,8 @@ class HyperOSImageTests(unittest.TestCase):
         self.link = root / ".build/hyperos-system"
         self.link.parent.mkdir(exist_ok=True)
         self.link.symlink_to(self.source, target_is_directory=True)
+        self.lineage = self.link.parent / "andarium-system"
+        make_release(root / "lineage", disk=b"LineageOS").rename(self.lineage)
 
     def embed(self):
         return run_script(self.script, "--output", str(self.output))
@@ -306,12 +312,48 @@ class HyperOSImageTests(unittest.TestCase):
         for name in self.files:
             self.assertEqual((self.output / name).read_bytes(), (self.source / name).read_bytes())
 
-    def test_no_fallback_to_the_upstream_resource(self):
+    def test_unmounted_hyperos_falls_back_to_staged_lineageos(self):
+        self.source.rename(self.source.with_name("offline"))
+        self.assertEqual(run_script(self.script).returncode, 0)
+        self.assertFalse(self.output.exists())
+        result = self.embed()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("falling back to LineageOS", result.stderr)
+        self.assertEqual((self.output / "guest/system.img").read_bytes(), b"LineageOS")
+
+    def test_explicit_selection_and_return_to_auto(self):
+        with mock.patch.dict(os.environ, HYPARIUM_SYSTEM="lineageos"):
+            self.assertEqual(self.embed().returncode, 0)
+            self.assertEqual((self.output / "guest/system.img").read_bytes(), b"LineageOS")
+        self.assertEqual(self.embed().returncode, 0)
+        self.assertEqual((self.output / "guest/system.img").read_bytes(), SYSTEM_DISK)
         self.link.unlink()
-        shutil.copytree(self.source, self.link.parent / "andarium-system")
+        with mock.patch.dict(os.environ, HYPARIUM_SYSTEM="hyperos"):
+            self.assertIn("HyperOS image missing", self.embed().stderr)
+        with mock.patch.dict(os.environ, HYPARIUM_SYSTEM="unknown"):
+            self.assertNotEqual(self.embed().returncode, 0)
+
+    def test_invalid_fallback_cannot_overwrite_an_existing_bundle(self):
+        self.assertEqual(self.embed().returncode, 0)
+        self.link.unlink()
+        (self.lineage / "guest/system.img").write_bytes(b"corrupted")
+        self.assertNotEqual(self.embed().returncode, 0)
+        self.assertEqual((self.output / "guest/system.img").read_bytes(), SYSTEM_DISK)
+
+    def test_uses_installed_release_if_neither_prepared_directory_exists(self):
+        self.link.unlink()
+        installed = self.link.parent / "android/releases" / DIRECTORY
+        installed.parent.mkdir(parents=True)
+        self.lineage.rename(installed)
+        self.assertEqual(self.embed().returncode, 0)
+        self.assertEqual((self.output / "guest/system.img").read_bytes(), b"LineageOS")
+
+    def test_missing_both_images(self):
+        self.link.unlink()
+        self.lineage.rename(self.lineage.with_name("offline"))
         result = self.embed()
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("HyperOS image missing", result.stderr)
+        self.assertIn("LineageOS image missing", result.stderr)
         self.assertFalse(self.output.exists())
 
     def test_mismatch_never_replaces_the_previous_bundle(self):

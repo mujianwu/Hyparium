@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Verify Hyparium's HyperOS image or embed it in the app with --output.
+"""Verify Hyparium's system image or embed it in the app with --output.
 
-Without an explicit upstream release, use the prepared HyperOS directory
-at .build/hyperos-system. The four digests bind the complete input, including
-the staged proof manifest. Never reseal it or change its acceptance.
+Prefer .build/hyperos-system and fall back to accepted LineageOS when absent.
+HYPARIUM_SYSTEM=hyperos or lineageos selects one image explicitly. The four
+HyperOS digests include the staged proof manifest. Never reseal it.
 
 Explicit upstream release preparation keeps the installed layout:
 the read-only system disk `guest/system.img`, its
@@ -682,6 +682,41 @@ def check_aot_artifact(artifact: Path, staged: Path) -> None:
         )
 
 
+def check_destination(source: Path, output: Path) -> None:
+    target = output.resolve()
+    if source == target or source in target.parents or target in source.parents:
+        raise StageError("system input and output must be separate")
+
+
+def embed_lineageos(output: Path | None, artifact: Path | None) -> None:
+    accepted = contract_checks.parse_assignments(DEFAULT_ACCEPTANCE, StageError)
+    source = DEFAULT_OUTPUT
+    if not source.is_dir():
+        source = DEFAULT_RELEASES / accepted["LINEAGE24_ACCEPTED_DIRECTORY_NAME"]
+    if not source.is_dir():
+        raise StageError(
+            "LineageOS image missing: stage the accepted release in .build/andarium-system"
+        )
+    source = source.resolve()
+    check_release_directories(source)
+    data = read_manifest(source)
+    manifest = parse_object(data, MANIFEST, strict=True)
+    check_release(source, manifest, accepted)
+    root_files = check_root(source, manifest)
+
+    def verify(directory: Path) -> None:
+        check_release(directory, manifest, accepted)
+        if artifact is not None:
+            check_aot_artifact(artifact, directory)
+
+    if output is not None:
+        check_destination(source, output)
+        stage(source, output, data, root_files, check=verify)
+    elif artifact is not None:
+        check_aot_artifact(artifact, source)
+    print(f"verified LineageOS {manifest['release_id']}: {output or source}")
+
+
 def embed_hyperos(output: Path | None, artifact: Path | None) -> None:
     source = HYPEROS_SYSTEM.resolve()
     if not source.is_dir():
@@ -702,9 +737,7 @@ def embed_hyperos(output: Path | None, artifact: Path | None) -> None:
     # on the bytes about to be published, or in place for a preflight.
     verify(source, hash_disk=output is None)
     if output is not None:
-        target = output.resolve()
-        if source == target or source in target.parents or target in source.parents:
-            raise StageError("HyperOS input and output must be separate")
+        check_destination(source, output)
         stage(source, output, check=verify)
     print(f"verified HyperOS {pins[SYSTEM_DISK][:12]}: {output or source}")
 
@@ -728,7 +761,7 @@ def main(argv: list[str] | None = None) -> int:
         "system being staged, as the launch compares them",
     )
     parser.add_argument(
-        "--output", type=Path, help="destination directory (HyperOS default: verify only)"
+        "--output", type=Path, help="destination directory (app image default: verify only)"
     )
     parser.add_argument("--acceptance", type=Path, help=argparse.SUPPRESS)
     parser.add_argument("--releases", type=Path, help=argparse.SUPPRESS)
@@ -740,7 +773,17 @@ def main(argv: list[str] | None = None) -> int:
     try:
         upstream = (arguments.release, arguments.acceptance, arguments.releases)
         if not arguments.unsigned_proof and not any(upstream):
-            embed_hyperos(arguments.output, arguments.aot_artifact)
+            system = os.environ.get("HYPARIUM_SYSTEM", "auto")
+            if system not in ("auto", "hyperos", "lineageos"):
+                raise StageError("HYPARIUM_SYSTEM must be auto, hyperos or lineageos")
+            if system == "auto" and not (HYPEROS_SYSTEM / SYSTEM_DISK).exists():
+                print(
+                    "warning: HyperOS image unavailable, falling back to LineageOS",
+                    file=sys.stderr,
+                )
+                system = "lineageos"
+            embed = embed_lineageos if system == "lineageos" else embed_hyperos
+            embed(arguments.output, arguments.aot_artifact)
             return 0
         arguments.acceptance = arguments.acceptance or DEFAULT_ACCEPTANCE
         arguments.releases = arguments.releases or DEFAULT_RELEASES

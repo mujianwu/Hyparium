@@ -5,7 +5,7 @@ This fork builds **Hyparium.app** (`com.mujianwu.hyparium`) and
 `Andarium` or `AndariumPreview` scheme. The project, target, Swift module,
 package, launch variables and guest storage formats retain their upstream
 names. The new app has its own sandbox. It does not import disks from
-Andarium or Kernarium. Hyparium embeds Xiaomi HyperOS from
+Andarium or Kernarium. Hyparium prefers Xiaomi HyperOS from
 `.build/hyperos-system` and focuses on HyperOS responsiveness, frame pacing
 and stability. The preview target uses mock screens.
 
@@ -132,7 +132,7 @@ told crease geometry.
 
 ## Build
 
-The app target embeds Xiaomi HyperOS. Supply the prepared system directory
+The app target prefers Xiaomi HyperOS. Supply the prepared system directory
 matching [HyperOS.json](Config/HyperOS.json) at `.build/hyperos-system` in the
 repository root. The directory itself may be a symlink to a mounted volume.
 Its files must be regular files. A stock phone ROM cannot be used directly.
@@ -149,11 +149,19 @@ xcodebuild -project Andarium/Andarium.xcodeproj -scheme Andarium \
     -configuration Debug -destination 'generic/platform=iOS' build
 ```
 
-The Xcode build phase copies only the release manifest, kernel command line,
-partition layout and system disk into `Hyparium.app/andarium-system`. It checks
-their SHA-256 digests before replacing any previous copy. Missing or mismatched
-inputs stop the build. Upstream staging with an explicit `--release` remains
-separate. The app ignores the upstream `.build/andarium-system` directory.
+With `HYPARIUM_SYSTEM=auto` (the default), a missing HyperOS disk triggers
+a warning and selects LineageOS 24. The build looks for the
+[accepted release](../android/lineage-24/metadata/accepted-release.env) in
+`.build/andarium-system` first, then under `.build/android/releases`.
+To select one system explicitly, pass `HYPARIUM_SYSTEM=hyperos` or
+`HYPARIUM_SYSTEM=lineageos` to `xcodebuild`. The preflight script reads
+the same environment variable.
+
+The Xcode build phase embeds one system in `Hyparium.app/andarium-system`.
+It checks all four HyperOS file digests or verifies the LineageOS release,
+disk layout and any declared root files. A failed check stops the build
+and preserves the previous copy. An explicit `--release` still prepares
+an upstream image separately.
 
 The current [HyperOS image](#hyperos-proof-images) retains its `unsigned-proof`
 identity. Use a fresh or [isolated development instance](#isolated-development-builds).

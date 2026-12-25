@@ -58,7 +58,9 @@ Linux 内核直接在设备上执行，用户空间程序由解释器或 JIT 执
 
 ## 构建与开发
 
-**默认构建直接打包澎湃 OS 镜像。** 源码仓库只保存[镜像校验清单](Andarium/Config/HyperOS.json)。从源码构建时，请按[构建指南](Andarium/README.md#build)将适配好的镜像目录放在或链接到 `.build/hyperos-system`。镜像缺失或校验失败时，构建会停止，不会回退到 LineageOS。
+**构建时优先打包澎湃 OS。** 仓库保存[镜像校验清单](Andarium/Config/HyperOS.json)，系统镜像需在本地准备。请按[构建指南](Andarium/README.md#build)将适配好的澎湃 OS 镜像目录放在或链接到 `.build/hyperos-system`。
+
+如果找不到澎湃 OS 系统盘，构建会自动回退到本地已验收的 LineageOS 24。也可以在 `xcodebuild` 命令中指定 `HYPARIUM_SYSTEM=lineageos`。每次只打包一个系统，所选镜像校验失败时会停止构建。
 
 在 Xcode 中打开 [Andarium.xcodeproj](Andarium/Andarium.xcodeproj/)，选择 `Andarium` Scheme 构建 `Hyparium.app`。当前[澎湃 OS 镜像](Andarium/README.md#hyperos-proof-images)用于开发和测试，尚未通过 Release 或 AltStore 的归档验收。
 
