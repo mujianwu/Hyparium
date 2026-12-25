@@ -121,3 +121,13 @@ cmake --build .build/presets/macos-unit \
 .build/presets/macos-unit/bin/uml-gadget-ceiling-bench \
   --workload scalar-mix --repetitions 7
 ```
+
+## iOS transition diagnostics
+
+An isolated device build with `UML_TRANSITION_TRACE` defined for Objective-C++
+can record bounded presentation windows under the local foreground harness.
+Correlate submission and actual presentation by content generation. The
+change flag compares three interior scanlines, so it can miss local motion.
+The optional scheduler window records per-carrier CPU time, sampled run state
+and the host wait word. A runnable state alone does not establish CPU denial.
+Keep these measurements separate from uninstrumented scores.

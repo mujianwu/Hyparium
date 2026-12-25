@@ -432,3 +432,13 @@ uml_add_unit_test(NAME kernarium-restart-endpoints
     COMMAND uml_kernarium_restart_endpoint_tests
     LABELS kernarium
 )
+
+add_executable(uml_kernarium_transition_trace_tests transition_trace_tests.cpp)
+target_include_directories(
+    uml_kernarium_transition_trace_tests
+    PRIVATE ${PROJECT_SOURCE_DIR}/darwin/device/gpu
+)
+uml_add_unit_test(NAME kernarium-transition-trace
+    COMMAND uml_kernarium_transition_trace_tests
+    LABELS kernarium
+)

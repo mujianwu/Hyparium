@@ -30,6 +30,9 @@
 #include "KernariumStatistics.hpp"
 #include "KernariumStylus.hpp"
 #include "KernariumVcpuQos.hpp"
+#if defined(UML_TRANSITION_TRACE)
+#include "KernariumTransitionTrace.hpp"
+#endif
 #include "guest_end.hpp"
 #if KERNARIUM_AUTOMATION_HARNESS
 #include "KernariumHarness.hpp"
@@ -1084,6 +1087,9 @@ public:
     }
 
 private:
+#if defined(UML_TRANSITION_TRACE)
+    kernarium::TransitionObserver trace_;
+#endif
     std::optional<uml::device::GuestEndRegistration> registration_;
 };
 
