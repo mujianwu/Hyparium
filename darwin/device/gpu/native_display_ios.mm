@@ -5,6 +5,9 @@
 #include "edid_timing.hpp"
 #include "native_display_state.hpp"
 #include "present_pacer.hpp"
+#if defined(UML_TRANSITION_TRACE)
+#include "transition_trace.hpp"
+#endif
 
 #import <Metal/Metal.h>
 #import <MetalKit/MetalKit.h>
@@ -181,6 +184,9 @@ struct NativeDisplayState final :
     id resizeWillBeginObserver;
     id resizeDidEndObserver;
     id sceneDisconnectObserver;
+#if defined(UML_TRANSITION_TRACE)
+    id durationObserver;
+#endif
     id sceneActivateObserver;
     __weak MTKView* view;
     std::atomic_bool running {true};
@@ -299,6 +305,19 @@ void NativeDisplayState::attachView(void* nativeView)
         }
         NSNotificationCenter* center = NSNotificationCenter.defaultCenter;
         auto weak = state->weak_from_this();
+#if defined(UML_TRANSITION_TRACE)
+        if (state->grantedRate == 60 && std::getenv("VMTEST_LOCAL_PROBE28")) {
+            state->durationObserver = [center addObserverForName:@"HostTransitionDuration"
+                object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification* note) {
+                    auto locked = weak.lock();
+                    if (!locked || !locked->running.load()) return;
+                    const bool enabled = [note.object isEqual:@"spacing"];
+                    if (!enabled && ![note.object isEqual:@"direct"]) return;
+                    transitionTrace().setMinimumDuration(enabled, locked->grantedRate);
+                    std::fprintf(stderr, "Transition minimum=%d grant=60\n", enabled ? 12 : 0);
+                }];
+        }
+#endif
         state->resizeWillBeginObserver = [center
             addObserverForName:resizeWillBeginNotification
                         object:metalView
@@ -809,6 +828,13 @@ void NativeDisplayState::shutdown() noexcept
             [center removeObserver:state->sceneDisconnectObserver];
         if (state->sceneActivateObserver != nil)
             [center removeObserver:state->sceneActivateObserver];
+#if defined(UML_TRANSITION_TRACE)
+        if (state->durationObserver) {
+            [center removeObserver:state->durationObserver];
+            state->durationObserver = nil;
+            transitionTrace().setMinimumDuration(false, 0);
+        }
+#endif
         state->view = nil;
         state->delegate = nil;
         state->resizeWillBeginObserver = nil;

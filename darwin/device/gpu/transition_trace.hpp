@@ -16,6 +16,16 @@ public:
     using Word = std::uint64_t;
     using Event = std::array<Word, 6>;
 
+    void setMinimumDuration(bool requested, unsigned rate)
+    {
+        spaced_.store(requested && rate == 60);
+    }
+
+    bool spaced(bool fallback) const
+    {
+        return !fallback && spaced_.load(std::memory_order_relaxed);
+    }
+
     Word begin()
     {
         std::lock_guard guard(lock_);
@@ -60,6 +70,7 @@ public:
     }
 
 private:
+    std::atomic_bool spaced_ {};
     std::mutex lock_;
     std::atomic<Word> active_ {};
     Word serial_ {}, overflow_ {}, previous_ {};

@@ -10,6 +10,13 @@ int main()
     using uml::testing::require;
     auto trace = std::make_unique<uml::gpu::TransitionTrace>();
     require(!trace->active(), "disabled by default");
+    require(!trace->spaced(false), "direct by default");
+    trace->setMinimumDuration(true, 120);
+    require(!trace->spaced(false), "preserve display link");
+    trace->setMinimumDuration(true, 60);
+    require(trace->spaced(false) && !trace->spaced(true), "only native frames");
+    trace->setMinimumDuration(false, 60);
+    require(!trace->spaced(false), "back to direct");
     const auto first = trace->begin();
     trace->compare(first, 1, 123, 20);
     trace->compare(first, 2, 123, 40);

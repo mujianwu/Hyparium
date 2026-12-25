@@ -763,7 +763,12 @@ struct MetalPresentationState final :
                         contentGeneration, arrived, static_cast<std::uint64_t>(format)});
                 }
 #endif
-                [buffer presentDrawable:drawable];
+#if defined(UML_TRANSITION_TRACE)
+                if (transitionTrace().spaced(useCpu))
+                    [buffer presentDrawable:drawable afterMinimumDuration:0.012];
+                else
+#endif
+                    [buffer presentDrawable:drawable];
                 /* The device's Metal headers declare the drawable's presentation
                  * handler; the Simulator's do not. */
 #if TARGET_OS_IOS && !TARGET_OS_SIMULATOR
