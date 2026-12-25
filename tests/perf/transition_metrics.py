@@ -45,7 +45,7 @@ def gaps(stamps):
 
 def presentation(events, command, end):
     """Describe both displayed content and observed motion, without bridging a missing timestamp."""
-    sent, shown, flags = {}, {}, {}
+    sent, shown, flags, callbacks = {}, {}, {}, {}
     for kind, stamp, frame, value, _, _ in events:
         target = {1: sent, 2: shown, 3: flags}.get(kind)
         if target is None:
@@ -53,8 +53,17 @@ def presentation(events, command, end):
         if frame in target:
             raise ValueError("repeated generation")
         target[frame] = (stamp, value) if kind == 1 else value
+        if kind == 3:
+            callbacks[frame] = stamp
+            # The recorder can retain its last comparison across windows.
+            # Establish a local baseline even when the pre-roll was quiet.
+            if len(callbacks) == 1:
+                flags[frame] = 2
     ids = sorted(k for k, (_, arrival) in sent.items() if command <= arrival < end)
+    if any(sent[k][1] > sent[k][0] for k in ids):
+        raise ValueError("submission before arrival")
     valid = [k for k in ids if shown.get(k, 0) >= sent[k][0]]
+    completed = [k for k in ids if callbacks.get(k, 0) >= sent[k][0]]
     changes = [k for k in valid if flags.get(k) == 1]
     # Ignore isolated clock/caret changes when locating the burst edges.
     # Keep every interior pause, however long. Report isolated changes separately.
@@ -63,14 +72,21 @@ def presentation(events, command, end):
         if shown[b] - shown[a] <= 180 * MS:
             dense.update((a, b))
     latency = [shown[k] - sent[k][1] for k in valid]
+    def stage(values):
+        return millis(median(values)) if values else None
+
     result = {
         "submitted": len(ids),
         "shown": len(valid),
+        "completed": len(completed),
+        "arrival_to_submit_ms": stage([sent[k][0] - sent[k][1] for k in ids]),
+        "submit_to_callback_ms": stage([callbacks[k] - sent[k][0] for k in completed]),
+        "submit_to_display_ms": stage([shown[k] - sent[k][0] for k in valid]),
         "compared": sum(flags.get(k) in (0, 1) for k in valid),
         "changed": len(changes),
         "first_change_ms": millis(shown[changes[0]] - command) if changes else None,
         "first_shown_ms": millis(shown[valid[0]] - command) if valid else None,
-        "age_ms": millis(median(latency)) if latency else None,
+        "age_ms": stage(latency),
     }
     if dense:
         first, last = min(dense), max(dense)

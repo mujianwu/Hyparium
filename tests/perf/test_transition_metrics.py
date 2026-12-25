@@ -54,6 +54,27 @@ class Metrics(unittest.TestCase):
         self.assertEqual(result["peak_pct"], 100)
         self.assertEqual(result["even_odd_delta_ms"], 0)
 
+    def test_callback_and_display_are_independent(self):
+        events = [
+            (1, 10 * MS, 1, 8 * MS, 0, 0),
+            (3, 20 * MS, 1, 1, 0, 0),
+            (2, 21 * MS, 1, 18 * MS, 0, 0),
+            (1, 30 * MS, 2, 24 * MS, 0, 0),
+            (3, 32 * MS, 2, 1, 0, 0),
+            (2, 35 * MS, 2, 0, 0, 0),
+        ]
+        result = presentation(events, 0, 40 * MS)
+        self.assertEqual(result["completed"], 2)
+        self.assertEqual(result["shown"], 1)
+        self.assertEqual(result["arrival_to_submit_ms"], 4)
+        self.assertEqual(result["submit_to_callback_ms"], 6)
+        self.assertEqual(result["submit_to_display_ms"], 8)
+        self.assertEqual(result["age_ms"], 10)
+        self.assertIsNone(result["first_change_ms"])
+        self.assertIsNone(presentation(events, 40 * MS, 45 * MS)["submit_to_callback_ms"])
+        with self.assertRaises(ValueError):
+            presentation([(1, 0, 1, MS, 0, 0)], 0, 2 * MS)
+
     def test_migration_and_wait(self):
         events = [(4, t * MS, 1, 0, 1, word) for t, word in [(0, 0), (2, 0), (4, 0), (6, 257), (8, 257)]]
         result = overlap_cpu(events, [(0, 0, 10 * MS), (1, 0, 8 * MS)], 0)
