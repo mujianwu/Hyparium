@@ -1,65 +1,69 @@
-Kernarium
-===
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 
-Run a real Linux kernel natively on iOS, through the magic of [User-mode Linux](https://en.wikipedia.org/wiki/User-mode_Linux).
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/Hyparium-Dark.png">
+    <img src="docs/assets/Hyparium-Default.png" width="144" height="144" alt="Hyparium 标志，蓝色光环中的两层玻璃">
+  </picture>
+</p>
 
-## Apps
+<h1 align="center">Hyparium</h1>
 
-### Andarium
+<p align="center">在 iPhone 和 iPad 上本地运行 Android，实验性支持小米澎湃 OS。</p>
 
-The app was released on App Store but removed by Apple later due to violation of App Review Guidelines:
-```
-Guideline 2.5.2 & 1.1 - Performance - Software Requirements
+<p align="center">
+  <strong>简体中文</strong> · <a href="docs/README.en.md">English</a>
+</p>
 
+## 关于 Hyparium
 
-We noticed that the app includes functionality that isn’t focused on the experience for supported Apple platforms.
+Hyparium 是基于 Andarium 开发的独立 Android 客户端，使用 [Kernarium](https://github.com/imxieyi/Kernarium) 运行时。
+Android 系统在设备本地运行。你可以创建多个虚拟机，每次运行一个。Hyparium 使用独立的应用沙盒，不会自动导入 Andarium 或 Kernarium 的虚拟磁盘。
 
+**默认构建使用 [LineageOS 24（Android 17）](android/lineage-24/README.md)。**
+小米澎湃 OS（HyperOS）支持仍处于实验阶段。仓库不附带澎湃 OS 镜像，开发者需自行准备[与客户端匹配的测试镜像](Andarium/README.md#hyperos-proof-images)。
 
-Specifically, your app allows users to replicate Android operating systems on iOS platforms.
-```
+在适配的澎湃 OS 镜像上，Hyparium 针对以下交互做了调整。
 
-An Android emulator app built on the Kernarium runtime is **no longer** available for download in App Store. Source code is available under [`Andarium/`](/Andarium/).
+- **转屏与窗口缩放**　旋转设备时，Android 通过方向传感器切换横竖屏。调整窗口大小时，画面随窗口缩放，虚拟屏幕的物理分辨率保持不变。
+- **触控与指针**　手指、鼠标和触控笔共用同一套坐标转换，转屏后仍能点中画面上的对应位置。
+- **悬浮电源键**　按住时向 Android 发送长按事件。持续按住 12 秒后，Hyparium 会先松开按键，再询问是否正常关闭虚拟机。
 
-#### Sideloading
+[查看客户端源码](Andarium/) · [构建 Hyparium](Andarium/README.md#build) · [查看分层图标](Andarium/Andarium/Shared/Hyparium.icon/)
 
-See [Andarium's official site](https://kernarium.com/andarium/#install) for the AltStore or SideStore source, install steps and requirements.
+## 相关应用
 
-### Kernarium
+| 应用 | 用途 | 入口 |
+| --- | --- | --- |
+| **Hyparium** | 本分支的 Android 客户端，重点适配澎湃 OS | [项目说明](Andarium/README.md) |
+| **Andarium** | 上游 Android 客户端，已从 App Store 下架 | [上游源码](https://github.com/imxieyi/Kernarium/tree/main/Andarium) · [AltStore / SideStore 安装指南](https://kernarium.com/andarium/#install) |
+| **Kernarium** | 面向开发者的通用客户端，可运行 Linux 发行版和 Android 来宾系统 | [项目说明](Kernarium/README.md) |
 
-A generic Linux emulator app capable of running various Linux distributions. It's still at an early stage of development and isn't ready for release yet. Source code is available under [`Kernarium/`](/Kernarium/).
+## 工作原理
 
-## Overview
+Kernarium 将 [User-mode Linux](https://en.wikipedia.org/wiki/User-mode_Linux) 内核编译为原生 arm64 代码，链接到 iOS 运行时框架。
+Linux 内核直接在设备上执行，用户空间程序由解释器或 JIT 执行。图形栈通过 [KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html) 将 Vulkan 调用转换为 Metal 调用。
 
-The User-mode Linux kernel is compiled to native arm64 code, then linked to an iOS runtime framework. The kernel runs natively without emulation. Userspace programs are emulated using an [iSH](https://github.com/ish-app/ish)-style threaded interpreter, with SMP support. Guest GPU acceleration is provided by [KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html), a translation layer from Vulkan to Metal.
+除了 Android，Kernarium 还可以运行 Linux 桌面、Docker 容器和 Wine/Proton。下表概括了运行时的能力，具体支持取决于客户端、系统镜像和设备配置。
 
-This emulator architecture sits between a full system emulator (like [UTM](https://github.com/utmapp/UTM)) and a full userspace emulator (like [iSH](https://github.com/ish-app/ish)). It combines the benefits of a real Linux kernel and a userspace emulator that only needs to emulate userspace code. It's capable of running advanced workloads including Docker containers, Linux desktops, Wine/Proton and a full Android system at decent speed on modern iOS devices.
+| 组件 | 支持范围 |
+| --- | --- |
+| 内核 | Linux 6.18 LTS、SMP、命名空间、SELinux |
+| CPU | arm64、arm32、x86_64 指令，支持解释执行和 JIT |
+| 图形 | Vulkan 1.4，通过 [Zink](https://docs.mesa3d.org/drivers/zink.html) 支持 OpenGL 4.6 和 OpenGL ES 3.2 |
+| 视频 | 通过 [VideoToolbox](https://developer.apple.com/documentation/videotoolbox) 支持 H.264 和 HEVC 硬件编解码，以及 VP9 硬件解码 |
+| 存储 | UBD 虚拟磁盘与空间回收，ext2/3/4、EROFS、XFS、loop 设备和 FUSE |
+| 网络 | Linux 网络协议栈，通过 [libslirp](https://gitlab.freedesktop.org/slirp/libslirp) 访问外部网络 |
 
-## Features
+## 构建与开发
 
-- Kernel
-    - Mainline 6.18 LTS kernel for both Linux and Android guests
-    - Supports most kernel features, including namespaces, SELinux and more
-- CPU emulation
-    - Supports `arm64`, `arm32`, `x86_64` guest instructions
-    - Both interpreter and JIT execution modes
-- GPU acceleration
-    - Vulkan 1.4 via [KosmicKrisp](https://docs.mesa3d.org/drivers/kosmickrisp.html)
-    - OpenGL 4.6 & GLES 3.2 via [Zink](https://docs.mesa3d.org/drivers/zink.html)
-    - Hardware video encoding and decoding (H.264, HEVC; VP9 decoding) via [VideoToolbox](https://developer.apple.com/documentation/videotoolbox)
-- Storage
-    - Supports virtual disks via UBD driver, with discard support
-    - Supports any Linux filesystem including ext2/3/4, erofs, xfs, ...
-    - Supports loop devices and FUSE
-- Network
-    - Full Linux networking stack
-    - Guest network access via [libslirp](https://gitlab.freedesktop.org/slirp/libslirp)
+本分支沿用上游的工程名和 Scheme。按照[客户端构建指南](Andarium/README.md#build)准备运行时框架和系统镜像后，在 Xcode 中打开 [Andarium.xcodeproj](Andarium/Andarium.xcodeproj/)，选择 `Andarium` Scheme，生成的应用是 `Hyparium.app`。
 
-## Build or Embed
+构建默认系统时，可以使用[上游发布的预构建镜像](https://github.com/imxieyi/Kernarium/releases)。
+如需从源码构建 Android 镜像，请在符合 [Android 构建要求](https://source.android.com/docs/setup/start/requirements)的 x86_64 Linux 主机上按[镜像构建指南](android/lineage-24/README.md)操作。
 
-Point your coding agent at this repo if you want to build the project or embed its runtime in other apps. The agent guide is [`AGENTS.md`](/AGENTS.md), and the documentation is under [`docs/`](/docs/).
+[文档索引](docs/README.md) · [运行时架构](docs/architecture.md) · [构建与测试](docs/testing.md) · [开发约定](AGENTS.md)
 
-Building Android system image requires a powerful remote x86_64 Linux building machine ([requirements](https://source.android.com/docs/setup/start/requirements)). Alternatively, you can download prebuilt images from [releases](https://github.com/imxieyi/Kernarium/releases) and point your coding agent at it.
+## 许可证
 
-## License
-
-This project is licensed under GPL-2.0-or-later, except where a file's SPDX header says otherwise; see [`LICENSES/`](/LICENSES/).
+本项目采用 [GPL-2.0-or-later](LICENSE) 许可证。若文件中的 SPDX 标识另有规定，以该标识为准。详见[许可证说明](LICENSES/README.md)。
