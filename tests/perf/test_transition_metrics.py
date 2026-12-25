@@ -4,7 +4,9 @@
 import unittest
 from struct import pack
 
-from transition_metrics import MS, bracket, decode, fit_idle_clock, gaps, overlap_cpu, paired_changes, presentation
+from transition_metrics import (
+    MS, adjacent_gaps, bracket, decode, fit_idle_clock, gaps, overlap_cpu, paired_changes, presentation,
+)
 
 
 class Metrics(unittest.TestCase):
@@ -51,6 +53,20 @@ class Metrics(unittest.TestCase):
         self.assertEqual(result["motion"]["intervals"], 3)
         del events[7]
         self.assertNotIn("display", presentation(events, 0, 2000 * MS))
+        partial = presentation(events, 0, 2000 * MS, include_adjacent=True)
+        self.assertNotIn("display", partial)
+        self.assertEqual(partial["adjacent"]["display"]["max_ms"], 17)
+
+    def test_partial_never_bridges_loss(self):
+        times = {0: 0, 1: 10 * MS, 3: 500 * MS, 4: 516 * MS, 5: 532 * MS}
+        flags = {i: 1 for i in times}
+        flags[4] = 2
+        result = adjacent_gaps(range(6), times, flags)
+        self.assertEqual(result["possible"], 5)
+        self.assertEqual(result["display"]["intervals"], 3)
+        self.assertEqual(result["motion"]["intervals"], 1)
+        self.assertEqual(result["motion"]["max_ms"], 10)
+        self.assertEqual(result["display"]["max_ms"], 16)
 
     def test_idle_mapping(self):
         switches = [

@@ -32,7 +32,10 @@ def millis(ns):
 
 
 def gaps(stamps):
-    lengths = [b - a for a, b in zip(stamps, stamps[1:])]
+    return _gap_counts([b - a for a, b in zip(stamps, stamps[1:])])
+
+
+def _gap_counts(lengths):
     if any(delta <= 0 for delta in lengths):
         raise ValueError("invalid display order")
     return {
@@ -68,7 +71,34 @@ def paired_changes(records, keys, order):
     }
 
 
-def presentation(events, command, end):
+def adjacent_gaps(ids, times, flags):
+    """Supplement full-window scores. Never bridge a missing presentation or unknown change."""
+    pairs = []
+    motion = []
+    previous = changed = None
+    for frame in ids:
+        stamp = times.get(frame)
+        if stamp is None:
+            previous = changed = None
+            continue
+        if previous is not None:
+            pairs.append(stamp - previous)
+        previous = stamp
+        if flags.get(frame) not in (0, 1):
+            changed = None
+        elif flags[frame]:
+            if changed is not None:
+                motion.append(stamp - changed)
+            changed = stamp
+
+    return {
+        "possible": max(0, len(ids) - 1),
+        "display": _gap_counts(pairs),
+        "motion": _gap_counts(motion),
+    }
+
+
+def presentation(events, command, end, *, include_adjacent=False):
     """Describe both displayed content and observed motion, without bridging a missing timestamp."""
     sent, shown, flags, callbacks = {}, {}, {}, {}
     for kind, stamp, frame, value, _, _ in events:
@@ -117,6 +147,8 @@ def presentation(events, command, end):
     if dense:
         first, last = min(dense), max(dense)
         active = [k for k in ids if first <= k <= last]
+        if include_adjacent:
+            result["adjacent"] = adjacent_gaps(active, {k: shown[k] for k in valid}, flags)
         result.update(
             onset_ms=millis(shown[first] - command),
             duration_ms=millis(shown[last] - shown[first]),
