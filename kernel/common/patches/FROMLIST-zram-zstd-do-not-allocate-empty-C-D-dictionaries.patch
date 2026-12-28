@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+Date: Sun, 25 Oct 2026 11:18:22 +0900
+Subject: [PATCH] FROMLIST: zram: zstd: do not allocate empty C/D-dictionaries
+
+Do not zstd_create_cdict_byreference() / zstd_create_ddict_byreference()
+C/D dictionaries when no dictionary was provided in the first place,
+because zstd still allocates internal memory for such calls (~96 KB at
+default level 3, and ~160 KB at levels 9+ on x86_64).
+
+Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+Tested-by: zhangbo56 <zhangbo56@xiaomi.com>
+
+Bug: 586417889
+Link: https://lore.kernel.org/r/20261025021839.1542805-7-senozhatsky@chromium.org
+Change-Id: I3f5467360bda9abd5cc9dcb636e54e793546dd83
+Signed-off-by: Sergey Senozhatsky <senozhatsky@google.com>
+
+Backported from https://android.googlesource.com/kernel/common/+/011dffc09f40a33fefcf2e876f309e31ea5ca1b5
+---
+ drivers/block/zram/backend_zstd.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/block/zram/backend_zstd.c b/drivers/block/zram/backend_zstd.c
+index 1a7f8b778288451283d8a1a9007c82ba91fc74c5..6d8931ec03c8833f83114c96af48f6847388331c 100644
+--- a/drivers/block/zram/backend_zstd.c
++++ b/drivers/block/zram/backend_zstd.c
+@@ -69,6 +69,9 @@ static int zstd_setup_params(struct zcomp_params *params)
+ 	prm = zstd_get_cparams(params->level, PAGE_SIZE,
+ 			       params->dict_sz);
+ 
++	if (!params->dict || !params->dict_sz)
++		return 0;
++
+ 	zp->cdict = zstd_create_cdict_byreference(params->dict,
+ 						  params->dict_sz,
+ 						  prm,

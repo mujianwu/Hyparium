@@ -139,6 +139,9 @@ The LineageOS 24 (Android 17) kernel is this line's arm64 tree with
 `armeabi-v7a`) and rejects
 [`config/android-forbidden-options.txt`](config/android-forbidden-options.txt).
 The Android product keeps NT synchronization disabled.
+The Android overlay carries the C Binder page lookup fix from Android Common.
+Only the Android guest uses Binder. The allocator drops the extra reference
+from a concurrent page lookup while retaining the installed page.
 The rootfs product is independently owned by
 [`../../android/lineage-24`](../../android/lineage-24/README.md).
 
