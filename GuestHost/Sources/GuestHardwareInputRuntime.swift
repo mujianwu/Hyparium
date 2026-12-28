@@ -15,7 +15,7 @@ protocol HardwareInputRuntime: AnyObject {
     /// the request, which it does not between runs.
     func setConnected(_ device: HardwareInputDevice, _ connected: Bool) -> Bool
     func sendKey(usage: UInt32, pressed: Bool)
-    func sendPointer(_ report: PointerReport)
+    func sendPointer(_ report: PointerReport, portraitPanel: Bool)
     func sendMouse(dx: Int32, dy: Int32, buttons: UInt32, wheel: Int32, horizontalWheel: Int32)
     /// What the guest tells the host: the keyboard's lights and a capture of the
     /// pointer. The handler is called on the main actor.
@@ -49,9 +49,11 @@ final class LoaderHardwareInputRuntime: HardwareInputRuntime {
         _ = kernarium_runtime_loader_send_keyboard_usage(usage, pressed)
     }
 
-    func sendPointer(_ report: PointerReport) {
-        let raw = LandscapePanel.raw(report.x, report.y)
-        _ = kernarium_runtime_loader_send_pointer(raw.x, raw.y, report.buttons, report.inRange)
+    func sendPointer(_ report: PointerReport, portraitPanel: Bool) {
+        let mapping = LandscapePanel.active
+            ? (portraitPanel ? KERNARIUM_RUNTIME_POINTER_MOUNTED_PORTRAIT : KERNARIUM_RUNTIME_POINTER_MOUNTED_LANDSCAPE)
+            : KERNARIUM_RUNTIME_POINTER_STANDARD
+        _ = kernarium_runtime_loader_send_pointer(report.x, report.y, report.buttons, report.inRange, Int32(mapping))
     }
 
     func sendMouse(dx: Int32, dy: Int32, buttons: UInt32, wheel: Int32, horizontalWheel: Int32) {
@@ -83,13 +85,18 @@ final class LoaderHardwareInputRuntime: HardwareInputRuntime {
 
 // MARK: iOS's end
 
+enum HardwarePresenceChange {
+    case keyboard(Bool)
+    case mouse
+}
+
 /// Which keyboards and mice iOS says are attached.
 @MainActor
 protocol HardwarePresence: AnyObject {
     var keyboardConnected: Bool { get }
     var mouseConnected: Bool { get }
     /// Called when either changes.
-    var changed: (@MainActor () -> Void)? { get set }
+    var changed: (@MainActor (HardwarePresenceChange) -> Void)? { get set }
     func start()
     func stop()
 }
@@ -114,7 +121,7 @@ protocol RawMouseSource: AnyObject {
 /// reported while the pointer is locked.
 @MainActor
 final class GameControllerHardware: HardwarePresence, RawMouseSource {
-    var changed: (@MainActor () -> Void)?
+    var changed: (@MainActor (HardwarePresenceChange) -> Void)?
     private let center: NotificationCenter
     private var observers: [NSObjectProtocol] = []
     private var rawHandler: (@MainActor (RawMouseEvent) -> Void)?
@@ -137,7 +144,11 @@ final class GameControllerHardware: HardwarePresence, RawMouseSource {
                 MainActor.assumeIsolated {
                     guard let self else { return }
                     if name == .GCMouseDidConnect, let mouse = note.object as? GCMouse { self.attach(mouse) }
-                    self.changed?()
+                    switch name {
+                    case .GCKeyboardDidConnect: self.changed?(.keyboard(true))
+                    case .GCKeyboardDidDisconnect: self.changed?(.keyboard(false))
+                    default: self.changed?(.mouse)
+                    }
                 }
             }
         }

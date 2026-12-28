@@ -765,7 +765,12 @@ wait).
   file sections.
   Hardware keyboards (HID usages, `CapsLockReconciler`, `HardwareInputPolicy`)
   and iPad pointer/mouse (optional "Use the pointer as touch", pointer capture
-  via Game Controller) plug dynamically once booted. Resolution offers 1.0, 0.5
+  via Game Controller) plug dynamically once booted. A keyboard reported at
+  startup waits for its first key, so a stale report leaves the on-screen
+  keyboard available. A newly connected keyboard plugs after confirmation.
+  Disconnect releases held keys and tolerates a short reconnect. The session
+  checks device presence again on return to the foreground.
+  Resolution offers 1.0, 0.5
   steps, and Native (`ResolutionChoices`, `DisplayOptions`); native host
   allocations share the iOS process memory limit. No field asks an iPad for a
   number, decimal or phone pad: it floats there, and a tap outside it ends the

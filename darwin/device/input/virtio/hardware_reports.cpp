@@ -260,7 +260,8 @@ std::optional<PointerPosition> pointerRawPosition(
     std::uint32_t x,
     std::uint32_t y,
     std::uint32_t width,
-    std::uint32_t height) noexcept
+    std::uint32_t height,
+    PointerMapping mapping) noexcept
 {
     if (width == 0 || height == 0 || x > protocol::touchscreenAbsoluteMaximum ||
         y > protocol::touchscreenAbsoluteMaximum)
@@ -272,6 +273,19 @@ std::optional<PointerPosition> pointerRawPosition(
             (static_cast<std::uint64_t>(value) * extent + larger / 2U) /
             larger);
     };
+    // Android scales an absolute pointer uniformly in the rotated viewport.
+    // Undo that rotation *after* fitting the short axis. In portrait the
+    // view has already turned, so its reflection precedes the fit instead.
+    if (mapping != PointerMapping::standard) {
+        constexpr auto maximum = protocol::pointerAbsoluteMaximum;
+        const auto fit = [&](std::uint32_t value, std::uint32_t extent) {
+            const auto last = ((maximum + 1ULL) * extent - 1) / larger;
+            return std::min(scaled(value, extent), static_cast<std::uint32_t>(last));
+        };
+        const auto shortAxis = mapping == PointerMapping::mountedPortrait ?
+            fit(maximum - y, height) : maximum - fit(y, height);
+        return PointerPosition {.x = shortAxis, .y = fit(x, width)};
+    }
     return PointerPosition {
         .x = std::min(scaled(x, width), protocol::pointerAbsoluteMaximum),
         .y = std::min(scaled(y, height), protocol::pointerAbsoluteMaximum),

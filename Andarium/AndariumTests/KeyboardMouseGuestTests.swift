@@ -36,14 +36,14 @@ struct KeyboardMouseGuestTests {
     private final class Presence: HardwarePresence {
         var keyboardConnected = false
         var mouseConnected = false
-        var changed: (@MainActor () -> Void)?
+        var changed: (@MainActor (HardwarePresenceChange) -> Void)?
         func start() {}
         func stop() {}
 
         func report(keyboard: Bool? = nil, mouse: Bool? = nil) {
             if let keyboard { keyboardConnected = keyboard }
             if let mouse { mouseConnected = mouse }
-            changed?()
+            changed?(keyboard.map(HardwarePresenceChange.keyboard) ?? .mouse)
         }
     }
 
@@ -217,6 +217,7 @@ struct KeyboardMouseGuestTests {
             let presence = Presence()
             let session = makeSession(presence)
             defer { session.shutDown() }
+            try await Task.sleep(for: .milliseconds(1100))
             presence.report(keyboard: true)
             #expect(try await eventually { try await isListed(Self.keyboard, operations) }, "the keyboard did not appear")
             let plugged = try #require(block(named: Self.keyboard, in: try await dumpInput(operations)))
@@ -335,6 +336,7 @@ struct KeyboardMouseGuestTests {
             let presence = Presence()
             let session = makeSession(presence)
             defer { session.shutDown() }
+            try await Task.sleep(for: .milliseconds(1100))
             presence.report(keyboard: true, mouse: true)
             session.input.hover(position(0.5, 0.5), at: CGPoint(x: 1, y: 1), beginning: true)
             session.input.hover(position(0.5, 0.5), at: CGPoint(x: 2, y: 1), beginning: false)

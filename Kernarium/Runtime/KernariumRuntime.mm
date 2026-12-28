@@ -4382,8 +4382,24 @@ int runtimeSendPointer(
     uint32_t x,
     uint32_t y,
     uint32_t buttons,
-    int inRange)
+    int inRange,
+    int mapping)
 {
+    using uml::input::virtio::PointerMapping;
+    PointerMapping panel;
+    switch (mapping) {
+    case KERNARIUM_RUNTIME_POINTER_STANDARD:
+        panel = PointerMapping::standard;
+        break;
+    case KERNARIUM_RUNTIME_POINTER_MOUNTED_LANDSCAPE:
+        panel = PointerMapping::mountedLandscape;
+        break;
+    case KERNARIUM_RUNTIME_POINTER_MOUNTED_PORTRAIT:
+        panel = PointerMapping::mountedPortrait;
+        break;
+    default:
+        return -EINVAL;
+    }
     const auto input = currentHardwareInput();
     if (input == nullptr)
         return -ENODEV;
@@ -4405,7 +4421,7 @@ int runtimeSendPointer(
     }
     if (input->pointer(
             x, y, buttons & uml::input::virtio::buttonMask, inRange != 0,
-            width, height))
+            width, height, panel))
         wakeGuestForHardwareInput();
     return 0;
 }

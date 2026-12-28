@@ -392,6 +392,7 @@ class GuestMetalView: MTKView, UIGestureRecognizerDelegate, UIPointerInteraction
             releaseStylus()
         }
         portraitPanel = next
+        if hardwareInput?.pointerStyleOwner === self { hardwareInput?.portraitPanel = next }
         bounds = CGRect(origin: .zero, size: PanelLayout.viewport(box.size, portrait: next))
         center = CGPoint(x: box.midX, y: box.midY)
         transform = PanelLayout.transform(portrait: next)
@@ -468,6 +469,7 @@ class GuestMetalView: MTKView, UIGestureRecognizerDelegate, UIPointerInteraction
             releaseStylus()
             if let hardwareInput {
                 hardwareInput.pointerStyleOwner = self
+                hardwareInput.portraitPanel = portraitPanel
                 hardwareInput.hidesSystemPointerDidChange = { [weak self] in self?.pointerStyleDidChange() }
                 installPointerRecognizers()
             } else {

@@ -274,6 +274,40 @@ void theRawPositionLandsOnTheSamePixelATouchWould() {
     }
 }
 
+void mountedPointerFollowsEveryPixelThroughATurn() {
+    constexpr std::uint32_t maximum = protocol::pointerAbsoluteMaximum;
+    constexpr std::uint32_t range = maximum + 1;
+    constexpr std::uint32_t width = 1389;
+    constexpr std::uint32_t height = 970;
+    const auto center = [](std::uint32_t i, std::uint32_t size) {
+        return (2 * i + 1) * range / (2 * size);
+    };
+    const auto pixel = [](std::uint32_t raw) { return raw * width / range; };
+    for (const auto mode : {PointerMapping::mountedLandscape, PointerMapping::mountedPortrait}) {
+        for (std::uint32_t y = 0; y < height; ++y) {
+            for (std::uint32_t x = 0; x < width; ++x) {
+                const auto raw = pointerRawPosition(
+                    center(x, width), center(y, height), width, height, mode);
+                require(raw.has_value());
+                // Android rotation 1 maps (a, b) to (b, max - a).
+                // Rotation 0 leaves (a, b) in the clockwise-turned view.
+                require(pixel(raw->y) == x);
+                if (mode == PointerMapping::mountedLandscape)
+                    require(pixel(maximum - raw->x) == y);
+                else
+                    require(pixel(raw->x) == height - 1 - y);
+            }
+        }
+        for (const auto edge : {0U, maximum}) {
+            const auto raw = pointerRawPosition(edge, edge, 2400, 800, mode);
+            require(raw.has_value() && raw->y == edge);
+            const auto shortAxis = mode == PointerMapping::mountedLandscape ?
+                maximum - raw->x : raw->x;
+            require(shortAxis * 2400 / range < 800);
+        }
+    }
+}
+
 void theKeyboardAndTheMouseArePluggedSeparately() {
     Rig rig;
     require(!rig.input.keyboardConnected() && !rig.input.mouseConnected());
@@ -368,6 +402,25 @@ void thePointerIsMappedOntoTheGuestDisplay() {
         {slot0(), positionX(0), positionY(0), event(key, protocol::buttonLeft, 1), syncEvent(),
             event(key, protocol::buttonLeft, 0), slot0(), trackingId(-1),
             event(key, protocol::buttonTouch, 0), event(key, protocol::buttonToolMouse, 0),
+            syncEvent()}));
+}
+
+void mountedPointerDeliversTheFarEdgesToVirtio() {
+    Rig rig;
+    rig.plugEverything();
+    // Bottom right of the landscape viewport. Android reverses the raw X
+    // axis around 32767 for rotation 1, leaving 22883 on the short axis.
+    require(!rig.input.pointer(32767, 32767, 0, true, 1389, 970, PointerMapping::mountedLandscape));
+    require(sameEvents(Rig::received(rig.pointerDevice),
+        {event(key, protocol::buttonToolMouse, 1), event(key, protocol::buttonTouch, 1), slot0(),
+            trackingId(0), positionX(9884), positionY(32767), syncEvent()}));
+    require(!rig.input.pointer(0, 0, 0, false, 0, 0, PointerMapping::mountedLandscape));
+    (void)Rig::received(rig.pointerDevice);
+    // In portrait that corner is the top right of the turned scanout.
+    require(rig.input.pointer(32767, 0, 1, true, 1389, 970, PointerMapping::mountedPortrait));
+    require(sameEvents(Rig::received(rig.pointerDevice),
+        {event(key, protocol::buttonToolMouse, 1), event(key, protocol::buttonTouch, 1), slot0(),
+            trackingId(1), positionX(22883), positionY(32767), event(key, protocol::buttonLeft, 1),
             syncEvent()}));
 }
 
@@ -871,10 +924,12 @@ int main() {
     thePointerEntersMovesAndLeaves();
     thePointersTrackingIdsStayInTheRangeItAdvertises();
     theRawPositionLandsOnTheSamePixelATouchWould();
+    mountedPointerFollowsEveryPixelThroughATurn();
     theKeyboardAndTheMouseArePluggedSeparately();
     inputToAnUnpluggedDeviceIsDroppedWithoutBeingRemembered();
     keysArriveAsLinuxCodesAndTheirReturnWakes();
     thePointerIsMappedOntoTheGuestDisplay();
+    mountedPointerDeliversTheFarEdgesToVirtio();
     theMouseCarriesMotionButtonsAndWheels();
     anUnplugReleasesEverythingTheHostHolds();
     theGuestsRegistrationsReachTheCallback();

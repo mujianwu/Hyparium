@@ -496,7 +496,8 @@ int kernarium_runtime_loader_send_pointer(
     uint32_t x,
     uint32_t y,
     uint32_t buttons,
-    BOOL inRange);
+    BOOL inRange,
+    int mapping);
 int kernarium_runtime_loader_send_mouse(
     int32_t dx,
     int32_t dy,

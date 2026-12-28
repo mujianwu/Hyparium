@@ -103,6 +103,12 @@ private:
     std::int32_t nextTrackingId_ {};
 };
 
+enum class PointerMapping : std::uint8_t {
+    standard,
+    mountedLandscape,
+    mountedPortrait,
+};
+
 struct PointerPosition final {
     std::uint32_t x {};
     std::uint32_t y {};
@@ -119,6 +125,7 @@ struct PointerPosition final {
     std::uint32_t x,
     std::uint32_t y,
     std::uint32_t width,
-    std::uint32_t height) noexcept;
+    std::uint32_t height,
+    PointerMapping mapping = PointerMapping::standard) noexcept;
 
 } // namespace uml::input::virtio

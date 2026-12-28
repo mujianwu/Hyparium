@@ -150,7 +150,8 @@ bool HardwareInput::pointer(
     std::uint32_t buttons,
     bool inRange,
     std::uint32_t width,
-    std::uint32_t height)
+    std::uint32_t height,
+    PointerMapping mapping)
 {
     std::lock_guard lock(mutex_);
     if (!pointerQueue_->connected())
@@ -159,7 +160,7 @@ bool HardwareInput::pointer(
     if (!inRange) {
         report = pointer_.leave();
     } else {
-        const auto position = pointerRawPosition(x, y, width, height);
+        const auto position = pointerRawPosition(x, y, width, height, mapping);
         if (!position)
             return false;
         report = pointer_.update(position->x, position->y, buttons, true);

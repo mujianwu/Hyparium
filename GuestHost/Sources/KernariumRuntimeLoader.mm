@@ -1374,11 +1374,12 @@ extern "C" int kernarium_runtime_loader_send_pointer(
     uint32_t x,
     uint32_t y,
     uint32_t buttons,
-    BOOL inRange)
+    BOOL inRange,
+    int mapping)
 {
     const kernarium_runtime_api* runtime = api();
     return runtime == nullptr ?
-        -ENODEV : runtime->send_pointer(x, y, buttons, inRange ? 1 : 0);
+        -ENODEV : runtime->send_pointer(x, y, buttons, inRange ? 1 : 0, mapping);
 }
 
 extern "C" int kernarium_runtime_loader_send_mouse(

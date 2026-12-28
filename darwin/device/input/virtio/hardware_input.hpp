@@ -82,7 +82,8 @@ public:
         std::uint32_t buttons,
         bool inRange,
         std::uint32_t width,
-        std::uint32_t height);
+        std::uint32_t height,
+        PointerMapping mapping = PointerMapping::standard);
     bool mouse(
         std::int32_t dx,
         std::int32_t dy,

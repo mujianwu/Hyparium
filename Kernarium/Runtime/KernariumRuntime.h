@@ -30,8 +30,8 @@
  * opened the folder leaves there; 73 adds set_local_discovery at the end of
  * the table; 74 adds get_audio_heard after it; 75 adds
  * prepare_graphics_programs after that; 76 adds set_audio_output_mix at the
- * end of the table. */
-#define KERNARIUM_RUNTIME_API_VERSION 76U
+ * end of the table; 77 adds the panel mapping to send_pointer. */
+#define KERNARIUM_RUNTIME_API_VERSION 77U
 
 /* The size of kernarium_runtime_boot.x86_translation_key. */
 #define KERNARIUM_RUNTIME_TRANSLATION_KEY_BYTES 32U
@@ -1247,7 +1247,16 @@ typedef int (*kernarium_runtime_send_keyboard_usage_function)(
     uint32_t usage,
     int pressed);
 
-/* The pointer at (x, y), in the touchscreen's range 0 through
+/* The fixed landscape scanout has a natural portrait panel. Its pointer
+ * mapping follows the displayed orientation on each report. */
+enum {
+    KERNARIUM_RUNTIME_POINTER_STANDARD = 0,
+    KERNARIUM_RUNTIME_POINTER_MOUNTED_LANDSCAPE = 1,
+    KERNARIUM_RUNTIME_POINTER_MOUNTED_PORTRAIT = 2,
+};
+
+/* The pointer at (x, y) on the scanout before panel rotation, in the
+ * touchscreen's range 0 through
  * KERNARIUM_RUNTIME_TOUCH_MAXIMUM on both axes (see send_touch) over the guest's
  * display, with the buttons that are down, which are the
  * KERNARIUM_RUNTIME_BUTTON_ bits (any other bit is ignored). `in_range` zero
@@ -1260,7 +1269,8 @@ typedef int (*kernarium_runtime_send_pointer_function)(
     uint32_t x,
     uint32_t y,
     uint32_t buttons,
-    int in_range);
+    int in_range,
+    int mapping);
 
 /* The mouse's relative motion in guest pixels (what an application that
  * captured the pointer reads), the buttons that are down (the

@@ -60,7 +60,7 @@ final class KeyboardMouse: GuestHardwareSink {
         input = GuestHardwareInput(clock: clock)
         policy.supportsMouse = supportsMouse
         input.sink = self
-        presence.changed = { [weak self] in self?.presenceChanged() }
+        presence.changed = { [weak self] change in self?.presenceChanged(change) }
         presence.start()
         self.runtime.setStatusHandler { [weak self] status, on in self?.androidSaid(status, on) }
     }
@@ -90,12 +90,11 @@ final class KeyboardMouse: GuestHardwareSink {
     /// waits until it goes.
     func update(running: Bool, foreground: Bool, overlaid: Bool = false) {
         let inFront = running && foreground
+        let starting = running && !self.running
         if self.running != running {
             self.running = running
             policy.running = running
-            if running {
-                presenceChanged()
-            } else {
+            if !running {
                 // The runtime forgot what it was asked at the run's end, and
                 // what the guest had registered went with the guest.
                 keyboardPlugged = false
@@ -110,6 +109,7 @@ final class KeyboardMouse: GuestHardwareSink {
                 wantsLock(false)
             }
         }
+        if starting || (inFront && !input.isActive) { presenceChanged() }
         input.isActive = inFront
         applyCapture(capture.inFront(inFront && !overlaid))
         evaluate()
@@ -122,6 +122,8 @@ final class KeyboardMouse: GuestHardwareSink {
     func guestRestarted() {
         input.releaseAll()
         keysDown.removeAll()
+        policy.keysHeld(false)
+        policy.keyboardRegistered(false, at: clock())
         input.keyboardPlugged()
         pointerRegistered = false
         applyCapture(capture.androidCaptured(false))
@@ -147,17 +149,24 @@ final class KeyboardMouse: GuestHardwareSink {
     /// Told whenever a keyboard connects or goes (the control that asks for Face ID shows the key that answers).
     var keyboardPresenceChanged: ((Bool) -> Void)?
 
-    private func presenceChanged() {
+    private func presenceChanged(_ change: HardwarePresenceChange? = nil) {
         let now = clock()
-        let keyboard = presence.keyboardConnected
-        if keyboard != keyboardWasConnected { keyboardPresenceChanged?(keyboard) }
-        // A keyboard that goes takes the release of its keys with it: UIKit
-        // sends none.
-        if keyboardWasConnected, !keyboard { input.releaseKeys() }
-        keyboardWasConnected = keyboard
-        policy.keyboardReported(keyboard, at: now)
+        if case .keyboard(let connected) = change {
+            updateKeyboard(connected, at: now, notification: true)
+        } else if change == nil {
+            updateKeyboard(presence.keyboardConnected, at: now, notification: false)
+        }
         policy.mouseReported(presence.mouseConnected, at: now)
         evaluate()
+    }
+
+    private func updateKeyboard(_ connected: Bool, at now: Double, notification: Bool) {
+        let changed = keyboardWasConnected != connected
+        keyboardWasConnected = connected
+        policy.keyboardReported(connected, at: now, notification: notification)
+        if changed { keyboardPresenceChanged?(connected) }
+        // UIKit sends no key-up when a keyboard leaves.
+        if !connected, changed || notification { input.releaseKeys() }
     }
 
     /// Makes the guest's devices what the policy says, and arranges to ask
@@ -181,7 +190,11 @@ final class KeyboardMouse: GuestHardwareSink {
     private var evaluateAgain = false
 
     private func reconcile() {
-        let plan = policy.plan(at: clock())
+        let now = clock()
+        if policy.needsKeyboardConfirmation(at: now), !presence.keyboardConnected {
+            updateKeyboard(false, at: now, notification: false)
+        }
+        let plan = policy.plan(at: now)
         if plan.keyboardPlugged != keyboardPlugged {
             if !plan.keyboardPlugged { input.releaseKeys() }
             if runtime.setConnected(.keyboard, plan.keyboardPlugged) {
@@ -250,7 +263,7 @@ final class KeyboardMouse: GuestHardwareSink {
     func hardwarePointer(_ report: PointerReport) {
         capture.pointerOverDisplay(input.pointerIsOverDisplay)
         guard mousePlugged else { return }
-        runtime.sendPointer(report)
+        runtime.sendPointer(report, portraitPanel: input.portraitPanel)
     }
 
     func hardwareMouse(dx: Int32, dy: Int32, buttons: UInt32, wheel: Int32, horizontalWheel: Int32) {
@@ -272,9 +285,8 @@ final class KeyboardMouse: GuestHardwareSink {
             pointerRegistered = on
             evaluate()
         case .keyboardRegistered:
-            // Keys wait in the runtime until the keyboard is registered, so
-            // there is nothing for the application to hold back.
-            break
+            policy.keyboardRegistered(on, at: clock())
+            evaluate()
         case .numLock, .scrollLock:
             break
         }
@@ -407,7 +419,7 @@ final class RecordingHardwareInputRuntime: HardwareInputRuntime {
         record(.key(usage: usage, pressed: pressed))
     }
 
-    func sendPointer(_ report: PointerReport) {
+    func sendPointer(_ report: PointerReport, portraitPanel: Bool) {
         record(.pointer(report))
     }
 

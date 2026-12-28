@@ -13,51 +13,82 @@ private func running(supportsMouse: Bool = true) -> HardwareInputPolicy {
 }
 
 struct HardwareKeyboardPolicyTests {
-    @Test func nothingIsPluggedBeforeTheRunOrAfter() {
+    @Test func bootPresenceAndMouseUseAloneNeverPlugAKeyboard() {
         var policy = HardwareInputPolicy()
-        policy.keyboardReported(true, at: 0)
-        policy.mouseReported(true, at: 0)
-        let before = policy.plan(at: 1)
-        #expect(before == HardwareInputPolicy.Plan())
+        policy.keyboardReported(true, at: 0, notification: true)
+        #expect(policy.plan(at: 0) == HardwareInputPolicy.Plan())
         policy.running = true
-        // iOS said so before the run: the guest has the keyboard as it starts.
-        let during = policy.plan(at: 2)
-        #expect(during.keyboardPlugged)
+        policy.keyboardReported(true, at: 1)
+        policy.mouseReported(true, at: 2)
+        policy.pointerUsed()
+        policy.keyboardReported(true, at: 3, notification: true)
+        let idle = policy.plan(at: 2000)
+        #expect(idle.mousePlugged && !idle.keyboardPlugged)
+        policy.keyDown(at: 2001)
+        #expect(policy.plan(at: 2001).keyboardPlugged)
+        #expect(policy.plan(at: 4000).keyboardPlugged)
         policy.running = false
-        let after = policy.plan(at: 3)
-        #expect(after == HardwareInputPolicy.Plan())
+        #expect(policy.plan(at: 4001) == HardwareInputPolicy.Plan())
+        policy.running = true
+        policy.keyboardReported(true, at: 4002)
+        #expect(!policy.plan(at: 4002).keyboardPlugged)
     }
 
-    @Test func aReportedKeyboardIsPluggedAndStaysForAWhileAfterItGoes() {
+    @Test func aStableConnectionSurvivesIdleAndFastReconnects() {
         var policy = running()
-        policy.keyboardReported(true, at: 10)
-        let plugged = policy.plan(at: 10)
-        #expect(plugged.keyboardPlugged)
-        #expect(plugged.nextChange == nil)
-
-        policy.keyboardReported(false, at: 20)
-        let waiting = policy.plan(at: 21)
-        #expect(waiting.keyboardPlugged)
-        #expect(waiting.nextChange == 20 + HardwareInputPolicy.unplugDelay)
-        let before = policy.plan(at: 22.9)
-        #expect(before.keyboardPlugged)
-        let gone = policy.plan(at: 23)
-        #expect(!gone.keyboardPlugged)
-        #expect(gone.nextChange == nil)
+        policy.keyboardReported(false, at: 0)
+        for cycle in 0..<100 {
+            let now = 2 + Double(cycle) * 1000
+            policy.keyboardReported(true, at: now, notification: true)
+            let pending = policy.plan(at: now)
+            #expect(!pending.keyboardPlugged && pending.nextChange == now + 0.25)
+            #expect(policy.plan(at: now + 0.25).keyboardPlugged)
+            #expect(policy.plan(at: now + 900).keyboardPlugged)
+            policy.keyboardReported(false, at: now + 901, notification: true)
+            #expect(policy.plan(at: now + 901.1).keyboardPlugged)
+            policy.keyboardReported(true, at: now + 901.2, notification: true)
+            #expect(policy.plan(at: now + 902).keyboardPlugged)
+            policy.keyboardReported(false, at: now + 903)
+            #expect(!policy.plan(at: now + 904).keyboardPlugged)
+        }
     }
 
-    @Test func aReportThatFlapsNeverTakesTheKeyboardAway() {
+    @Test func unplugFollowedByANewPlugDoesNotRepeatStartupSuppression() {
         var policy = running()
         policy.keyboardReported(true, at: 0)
-        _ = policy.plan(at: 0)
-        for second in stride(from: 1.0, to: 20.0, by: 1.0) {
-            policy.keyboardReported(false, at: second)
-            let down = policy.plan(at: second + 0.1)
-            policy.keyboardReported(true, at: second + 0.2)
-            let up = policy.plan(at: second + 0.3)
-            #expect(down.keyboardPlugged)
-            #expect(up.keyboardPlugged)
-        }
+        policy.keyDown(at: 1)
+        policy.keyboardRegistered(true, at: 1.1)
+        policy.keyboardReported(false, at: 3, notification: true)
+        #expect(!policy.plan(at: 3.85).keyboardPlugged)
+        policy.keyboardReported(true, at: 3.9, notification: true)
+        #expect(policy.needsKeyboardConfirmation(at: 4.2))
+        #expect(policy.plan(at: 4.2).keyboardPlugged)
+    }
+
+    @Test func transientReportsAndPassivePresenceDoNotPlug() {
+        var policy = running()
+        policy.keyboardReported(false, at: 0)
+        policy.keyboardReported(true, at: 0.1, notification: true)
+        #expect(!policy.plan(at: 1).keyboardPlugged)
+        policy.keyboardReported(false, at: 2)
+        policy.keyboardReported(true, at: 4, notification: true)
+        policy.keyboardReported(false, at: 4.1)
+        #expect(policy.plan(at: 5) == HardwareInputPolicy.Plan())
+        policy.keyboardReported(true, at: 6)
+        #expect(!policy.plan(at: 60).keyboardPlugged)
+    }
+
+    @Test func firstKeyBypassesConfirmationAndWaitsForTheGuestReader() {
+        var policy = running()
+        policy.keyboardReported(false, at: 0)
+        policy.keyboardReported(true, at: 2, notification: true)
+        policy.keyDown(at: 2.01)
+        #expect(policy.plan(at: 2.01).keyboardPlugged)
+        policy.keyboardReported(false, at: 2.1, notification: true)
+        #expect(policy.plan(at: 3).keyboardPlugged)
+        policy.keyboardRegistered(true, at: 3.1)
+        #expect(policy.plan(at: 3.5).keyboardPlugged)
+        #expect(!policy.plan(at: 3.8).keyboardPlugged)
     }
 
     @Test func aKeyPlugsAKeyboardIOSDidNotReport() {
@@ -95,8 +126,9 @@ struct HardwareKeyboardPolicyTests {
 
     @Test func aKeyboardWorksWithoutAnyMouseSupport() {
         var policy = running(supportsMouse: false)
-        policy.keyboardReported(true, at: 0)
-        let plan = policy.plan(at: 0)
+        policy.keyboardReported(false, at: 0)
+        policy.keyboardReported(true, at: 2, notification: true)
+        let plan = policy.plan(at: 3)
         #expect(plan.keyboardPlugged)
         #expect(!plan.mousePlugged)
     }

@@ -49,6 +49,15 @@ final class GuestHardwareInput {
     private var discreteScroll = ScrollAccumulator(pointsPerDetent: discretePointsPerDetent)
     private var lastHover: CGPoint?
 
+    /// A turn invalidates even a hover saved pending guest registration.
+    var portraitPanel = false {
+        willSet {
+            guard newValue != portraitPanel else { return }
+            lastPosition = nil
+            releasePointer()
+        }
+    }
+
     init(clock: @escaping () -> Double = { MonotonicClock.continuousSeconds() }) {
         self.clock = clock
     }

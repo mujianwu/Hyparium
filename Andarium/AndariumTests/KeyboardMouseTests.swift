@@ -17,7 +17,7 @@ struct GameControllerHardwareTests {
             .GCKeyboardDidConnect, .GCKeyboardDidDisconnect, .GCMouseDidConnect, .GCMouseDidDisconnect,
         ]
         var changes = 0
-        hardware.changed = { changes += 1 }
+        hardware.changed = { _ in changes += 1 }
 
         hardware.start()
         hardware.start()
@@ -40,7 +40,7 @@ struct GameControllerHardwareTests {
 private final class FakePresence: HardwarePresence {
     var keyboardConnected = false
     var mouseConnected = false
-    var changed: (@MainActor () -> Void)?
+    var changed: (@MainActor (HardwarePresenceChange) -> Void)?
     private(set) var running = false
 
     func start() { running = true }
@@ -50,7 +50,7 @@ private final class FakePresence: HardwarePresence {
     func report(keyboard: Bool? = nil, mouse: Bool? = nil) {
         if let keyboard { keyboardConnected = keyboard }
         if let mouse { mouseConnected = mouse }
-        changed?()
+        changed?(keyboard.map(HardwarePresenceChange.keyboard) ?? .mouse)
     }
 }
 
@@ -151,17 +151,66 @@ struct KeyboardMouseTests {
         #expect(rig.events == [.connect(.keyboard, true), .key(0x04, true), .key(0x04, false)])
     }
 
-    @Test func aKeyboardIOSReportsIsPluggedAtOnceAndGoesThreeSecondsAfterIt() {
+    @Test func keyboardNotificationsAreConfirmedAndReturningCorrectsAMissedDisconnect() {
         let rig = Rig()
         defer { rig.finish() }
         rig.start()
-        rig.presence.report(keyboard: true)
-        #expect(rig.events == [.connect(.keyboard, true)])
-        rig.presence.report(keyboard: false)
         rig.advance(2)
+        rig.presence.report(keyboard: true)
+        #expect(rig.events.isEmpty)
+        rig.advance(0.3)
         #expect(rig.events == [.connect(.keyboard, true)])
-        rig.advance(1.5)
+        rig.leaveTheFront()
+        rig.presence.keyboardConnected = false
+        rig.returnToTheFront()
+        rig.advance(1)
         #expect(rig.events == [.connect(.keyboard, true), .connect(.keyboard, false)])
+    }
+
+    @Test func aConnectNotificationWithoutContinuingPresenceIsDiscarded() {
+        let rig = Rig()
+        defer { rig.finish() }
+        rig.start()
+        rig.advance(2)
+        rig.presence.report(keyboard: true)
+        rig.presence.keyboardConnected = false
+        rig.advance(0.3)
+        #expect(rig.events.isEmpty)
+        rig.presence.report(keyboard: true)
+        rig.advance(0.3)
+        #expect(rig.events == [.connect(.keyboard, true)])
+    }
+
+    @Test func startupPresenceWaitsForTheFirstChordAndDisconnectReleasesIt() {
+        let rig = Rig()
+        defer { rig.finish() }
+        rig.presence.keyboardConnected = true
+        rig.start()
+        rig.presence.report(mouse: true)
+        rig.advance(30)
+        #expect(rig.events.isEmpty)
+        rig.input.keyDown(usage: 0xE1, alphaShift: false)
+        rig.input.keyDown(usage: 0x04, alphaShift: false)
+        rig.runtime.androidSays(.keyboardRegistered, true)
+        rig.advance(1)
+        rig.presence.report(keyboard: false)
+        rig.advance(1)
+        #expect(rig.events == [
+            .connect(.keyboard, true), .key(0xE1, true), .key(0x04, true),
+            .key(0x04, false), .key(0xE1, false), .connect(.keyboard, false),
+        ])
+    }
+
+    @Test func turningThePanelDiscardsHoverSavedBeforePointerRegistration() {
+        let rig = Rig()
+        defer { rig.finish() }
+        rig.start()
+        rig.useTheMouse(registered: false)
+        rig.input.portraitPanel = true
+        rig.guestRegistersThePointer()
+        #expect(rig.events == [.connect(.mouse, true)])
+        rig.hover(Rig.Spot.corner, at: CGPoint(x: 10, y: 10))
+        #expect(rig.events.last == .pointer(PointerReport(x: 100, y: 200, buttons: 0, inRange: true)))
     }
 
     @Test func aKeyboardStaysWhileAKeyIsHeldAndGoesWhenItComesUp() {

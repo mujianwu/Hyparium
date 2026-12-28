@@ -12,11 +12,9 @@ import Foundation
 /// has done, and answers what the guest should have. Time is whatever clock
 /// the caller reads, in seconds.
 ///
-/// - The keyboard is plugged while iOS reports one, and also by any key that
-///   goes down, because the Simulator reports its keyboard only around a key.
-///   Unplugging waits `unplugDelay` after the report goes, or after the last
-///   key, so a report that flaps does not take Android's keyboard away and
-///   give it back, and waits for the keys held down to come up.
+/// - A keyboard already reported at startup waits for its first key. A new
+///   connection after an observed absence can plug it without a key. Short
+///   disconnects preserve the device, and a key also works without a report.
 /// - The mouse is plugged once iOS reports one and the person has used it: it
 ///   moved over the display, clicked or scrolled. The Simulator reports a
 ///   mouse that is not there, and a stray report must not put a cursor on the
@@ -25,7 +23,13 @@ import Foundation
 ///   the guest, and the person's "Use the pointer as touch" keeps the mouse
 ///   away so that the system pointer's clicks stay touches.
 public struct HardwareInputPolicy: Equatable, Sendable {
-    /// How long the devices stay once iOS stops reporting their hardware.
+    private static let keyboardDisconnectDelay = 0.8
+    private static let keyboardConnectDelay = 0.25
+    private static let initialAbsence = 1.0
+    // Allow the runtime's 500 ms EventQueue::readerSettle to finish.
+    private static let readerDelay = 0.6
+
+    /// Grace for the mouse and keys received without a hardware report.
     public static let unplugDelay: Double = 3
 
     /// What the guest should have now.
@@ -46,7 +50,11 @@ public struct HardwareInputPolicy: Equatable, Sendable {
             guard !running, oldValue else { return }
             keyboardPlugged = false
             keyboardLastKeyAt = nil
-            keyboardGoneAt = nil
+            keyboardReported = false
+            keyboardAbsentSince = nil
+            startupUntil = nil
+            keyboardConnectAt = nil
+            keyboardReadyAt = nil
             keysHeld = false
             mousePlugged = false
             mouseUsed = false
@@ -61,8 +69,17 @@ public struct HardwareInputPolicy: Equatable, Sendable {
     private var keyboardReported = false
     private var keyboardPlugged = false
     private var keyboardLastKeyAt: Double?
-    private var keyboardGoneAt: Double?
+    private var keyboardAbsentSince: Double?
+    private var startupUntil: Double?
+    private var keyboardConnectAt: Double?
+    private var keyboardReadyAt: Double?
+
     private var keysHeld = false
+
+    public func needsKeyboardConfirmation(at now: Double) -> Bool {
+        if let keyboardConnectAt { return now >= keyboardConnectAt }
+        return false
+    }
 
     private var mouseReported = false
     private var mouseUsed = false
@@ -71,20 +88,34 @@ public struct HardwareInputPolicy: Equatable, Sendable {
 
     public init() {}
 
-    /// iOS reports a keyboard, or no longer does.
-    public mutating func keyboardReported(_ connected: Bool, at now: Double) {
+    /// A snapshot may be an aggregate that was already present before this
+    /// run. Only a new keyboard notification can start a hands-free plug.
+    public mutating func keyboardReported(_ connected: Bool, at now: Double, notification: Bool = false) {
+        guard running else { return }
+        if startupUntil == nil { startupUntil = now + Self.initialAbsence }
         if connected {
-            keyboardGoneAt = nil
-        } else if keyboardReported {
-            keyboardGoneAt = now
+            if notification, !keyboardReported, !keyboardPlugged, keyboardAbsentSince != nil,
+               let startupUntil, now >= startupUntil {
+                keyboardConnectAt = now + Self.keyboardConnectDelay
+            }
+            keyboardAbsentSince = nil
+        } else {
+            keyboardConnectAt = nil
+            if keyboardAbsentSince == nil { keyboardAbsentSince = now }
         }
         keyboardReported = connected
     }
 
-    /// A key went down. The keyboard is plugged at once.
+    public mutating func keyboardRegistered(_ on: Bool, at now: Double) {
+        keyboardReadyAt = on && keyboardPlugged ? now + Self.readerDelay : nil
+    }
+
+    /// The first key plugs the keyboard before the runtime queues that key.
     public mutating func keyDown(at now: Double) {
+        guard running else { return }
         keyboardLastKeyAt = now
-        if running { keyboardPlugged = true }
+        keyboardConnectAt = nil
+        keyboardPlugged = true
     }
 
     /// Whether any key is held down. A held key keeps the keyboard.
@@ -116,17 +147,30 @@ public struct HardwareInputPolicy: Equatable, Sendable {
         guard running else { return plan }
         var changes: [Double] = []
 
-        if keyboardReported {
-            keyboardPlugged = true
-        } else if keyboardPlugged {
-            let last = max(keyboardGoneAt ?? -.infinity, keyboardLastKeyAt ?? -.infinity)
-            let due = last == -.infinity ? now : last + Self.unplugDelay
-            if keysHeld {
-                // Its release asks again.
-            } else if now >= due {
+        if let connectAt = keyboardConnectAt {
+            if now >= connectAt {
+                keyboardPlugged = true
+                keyboardConnectAt = nil
+            } else {
+                changes.append(connectAt)
+            }
+        }
+        if keyboardPlugged, !keyboardReported, !keysHeld {
+            let absent = keyboardAbsentSince ?? -.infinity
+            var due = absent + Self.keyboardDisconnectDelay
+            if let key = keyboardLastKeyAt {
+                // A keyboard with no presence report has only its keys for
+                // liveness. Also bound the wait for a missing registration.
+                if key >= absent || keyboardReadyAt == nil {
+                    due = max(due, key + Self.unplugDelay)
+                } else if let ready = keyboardReadyAt {
+                    due = max(due, ready)
+                }
+            }
+            if now >= due {
                 keyboardPlugged = false
-                keyboardGoneAt = nil
                 keyboardLastKeyAt = nil
+                keyboardReadyAt = nil
             } else {
                 changes.append(due)
             }

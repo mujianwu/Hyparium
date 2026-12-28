@@ -63,6 +63,12 @@ unchanged.
   contact at a very low raw pressure, which is a hover at distance 0 to it, and
   takes a hover that stops moving for a short time as the tool leaving.
 
+For a fixed landscape scanout on a portrait panel, the caller supplies the
+displayed orientation with each absolute pointer report. The pointer uses
+one scale for both axes in Android. The host fits the short axis in the
+rotated viewport and maps back to the natural panel before sending the
+report. Relative motion and wheels are independent of this mapping.
+
 ## Connected state
 
 The hardware keyboard, mouse and pointer exist from boot, in an Android guest
