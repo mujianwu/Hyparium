@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mujianwu <lrh15563910083@163.com>
+Date: Tue, 29 Dec 2026 11:03:47 +0800
+Subject: [PATCH] mm/readahead: omit the readahead marker at end of file
+
+Backport Linux de97ae6222c1326db5475467879887d0dd2c62a6 by Frederick
+Mayle. Keep the existing invalidate lock and file size limit. Do not
+limit the window to VMA boundaries.
+---
+ mm/readahead.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/mm/readahead.c b/mm/readahead.c
+index 3a4b5d58eeb6fe266fbfc4dd1c6033e016915ead..c00012ae80f7bb0bc7b684c097bc88d8dbcf96c4 100644
+--- a/mm/readahead.c
++++ b/mm/readahead.c
+@@ -326,8 +326,11 @@ static void do_page_cache_ra(struct readahead_control *ractl,
+ 	if (index > end_index)
+ 		return;
+ 	/* Don't read past the page containing the last byte of the file */
+-	if (nr_to_read > end_index - index)
++	if (nr_to_read > end_index - index) {
+ 		nr_to_read = end_index - index + 1;
++		/* We've reached the end, so don't set a readahead marker. */
++		lookahead_size = 0;
++	}
+ 
+ 	page_cache_ra_unbounded(ractl, nr_to_read, lookahead_size);
+ }
+@@ -469,7 +472,7 @@ void page_cache_ra_order(struct readahead_control *ractl,
+ 	pgoff_t index = start;
+ 	unsigned int min_order = mapping_min_folio_order(mapping);
+ 	pgoff_t limit = (i_size_read(mapping->host) - 1) >> PAGE_SHIFT;
+-	pgoff_t mark = index + ra->size - ra->async_size;
++	pgoff_t mark;
+ 	unsigned int nofs;
+ 	int err = 0;
+ 	gfp_t gfp = readahead_gfp_mask(mapping);
+@@ -481,7 +484,13 @@ void page_cache_ra_order(struct readahead_control *ractl,
+ 		goto fallback;
+ 	}
+ 
+-	limit = min(limit, index + ra->size - 1);
++	if (limit > index + ra->size - 1) {
++		limit = index + ra->size - 1;
++		mark = index + ra->size - ra->async_size;
++	} else {
++		/* We've reached the end, so don't set a readahead marker. */
++		mark = ULONG_MAX;
++	}
+ 
+ 	new_order = min(mapping_max_folio_order(mapping), new_order);
+ 	new_order = min_t(unsigned int, new_order, ilog2(ra->size));

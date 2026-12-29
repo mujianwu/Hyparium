@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mujianwu <lrh15563910083@163.com>
+Date: Tue, 29 Dec 2026 11:03:46 +0800
+Subject: [PATCH] um: skip the empty first chunk for page-aligned user copies
+
+Bound the first copy by the bytes left in the page, including the
+whole page at offset zero. Avoid a redundant pin and alias check
+before the first real access. Keep the zero-length call unchanged.
+---
+ arch/um/kernel/skas/uaccess.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/um/kernel/skas/uaccess.c b/arch/um/kernel/skas/uaccess.c
+index 079f9ab9340beecd40d34c50b88c0fd4059ebcd0..ca2efd0e36297bc473880380071c8032410dcf41 100644
+--- a/arch/um/kernel/skas/uaccess.c
++++ b/arch/um/kernel/skas/uaccess.c
+@@ -377,7 +377,7 @@ static long buffer_op(unsigned long addr, int len, int is_write,
+ 	/* The native access ignores the top byte, as TBI0 does; access_ok()
+ 	 * already decided whether this task may pass a tag. */
+ 	addr = untagged_addr(addr);
+-	size = min(PAGE_ALIGN(addr) - addr, (unsigned long) len);
++	size = min(PAGE_SIZE - offset_in_page(addr), (unsigned long) len);
+ 	remain = len;
+ 
+ 	n = do_op_one_page(addr, size, is_write, op, arg);
