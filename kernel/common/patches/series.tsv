@@ -142,3 +142,4 @@ patch	UPSTREAM-zram-do-not-release-zstd-global-params-from-error-paths.patch
 patch	FROMLIST-zram-zstd-do-not-allocate-empty-C-D-dictionaries.patch
 patch	um-skip-the-empty-first-chunk-for-page-aligned-user-copies.patch
 patch	mm-readahead-omit-the-readahead-marker-at-end-of-file.patch
+patch	fs-separate-the-fd_install-resize-slow-path.patch
