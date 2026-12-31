@@ -42,6 +42,16 @@ final class AndariumHostingController<Content: View>: GuestHostingController<Con
     /// the scene and the model.
     var inputsSource: (@MainActor () -> SceneUpdateInputs?)?
     private var phaseWatcher: PhaseWatcher?
+    private weak var turnTouches: OwnTouchRecognizer?
+
+    // Only the rotating controls over a live guest need to hold their orientation.
+    private func updateTurnTouches() {
+        guard let turnTouches else { return }
+        let enabled = model.phase.showsGuestDisplay && !model.sessionSettingsOpen
+        guard turnTouches.isEnabled != enabled else { return }
+        turnTouches.isEnabled = enabled
+        if !enabled { model.ownTouchesLost() }
+    }
     let foldReader = FoldSceneReader()
     /// What the window says of its edges, for the whole-screen layout.
     let screenReader = ScreenSceneReader()
@@ -83,10 +93,12 @@ final class AndariumHostingController<Content: View>: GuestHostingController<Con
         screenReader.probeDidLayout = { [weak self] in self?.updateFold() }
         screenReader.attach(to: view)
         // The views over Android's picture keep their turn while a finger is on one of them.
-        view.addGestureRecognizer(
-            OwnTouchRecognizer(
-                began: { [model] in model.ownTouchBegan() }, ended: { [model] in model.ownTouchEnded() },
-                lost: { [model] in model.ownTouchesLost() }))
+        let observer = OwnTouchRecognizer(
+            began: { [model] in model.ownTouchBegan() }, ended: { [model] in model.ownTouchEnded() },
+            lost: { [model] in model.ownTouchesLost() })
+        turnTouches = observer
+        updateTurnTouches()
+        view.addGestureRecognizer(observer)
     }
 
     /// Reads the folding display again and hands it to the model, which the
@@ -127,6 +139,7 @@ final class AndariumHostingController<Content: View>: GuestHostingController<Con
     }
 
     private func phaseDidChange() {
+        updateTurnTouches()
         updateGuestBacking()
         sceneGeometryDidChange()
     }
@@ -199,6 +212,7 @@ private final class PhaseWatcher {
     private func observe() {
         withObservationTracking {
             _ = model.phase
+            _ = model.sessionSettingsOpen
         } onChange: { [weak self] in
             Task { @MainActor [weak self] in
                 self?.observe()
