@@ -1989,6 +1989,14 @@ class PackageOptionTests(unittest.TestCase):
             stdin=subprocess.DEVNULL,
         )
 
+    def test_signed_image_requires_clean_unmodified_device_runtime(self):
+        for flags in (["--sdk", "simulator"], ["--android-automation"], ["--ignore-uncommitted"],
+                      ["--jit-measurement"], ["--configure-arg", "-DUML_AOT_MODE=ON"]):
+            with self.subTest(flags=flags):
+                result = self.package("--runtimes", "android", "--signed-image", *flags)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("--signed-image requires", result.stderr)
+
     def test_an_unknown_runtime_set_is_refused(self):
         result = self.package("--runtimes", "linux")
         self.assertNotEqual(result.returncode, 0)

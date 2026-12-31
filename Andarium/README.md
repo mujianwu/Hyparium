@@ -421,6 +421,10 @@ controls are gated on runtime `Capabilities`.
   `Library/Guest/` for the ordinary one (kept free of spaces for UBD kernel
   arguments, `DiskPath`). The runtime creates and only grows `data.img`;
   pending resizes apply at the next start (`Lifecycle.start`).
+  Home, startup and resize show the stopped userdata filesystem's used
+  bytes against the configured capacity. An unreadable or unclean filesystem
+  leaves use unknown. The erase row shows the same filesystem usage. The
+  snapshot space page lists host disk image allocation separately.
   `InstanceRules.decide` enforces the
   [guest instance contract](../android/lineage-24/README.md#guest-instance-storage),
   cloning `data.img` across updates until the updated Android boots. Erasing a
@@ -1095,3 +1099,20 @@ Container `Documents` belongs to the harness (Andarium never deletes foreign
 files); `Library/Guest/` and the virtual machines in `Library/Guests/` belong
 to Andarium. Local network permission prompts require user interaction
 (`run_ios_device_android.py --wait-active`).
+
+## Signed device images
+
+Release and AltStore builds ignore harness launch overrides. Debug keeps the
+test guest selection and input probes. The standard project continues to use
+the locally selected system and the standard runtime checks.
+
+A companion release can supply a SignedImagePolicy.swift extension of
+SignedImage with pinned publisher, descriptor name, revision, format and
+file list. Set SIGNED_IMAGE_CONDITION to ANDARIUM_SIGNED_IMAGE and include
+one matching descriptor and signature in Config. Stage just those files and
+their payloads. Run package-ios-frameworks.sh with --runtimes android
+--sdk device --signed-image and the pinned kernel in .build/signed-kernel.
+Run scripts/check-signed-image.py on the app in the archive phase. The host
+authenticates metadata on launch and streams the disk before guest startup.
+A verified port can hold the Android power key without changing how its
+display is mounted or how its existing data disk is identified.

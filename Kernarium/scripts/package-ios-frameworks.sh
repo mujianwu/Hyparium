@@ -103,6 +103,7 @@ fail() {
 AUTOMATION=0
 ANDROID_AUTOMATION=0
 JIT_MEASUREMENT=0
+SIGNED_IMAGE=0
 IGNORE_UNCOMMITTED=0
 RUNTIMES=all
 SDKS=
@@ -122,7 +123,7 @@ find_tool() {
 	fail "required packaging tool is unavailable: $*"
 }
 
-USAGE="usage: package-ios-frameworks.sh [--sdk device|simulator]... [--automation] [--android-automation] [--jit-measurement] [--runtimes all|android|x86_64] [--ignore-uncommitted] [--configure-arg -DNAME=VALUE]..."
+USAGE="usage: package-ios-frameworks.sh [--sdk device|simulator]... [--automation] [--android-automation] [--jit-measurement] [--signed-image] [--runtimes all|android|x86_64] [--ignore-uncommitted] [--configure-arg -DNAME=VALUE]..."
 pending=
 for argument in "$@"; do
 	case "$pending" in
@@ -166,6 +167,7 @@ for argument in "$@"; do
 	--automation) AUTOMATION=1 ;;
 	--android-automation) ANDROID_AUTOMATION=1 ;;
 	--jit-measurement) JIT_MEASUREMENT=1 ;;
+	--signed-image) SIGNED_IMAGE=1 ;;
 	--ignore-uncommitted) IGNORE_UNCOMMITTED=1 ;;
 	*) fail "$USAGE" ;;
 	esac
@@ -191,6 +193,14 @@ has_sdk() {
 	esac
 	return 1
 }
+# The signed device product has one fixed kernel and no translated libraries.
+# Do not allow experimental settings or simulator slices in that product.
+if [ "$SIGNED_IMAGE" -eq 1 ]; then
+	[ "$RUNTIMES" = android ] && has_sdk device && ! has_sdk simulator &&
+		[ "$AUTOMATION:$ANDROID_AUTOMATION:$JIT_MEASUREMENT:$IGNORE_UNCOMMITTED" = 0:0:0:0 ] &&
+		[ -z "$CONFIGURE_ARGS" ] ||
+		fail "--signed-image requires the Android device release without overrides"
+fi
 # The script of the clone runs inside the run folder that package-from-commit.py
 # made; anywhere else, a device package starts it.
 INNER=0
@@ -214,6 +224,7 @@ fi
 # This run's own arguments, as the record in each framework gives them for the
 # command that packages again.
 PACKAGE_ARGUMENTS="--runtimes $RUNTIMES"
+[ "$SIGNED_IMAGE" -eq 0 ] || PACKAGE_ARGUMENTS="$PACKAGE_ARGUMENTS --signed-image"
 for sdk in $SDKS; do
 	PACKAGE_ARGUMENTS="$PACKAGE_ARGUMENTS --sdk $sdk"
 done
@@ -426,7 +437,11 @@ configure_device() {
 	# a configuration that cannot take the accepted artifact then fails.
 	case "$configured_preset" in
 	*android*)
-		if LC_ALL=C grep -q "^LINEAGE24_ACCEPTED_AOT_ARCHIVES='yes'" \
+		if [ "$SIGNED_IMAGE" -eq 1 ]; then
+			signed_kernel=$("$PYTHON" -B "$ROOT_DIR/Andarium/scripts/check-signed-image.py" \
+				--kernel "$LIVE_ROOT/.build/signed-kernel") || fail "invalid signed image kernel"
+			set -- "$@" "-DUML_ANDROID17_KERNEL_ARTIFACT_DIR=$signed_kernel" -DUML_AOT_MODE=OFF
+		elif LC_ALL=C grep -q "^LINEAGE24_ACCEPTED_AOT_ARCHIVES='yes'" \
 			"$ROOT_DIR/android/lineage-24/metadata/accepted-aot.env" 2>/dev/null; then
 			set -- "$@" -DUML_AOT_MODE=ON
 		fi
