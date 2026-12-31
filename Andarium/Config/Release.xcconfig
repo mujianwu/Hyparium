@@ -11,6 +11,9 @@
 
 #include "Andarium.xcconfig"
 
+PRODUCTION_CONDITION = ANDARIUM_PRODUCTION
+PRODUCTION_PLIST = ANDARIUM_PRODUCTION=1
+
 // Follow developer on X: the handle in the ignored Developer.local.xcconfig
 // and the maker's logo (Andarium.xcconfig).
 FOLLOW_X_HANDLE = $(DEVELOPER_X_HANDLE)

@@ -6,6 +6,10 @@ import Foundation
 /// How a part of a whole is written. English says "of" in all of them; the
 /// languages differ, so each readout has its own key and its own comment.
 enum MeterWords {
+    static func dataUsed(_ guest: Guest) -> String {
+        guest.dataUsedBytes.map { Formats.size(bytes: $0) } ?? "—"
+    }
+
     /// A share of a whole as a figure, the number and the sign where the language puts it (45%, Turkish %45).
     static func percent(_ value: Int, in strings: Bundle = .main) -> String {
         String(localized: "\(value)%", bundle: strings)

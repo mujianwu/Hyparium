@@ -78,6 +78,8 @@ final class StubDriver: RuntimeDriver {
     /// What the data disk holds now; a test sets it as a run would.
     var diskUsedBytes: UInt64 = 0
     func measuredUsedBytes() -> UInt64 { diskUsedBytes }
+    var dataUsedBytes: UInt64?
+    func measuredDataUsedBytes() -> UInt64? { dataUsedBytes }
     /// The values that tell this installation apart, as a run's driver knows them.
     var identifiers = GuestIdentifiers.none
     /// How many times the model read them.
@@ -774,10 +776,11 @@ final class UpdateFlowTests {
         model.finishBoot(.normal)
         // Android wrote to its data disk while the guest ran.
         driver.diskUsedBytes = 5 * Limits.bytesPerGiB + Limits.bytesPerGiB / 2
+        driver.dataUsedBytes = 2 * Limits.bytesPerGiB
         model.runEnded(RunEnd(result: 0), uptimeSeconds: 60)
         #expect(model.phase == .home)
         #expect(model.guest?.usedBytes == driver.diskUsedBytes)
-        #expect(model.guest?.freeBytes == 8 * Limits.bytesPerGiB - driver.diskUsedBytes)
+        #expect(model.guest?.dataUsedBytes == driver.dataUsedBytes)
 
         let (failed, other) = self.model(plan: .normal)
         failed.start(.normal)
@@ -785,6 +788,7 @@ final class UpdateFlowTests {
         failed.runEnded(RunEnd(result: -4), uptimeSeconds: 60)
         #expect(failed.phase == .failed)
         #expect(failed.guest?.usedBytes == 3 * Limits.bytesPerGiB)
+        #expect(failed.guest?.dataUsedBytes == nil)
     }
 
     @Test func theFirstStartLastsUntilTheRunHasCreatedTheDataDisk() {

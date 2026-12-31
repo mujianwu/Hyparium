@@ -177,6 +177,7 @@ public struct TwoDiskStorage: GuestStorage {
         guard manager.fileExists(atPath: locations.settings.path) else { return nil }
         var guest = try JSONDecoder().decode(Guest.self, from: Data(contentsOf: locations.settings))
         guest.usedBytes = measuredUsedBytes()
+        guest.dataUsedBytes = measuredDataUsedBytes()
         return guest
     }
 
@@ -243,6 +244,7 @@ public struct TwoDiskStorage: GuestStorage {
         try requireNoDecodableSettings()
         var repaired = guest.erased
         repaired.usedBytes = 0
+        repaired.dataUsedBytes = measuredDataUsedBytes()
         // The settings say what the files are, not what Set Up was asked for: the
         // disk's size (it only grows) and the backup choice the folder carries.
         // Both are read before anything is written, and a read that fails is
@@ -331,6 +333,7 @@ public struct TwoDiskStorage: GuestStorage {
         try files.apply(InstanceDecision(.create, "A new guest."), release: release)
         var created = guest.erased
         created.usedBytes = 0
+        created.dataUsedBytes = 0
         try save(created)
         // Only here: a first start makes the data disk of a guest an earlier
         // version set up by the same decision. A guest that cannot be marked

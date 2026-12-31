@@ -206,6 +206,7 @@ final class PreviewSnapshotDriver: SnapshotDriver {
             var restored = guest
             restored.capacityGiB = max(guest.capacityGiB, item.diskGiB)
             restored.usedBytes = item.kept.bytes
+            restored.dataUsedBytes = item.kept.bytes
             return .done(restored)
         }
     }

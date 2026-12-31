@@ -271,13 +271,14 @@ struct StorageTests {
         #expect(used >= 3 * 1024 * 1024 && used < 8 * 1024 * 1024)
     }
 
-    /// The figure Home shows after a run: the measure follows the disk as the
+    /// The host allocation follows the disk as the
     /// guest writes to it, with no reload of the guest.
     @Test func theMeasureFollowsTheDataDiskAsItGrows() async throws {
         let (storage, root) = try makeStorage()
         defer { try? FileManager.default.removeItem(at: root) }
         _ = try await storage.create(Guest.fresh(on: host))
         #expect(storage.measuredUsedBytes() == 0)
+        #expect(storage.measuredDataUsedBytes() == 0)
         let handle = try { () -> FileHandle in
             FileManager.default.createFile(atPath: storage.locations.data.path, contents: Data(repeating: 1, count: 1 << 20))
             return try FileHandle(forWritingTo: storage.locations.data)
@@ -285,6 +286,7 @@ struct StorageTests {
         defer { try? handle.close() }
         let first = storage.measuredUsedBytes()
         #expect(first >= 1 << 20 && first < 4 << 20)
+        #expect(storage.measuredDataUsedBytes() == nil)
         try handle.seekToEnd()
         try handle.write(contentsOf: Data(repeating: 2, count: 8 << 20))
         try handle.synchronize()

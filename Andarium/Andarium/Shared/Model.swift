@@ -3587,7 +3587,9 @@ final class AppModel {
             plan = .normal
             if firstStart {
                 sessionPreset.guestScreen = .setup
-                guest?.usedBytes = UInt64(2.1 * Double(Limits.bytesPerGiB))
+                let previewUsage = UInt64(2.1 * Double(Limits.bytesPerGiB))
+                guest?.usedBytes = previewUsage
+                guest?.dataUsedBytes = previewUsage
             }
         }
         // A request to open an Android app that started this boot opens now,
@@ -3680,7 +3682,10 @@ final class AppModel {
         lifecycle.grewFromGiB = nil
         // The run changed the data disk: what Home states of the storage is
         // what the disk holds now, not what it held when the guest loaded.
-        if let driver { lifecycle.guest?.usedBytes = driver.measuredUsedBytes() }
+        if let driver {
+            lifecycle.guest?.usedBytes = driver.measuredUsedBytes()
+            lifecycle.guest?.dataUsedBytes = driver.measuredDataUsedBytes()
+        }
         // The failure screen says of a failed start with root that it paused Root.
         let rootWasPaused = guest?.root.paused == true
         rootRunEnded(end)

@@ -22,7 +22,7 @@ struct SessionView: View {
             // screen reader takes the picture's (`AppModel.touchCovers`).
             .collectsTouchCovers(in: model.touchCoverViews)
             .statusBarHidden(true)
-            .alert("Shut down HyperOS?", isPresented: $showPowerActions) {
+            .alert("Shut down Android?", isPresented: $showPowerActions) {
                 Button("Shut down", role: .destructive) {
                     guard !powerPending, let runtime else { return }
                     powerPending = true
@@ -39,7 +39,7 @@ struct SessionView: View {
             .alert("Android could not be shut down", isPresented: $powerFailed) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Keep Andarium open and check whether HyperOS is still running.")
+                Text("Keep Andarium open and check whether Android is still running.")
             }
             .overlay {
                 if powerPending {
@@ -114,11 +114,13 @@ struct SessionView: View {
 
     private var actions: SideKeyActions {
         var keys = Self.actions(of: model)
-        if mode == .normal, LandscapePanel.active {
+        if mode == .normal, runtime?.usesHeldPowerKey == true {
             keys.startPower = StartPowerPress {
                 guard !powerPending, !showPowerActions, !powerFailed, let runtime else { return nil }
                 model.faceIDPersonAsksAgain()
-                return runtime.startPowerPress { showPowerActions = true }
+                return runtime.startPowerPress {
+                    showPowerActions = true
+                }
             }
         }
         return keys

@@ -26881,6 +26881,94 @@
         }
       }
     },
+    "Disk image allocation" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المساحة المخصصة لصورة القرص"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegter Speicher des Images"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio de la imagen de disco"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espace alloué à l’image disque"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクイメージの割り当て容量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디스크 이미지 할당 공간"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miejsce przydzielone obrazowi dysku"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espaço da imagem de disco"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Место под образ диска"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disk görüntüsüne ayrılan alan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Місце для образу диска"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dung lượng cấp cho ảnh đĩa"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁盘镜像占用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "磁碟映像檔佔用"
+          }
+        }
+      }
+    },
     "Dismiss" : {
       "comment" : "A button that closes a notice; VoiceOver reads it too.",
       "localizations" : {
@@ -35537,90 +35625,90 @@
         }
       }
     },
-    "Keep Andarium open and check whether HyperOS is still running." : {
+    "Keep Andarium open and check whether Android is still running." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يُرجى إبقاء Andarium مفتوحًا والتحقق مما إذا كان HyperOS لا يزال قيد التشغيل."
+            "value" : "يُرجى إبقاء Andarium مفتوحًا والتحقق مما إذا كان Android لا يزال قيد التشغيل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lass Andarium geöffnet und prüfe, ob HyperOS noch läuft."
+            "value" : "Lass Andarium geöffnet und prüfe, ob Android noch läuft."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantén Andarium abierto y comprueba si HyperOS sigue en marcha."
+            "value" : "Mantén Andarium abierto y comprueba si Android sigue en marcha."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gardez Andarium ouvert et vérifiez si HyperOS fonctionne encore."
+            "value" : "Gardez Andarium ouvert et vérifiez si Android fonctionne encore."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andariumを開いたまま、HyperOSがまだ動作しているか確認してください。"
+            "value" : "Andariumを開いたまま、Androidがまだ動作しているか確認してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium을 열어 둔 채 HyperOS가 아직 실행 중인지 확인하세요."
+            "value" : "Andarium을 열어 둔 채 Android가 아직 실행 중인지 확인하세요."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nie zamykaj aplikacji Andarium i sprawdź, czy HyperOS nadal działa."
+            "value" : "Nie zamykaj aplikacji Andarium i sprawdź, czy Android nadal działa."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantenha o Andarium aberto e verifique se o HyperOS ainda está em execução."
+            "value" : "Mantenha o Andarium aberto e verifique se o Android ainda está em execução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Оставьте Andarium открытым и проверьте, работает ли ещё HyperOS."
+            "value" : "Оставьте Andarium открытым и проверьте, работает ли ещё Android."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Andarium’u açık tutun ve HyperOS’un hâlâ çalışıp çalışmadığını kontrol edin."
+            "value" : "Andarium’u açık tutun ve Android’un hâlâ çalışıp çalışmadığını kontrol edin."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Залиште Andarium відкритим і перевірте, чи досі працює HyperOS."
+            "value" : "Залиште Andarium відкритим і перевірте, чи досі працює Android."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giữ Andarium mở và kiểm tra xem HyperOS có còn chạy không."
+            "value" : "Giữ Andarium mở và kiểm tra xem Android có còn chạy không."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请保持Andarium打开，检查HyperOS是否仍在运行。"
+            "value" : "请保持Andarium打开，检查Android是否仍在运行。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請保持Andarium開啟，檢查HyperOS是否仍在執行。"
+            "value" : "請保持Andarium開啟，檢查Android是否仍在執行。"
           }
         }
       }
@@ -56769,90 +56857,90 @@
         }
       }
     },
-    "Shut down HyperOS?" : {
+    "Shut down Android?" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هل تريد إيقاف تشغيل HyperOS؟"
+            "value" : "هل تريد إيقاف تشغيل Android؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HyperOS herunterfahren?"
+            "value" : "Android herunterfahren?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Apagar HyperOS?"
+            "value" : "¿Apagar Android?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éteindre HyperOS ?"
+            "value" : "Éteindre Android ?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HyperOSをシャットダウンしますか？"
+            "value" : "Androidをシャットダウンしますか？"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HyperOS를 종료하시겠습니까?"
+            "value" : "Android를 종료하시겠습니까?"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wyłączyć HyperOS?"
+            "value" : "Wyłączyć Android?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desligar o HyperOS?"
+            "value" : "Desligar o Android?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выключить HyperOS?"
+            "value" : "Выключить Android?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "HyperOS kapatılsın mı?"
+            "value" : "Android kapatılsın mı?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вимкнути HyperOS?"
+            "value" : "Вимкнути Android?"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tắt HyperOS?"
+            "value" : "Tắt Android?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关闭HyperOS？"
+            "value" : "关闭Android？"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關閉HyperOS？"
+            "value" : "關閉Android？"
           }
         }
       }
@@ -58919,6 +59007,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@（共%2$@）"
+          }
+        }
+      }
+    },
+    "Source code" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "الشفرة المصدرية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quellcode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código fuente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code source"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソースコード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소스 코드"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kod źródłowy"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Código-fonte"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходный код"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaynak kodu"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вихідний код"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mã nguồn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "源代码"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "原始碼"
           }
         }
       }
@@ -77664,6 +77840,94 @@
         }
       }
     },
+    "Used inside virtual machine" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "المستخدم داخل الجهاز الافتراضي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der virtuellen Maschine belegt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En uso en la máquina virtual"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisé dans la machine virtuelle"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仮想マシン内の使用量"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가상 머신 내 사용 공간"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Używane w maszynie wirtualnej"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em uso na máquina virtual"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Занято в виртуальной машине"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sanal makinede kullanılan alan"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Використано у віртуальній машині"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã dùng trong máy ảo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "虚拟机内已用"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "虛擬機器內已使用"
+          }
+        }
+      }
+    },
     "Version %@" : {
       "localizations" : {
         "ar" : {
@@ -77837,94 +78101,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "虛擬機器"
-          }
-        }
-      }
-    },
-    "Virtual machine data" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "بيانات الجهاز الافتراضي"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daten der virtuellen Maschine"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Datos de la máquina virtual"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Données de la machine virtuelle"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仮想マシンのデータ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "가상 머신 데이터"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dane maszyny wirtualnej"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dados da máquina virtual"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Данные виртуальной машины"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sanal makinenin verileri"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Дані віртуальної машини"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dữ liệu máy ảo"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "虚拟机数据"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "虛擬機器資料"
           }
         }
       }

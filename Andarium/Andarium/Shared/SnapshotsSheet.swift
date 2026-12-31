@@ -388,7 +388,7 @@ struct SnapshotDetail: View {
                     LabeledContent("Frees if deleted") {
                         figure(store.frees(item))
                     }
-                    LabeledContent("Virtual machine data") {
+                    LabeledContent("Disk image allocation") {
                         figure(store.kept(item))
                     }
                 }
@@ -489,7 +489,8 @@ struct SnapshotSpacePage: View {
                     }
                 }
                 if let guest = model.guest {
-                    LabeledContent("Virtual machine data", value: Formats.size(bytes: guest.usedBytes))
+                    LabeledContent("Used inside virtual machine", value: MeterWords.dataUsed(guest))
+                    LabeledContent("Disk image allocation", value: Formats.size(bytes: guest.usedBytes))
                 }
                 if let copy = store.updateCopy {
                     LabeledContent("Unfinished update", value: SnapshotWords.size(copy))

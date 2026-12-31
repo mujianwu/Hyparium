@@ -177,10 +177,10 @@ final class LiveMediaEffects: MediaBackgroundEffects {
     nonisolated static var launchCushionMilliseconds: Int { 0 }
     #else
     nonisolated static var launchRaisesQoS: Bool {
-        BackgroundQoSLaunch.raises(in: ProcessInfo.processInfo.environment)
+        BackgroundQoSLaunch.raises(in: HostLaunch.environment)
     }
     nonisolated static var launchCushionMilliseconds: Int {
-        AudioCushionLaunch.milliseconds(in: ProcessInfo.processInfo.environment)
+        AudioCushionLaunch.milliseconds(in: HostLaunch.environment)
     }
     #endif
 

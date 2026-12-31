@@ -62,13 +62,13 @@ struct FormatsTests {
         #expect(Formats.size(bytes: growing.effectiveCapacityBytes) == "24 GiB")
     }
 
-    @Test func theGuestsFreeSpaceIsWhatIsLeftOfItsCapacity() {
-        let guest = Guest(cores: 2, memoryMiB: 1536, capacityGiB: 8, usedBytes: bytes(gib: 5.4))
-        #expect(Formats.size(bytes: guest.freeBytes) == "2.6 GiB")
-        var full = guest
-        full.usedBytes = 9 * Limits.bytesPerGiB
-        #expect(full.freeBytes == 0)
-        #expect(Formats.size(bytes: full.freeBytes) == "0 B")
+    @Test func storageMeterUsesGuestDataEvenWhenTheHostAllocatedTheWholeImage() {
+        var guest = Guest(cores: 2, memoryMiB: 1536, capacityGiB: 8, usedBytes: bytes(gib: 8))
+        guest.dataUsedBytes = bytes(gib: 2.5)
+        #expect(guest.dataUsedGiB == 2.5)
+        #expect(guest.usedBytes == bytes(gib: 8))
+        guest.dataUsedBytes = nil
+        #expect(guest.dataUsedGiB == nil)
     }
 
     /// Home states these two figures.

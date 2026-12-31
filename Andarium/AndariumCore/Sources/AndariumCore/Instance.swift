@@ -65,6 +65,12 @@ public struct ReleaseIdentity: Equatable, Sendable {
     /// Keep the boot mode fixed and rotate the window and input together.
     public private(set) var usesFixedLandscapePanel = false
 
+    /// A signed port keeps its proof disk identity even when it supports a
+    /// normal Android power menu. Never infer this from a product name.
+    public func usesHeldPowerKey(verifiedPort: Bool) -> Bool {
+        !isUnsignedProof || usesFixedLandscapePanel || verifiedPort
+    }
+
     public init(
         releaseID: String, buildFingerprint: String, buildNumber: Int, securityPatch: String,
         systemDiskSHA256: String, dataLayout: Int, minimumGiB: Int, defaultGiB: Int, maximumGiB: Int,

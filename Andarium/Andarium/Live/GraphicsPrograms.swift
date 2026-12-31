@@ -24,7 +24,7 @@ nonisolated enum GraphicsPrograms {
     /// loads the runtime and reads the recording off the calling thread.
     static func prepareAtLaunch(
         systemFolder: URL? = Bundle.main.resourceURL?.appendingPathComponent(SystemFolder.name),
-        environment: [String: String] = ProcessInfo.processInfo.environment
+        environment: [String: String] = HostLaunch.environment
     ) {
         guard prepares(in: environment), let systemFolder else { return }
         Task.detached(priority: .utility) {

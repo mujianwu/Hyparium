@@ -474,7 +474,7 @@ final class LiveRuntime: RuntimeDriver {
         sessionRecord: URL? = nil, cameraDirectory: URL? = nil,
         freeSpace: @escaping @Sendable () -> UInt64 = { AppEntry.freeStorageBytes() },
         keyboardMouse: KeyboardMouse? = nil, thermalOpener: (any GuestStreamOpener)? = nil,
-        environment: [String: String] = ProcessInfo.processInfo.environment, runClock: GuestRunClock = GuestRunClock()
+        environment: [String: String] = HostLaunch.environment, runClock: GuestRunClock = GuestRunClock()
     ) {
         clock = runClock
         #if !NO_JIT
@@ -694,6 +694,10 @@ final class LiveRuntime: RuntimeDriver {
         storage.firstBootPending()
     }
 
+    func measuredDataUsedBytes() -> UInt64? {
+        storage.measuredDataUsedBytes()
+    }
+
     func measuredUsedBytes() -> UInt64 {
         storage.measuredUsedBytes()
     }
@@ -898,6 +902,13 @@ final class LiveRuntime: RuntimeDriver {
             try await prepareFilesOverride(guest)
             return
         }
+        #endif
+        #if ANDARIUM_SIGNED_IMAGE
+        let folder = storage.releaseDirectory
+        try await Task.detached(priority: .userInitiated) {
+            try SignedImage.verify(folder, includingDisk: true)
+        }.value
+        try Task.checkCancellation()
         #endif
         await settleSnapshotOperation()
         do {
@@ -1346,7 +1357,7 @@ final class LiveRuntime: RuntimeDriver {
                                 // once its memory is prepared, the gadgets otherwise.
                                 request.use_jit = extras.engine.statement
                                 #if DEBUG
-                                if ProcessInfo.processInfo.environment["ANDARIUM_LOCAL_CHECK"] == "1" {
+                                if HostLaunch.environment["ANDARIUM_LOCAL_CHECK"] == "1" {
                                     print(
                                         "LocalBoot engine=\(request.use_jit) aotDisabled=\(request.android_aot_disabled)"
                                             + " cpu=\(processorCount) memory=\(memoryMiB)")
@@ -1927,7 +1938,7 @@ final class LiveRuntime: RuntimeDriver {
             // A restart of Android's framework completes again in the same boot.
             if !reachedBootCompleted { bootCompletedAt = clock.now }
             #if DEBUG
-            if !reachedBootCompleted && ProcessInfo.processInfo.environment["ANDARIUM_LOCAL_CHECK"] == "1" {
+            if !reachedBootCompleted && HostLaunch.environment["ANDARIUM_LOCAL_CHECK"] == "1" {
                 checkGuestBoot()
             }
             #endif
@@ -2195,9 +2206,16 @@ final class LiveRuntime: RuntimeDriver {
     // MARK: Keys
 
     private let sidePower = GuestPowerPress()
+    var usesHeldPowerKey: Bool {
+        #if ANDARIUM_SIGNED_IMAGE
+        storage.release.usesHeldPowerKey(verifiedPort: true)
+        #else
+        storage.release.usesHeldPowerKey(verifiedPort: false)
+        #endif
+    }
 
     func startPowerPress(confirm: @escaping @MainActor () -> Void) -> EndPowerPress? {
-        guard LandscapePanel.active, runActive, normalRun, active, pause.guestIsAwake,
+        guard usesHeldPowerKey, runActive, normalRun, active, pause.guestIsAwake,
               !androidIsGoingDown, !holdsGuestStill else { return nil }
         let mark = runMark
         return sidePower.begin(send: { down in
@@ -2218,7 +2236,7 @@ final class LiveRuntime: RuntimeDriver {
     /// Holds the key down for `seconds`, as Power is for Android's power menu.
     func hold(_ key: GuestKey, seconds: Double = LiveRuntime.powerMenuHold) {
         guard !holdsGuestStill else { return }
-        if key == .power && LandscapePanel.active && normalRun {
+        if key == .power && usesHeldPowerKey && normalRun {
             // VoiceOver's discrete long-press action shares the same key owner.
             guard let end = startPowerPress(confirm: {}) else { return }
             Task {
@@ -2396,6 +2414,7 @@ final class LiveRuntime: RuntimeDriver {
         keyboardMouse.setPointerAsTouch(on)
     }
 
+    #if !ANDARIUM_PRODUCTION
     /// A UI test's launch (`InputProbeLaunch`) has no guest: the session is
     /// treated as one whose run has started, so the guest's keyboard and mouse
     /// can be exercised. Nothing else of a run (rotation, sensors, haptics)
@@ -2416,6 +2435,8 @@ final class LiveRuntime: RuntimeDriver {
         updateThermal()
         thermalMonitor.start()
     }
+
+    #endif
 
     func pointerLockDidChange(_ locked: Bool) {
         keyboardMouse.pointerLockChanged(locked)
@@ -3063,17 +3084,17 @@ final class LiveRuntime: RuntimeDriver {
         try await requestAndroidPowerOff(androidWasUp: androidWasUp)
     }
 
-    // A confirmed action in the HyperOS session. Never force-stop
+    // A confirmed action in the Android session. Never force-stop
     // the emulator or open a network listener when the guest does not answer.
     func powerOffFromSideKey() async throws {
-        guard LandscapePanel.active, runActive, normalRun, reachedBootCompleted, active,
+        guard usesHeldPowerKey, runActive, normalRun, reachedBootCompleted, active,
               !androidIsGoingDown, !holdsGuestStill, pause.guestIsAwake else {
             throw AdbFailure(message: String(localized: "Android could not be shut down"))
         }
         shuttingDown = true
         updateSpaceWatch()
         updateGuestRotation()
-        print("HyperOS power off requested")
+        sidePower.cancel()
         try await requestAndroidPowerOff(androidWasUp: true)
     }
 

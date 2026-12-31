@@ -170,6 +170,7 @@ protocol RuntimeDriver: AnyObject, OldAppsSource, AndroidAppsSource, JitDriver {
     /// What the guest's data disk occupies now, measured from its file; the
     /// guest changes it while it runs.
     func measuredUsedBytes() -> UInt64
+    func measuredDataUsedBytes() -> UInt64?
     /// A run is wanted. The runtime starts once the guest's display has its
     /// size, after the disk is ready.
     func begin(guest: Guest, mode: StartMode, kind: BootKind)
@@ -384,6 +385,8 @@ protocol RuntimeDriver: AnyObject, OldAppsSource, AndroidAppsSource, JitDriver {
 }
 
 extension RuntimeDriver {
+    func measuredDataUsedBytes() -> UInt64? { nil }
+
     /// A driver with no files has no consent to withdraw and nothing to read back.
     func withdrawFaceIDConsent() async throws {}
     func readGuestBack() throws -> Guest? { nil }

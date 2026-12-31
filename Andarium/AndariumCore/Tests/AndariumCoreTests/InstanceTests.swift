@@ -833,6 +833,15 @@ struct UnsignedProofInstanceTests {
         #expect(try Data(contentsOf: files.data) == Data("proof data".utf8))
     }
 
+    @Test func heldPowerDoesNotChangePanelOrDiskPolicy() {
+        let proof = release(proof: true)
+        #expect(!proof.usesHeldPowerKey(verifiedPort: false))
+        #expect(proof.usesHeldPowerKey(verifiedPort: true))
+        #expect(!proof.usesFixedLandscapePanel)
+        #expect(proof.isUnsignedProof)
+        #expect(release().usesHeldPowerKey(verifiedPort: false))
+    }
+
     @Test func fixedPanelRequiresMatchingProofAndLayout() throws {
         let sha = String(repeating: "a", count: 64)
         let id = "unsigned-proof-hyperos-piano-" + sha.prefix(12)

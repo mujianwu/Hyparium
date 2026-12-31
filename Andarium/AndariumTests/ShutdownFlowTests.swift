@@ -65,6 +65,7 @@ struct ShutdownFlowTests {
         // The guest has not started: no data disk, so nothing is in use.
         #expect(model.plan == .firstStart)
         #expect(model.guest?.usedBytes == 0)
+        #expect(model.guest?.dataUsedBytes == 0)
 
         let identity = try entry.adbKeyStore.loadOrCreate()
         let operations = AdbGuestOperations(identity: identity, clock: GuestRunClock(), device: "device", run: GuestRunMark.random())
@@ -112,14 +113,14 @@ struct ShutdownFlowTests {
                 #expect(model.runEnd.poweredOff)
                 #expect(model.plan == .normal)
                 if boot == 1 {
-                    // The first run created the data disk and Android wrote to
-                    // it: Home states what the disk holds now, not what it
-                    // held when the guest loaded.
+                    // Erase shows the host allocation. Home shows Android's filesystem use.
                     let disk = directory.appendingPathComponent(InstanceFiles.dataDisk)
                     let held = try URL(fileURLWithPath: disk.path).resourceValues(forKeys: [.fileAllocatedSizeKey])
                     let onDisk = UInt64(held.fileAllocatedSize ?? 0)
-                    #expect(onDisk > 0 && model.guest?.usedBytes == onDisk, "Home states \(String(describing: model.guest?.usedBytes)) of \(onDisk)")
-                    print("ANDROID_SHUTDOWN: after the first run Home states \(model.guest?.usedBytes ?? 0) bytes of the data disk")
+                    #expect(onDisk > 0 && model.guest?.usedBytes == onDisk)
+                    let dataUsed = try #require(model.guest?.dataUsedBytes)
+                    #expect(dataUsed > 0)
+                    print("ANDROID_SHUTDOWN: after the first run Home states \(dataUsed) bytes of the data disk")
                 }
                 if memorySnapshots {
                     try memorySnapshot("home-\(boot)-immediate")

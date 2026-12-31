@@ -879,7 +879,7 @@ struct EraseCard: View {
                     .foregroundStyle(.red)
                 Spacer()
                 if let guest = model.guest {
-                    Text(Formats.size(bytes: guest.usedBytes))
+                    Text(MeterWords.dataUsed(guest))
                         .foregroundStyle(.secondary)
                 }
             }

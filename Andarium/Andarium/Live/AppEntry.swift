@@ -59,7 +59,11 @@ struct AppEntry {
         environment: [String: String], defaults: UserDefaults, store: VirtualMachineStore?,
         processorCount: Int
     ) -> Resolution {
+        #if ANDARIUM_PRODUCTION
+        var overrides = LaunchOverrides(processorCount: processorCount) { _ in nil }
+        #else
         var overrides = LaunchOverrides(environment: environment, processorCount: processorCount)
+        #endif
         // The Screen area this run starts with, as the preview's `-screenArea` states it; the stored choice stays.
         if overrides.screenArea == nil {
             overrides.screenArea = defaults.string(forKey: "screenArea").flatMap { ScreenArea(rawValue: $0) }
@@ -84,8 +88,12 @@ struct AppEntry {
     private static func processResolution() -> Resolution {
         if let resolved = resolvedForProcess { return resolved }
         let info = ProcessInfo.processInfo
+        #if ANDARIUM_PRODUCTION
+        let environment: [String: String] = [:]
+        #else
         var environment = info.environment
-        #if DEBUG
+        #endif
+        #if DEBUG && !ANDARIUM_PRODUCTION
         let key = LaunchOverrides.environmentName(.instance)
         if environment[key] == nil,
             let name = Bundle.main.object(forInfoDictionaryKey: "AndariumDebugGuestInstance") as? String,
@@ -214,16 +222,18 @@ struct AppEntry {
     }
 
     func configureTips() {
+        #if !ANDARIUM_PRODUCTION
         // The input probe's UI tests tap the side keys and Settings; a tip's
         // popover over them is no part of what they check, but for the one
         // that checks the first tap on the keys with the tip up.
-        let environment = ProcessInfo.processInfo.environment
+        let environment = HostLaunch.environment
         if InputProbeLaunch.showsTip(in: environment) {
             try? Tips.resetDatastore()
             Tips.showTipsForTesting([SideKeysTip.self])
         } else if InputProbeLaunch.requested(in: environment) {
             Tips.hideAllTipsForTesting()
         }
+        #endif
         try? Tips.configure([.displayFrequency(.immediate)])
     }
 
@@ -238,7 +248,7 @@ struct AppEntry {
     /// `systemFolder` is the system the application carries (its bundle's) unless a test states another.
     func makeModel(
         freeSpace: @escaping @Sendable () -> UInt64 = { AppEntry.freeStorageBytes() },
-        environment: [String: String] = ProcessInfo.processInfo.environment,
+        environment: [String: String] = HostLaunch.environment,
         packagedKernel: String? = AppEntry.packagedKernel,
         systemFolder: URL? = Bundle.main.resourceURL?.appendingPathComponent(SystemFolder.name)
     ) -> AppModel {
@@ -246,6 +256,7 @@ struct AppEntry {
         let bundle = Bundle.main
         let version = Self.appVersion(bundle)
         let host = Self.hostDevice()
+        #if !ANDARIUM_PRODUCTION
         // A UI test of the hardware keyboard and mouse opens the session with
         // no guest behind it.
         if InputProbeLaunch.requested(in: environment) {
@@ -253,6 +264,7 @@ struct AppEntry {
                 host: host, version: version, environment: environment, screenArea: launch.screenArea)
         }
 
+        #endif
         var problem: String?
         var system = SystemInfo(
             version: "", release: "unknown", securityPatch: nil,
@@ -261,6 +273,9 @@ struct AppEntry {
         var carried: SystemFolder.Release?
         if let systemFolder {
             do {
+                #if ANDARIUM_SIGNED_IMAGE
+                try SignedImage.verify(systemFolder, includingDisk: false)
+                #endif
                 let manifest = try Data(contentsOf: systemFolder.appendingPathComponent(SystemFolder.manifest))
                 system = try SystemInfo(manifest: manifest, appVersion: version, packagedKernel: packagedKernel)
                 carried = try SystemFolder.release(in: systemFolder)
@@ -555,6 +570,7 @@ struct AppEntry {
         )
     }
 
+    #if !ANDARIUM_PRODUCTION
     /// The model of a UI test's launch of the hardware keyboard and mouse
     /// (`InputProbeLaunch`): a guest that exists only in memory and a session
     /// that is open as if its run had booted, so the display takes the keys
@@ -653,10 +669,12 @@ struct AppEntry {
         return model
     }
 
+    #endif
     /// An automation launch creates the guest if there is none, erases it
     /// when asked, and starts it; a normal launch stops at Home.
     @MainActor
     func applyDeferred(to model: AppModel) async {
+        #if !ANDARIUM_PRODUCTION
         let launch = overrides
         guard launch.start != nil || launch.erase else { return }
         if model.guest == nil {
@@ -677,6 +695,7 @@ struct AppEntry {
             // Before the scene's first layout nothing says what shape Android is told at its boot.
             await model.startAfterSceneReading(mode)
         }
+        #endif
     }
 
     /// A new guest as the launch asks for it, within the carried system's data

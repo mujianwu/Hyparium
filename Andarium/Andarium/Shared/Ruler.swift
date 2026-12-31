@@ -199,16 +199,18 @@ struct StorageRow: View {
     var body: some View {
         SystemRow(
             symbol: "internaldrive", title: String(localized: "Storage"),
-            subtitle: MeterWords.storage(Formats.size(bytes: guest.usedBytes), of: Formats.size(gib: guest.capacityGiB)),
+            subtitle: MeterWords.storage(MeterWords.dataUsed(guest), of: Formats.size(gib: guest.capacityGiB)),
             button: SystemRowButton(
                 title: SystemRowButton.resize, identifier: "home-storage-resize", looksDisabled: atLargestSize,
                 action: resize
             )
         ) {
-            UsageBar(
-                used: guest.usedGiB, capacity: Double(guest.capacityGiB),
-                pending: guest.pendingCapacityGiB.map(Double.init), height: 8
-            )
+            if let used = guest.dataUsedGiB {
+                UsageBar(
+                    used: used, capacity: Double(guest.capacityGiB),
+                    pending: guest.pendingCapacityGiB.map(Double.init), height: 8
+                )
+            }
             note
         }
     }
@@ -295,8 +297,10 @@ struct ResizeSheet: View {
                     accessibilityName: String(localized: "Storage")
                 )
                 .padding(.horizontal, 6)
-                UsageBar(used: guest.usedGiB, capacity: Double(capacity))
-                    .padding(.horizontal, 18)
+                if let used = guest.dataUsedGiB {
+                    UsageBar(used: used, capacity: Double(capacity))
+                        .padding(.horizontal, 18)
+                }
                 status(guest)
                 Spacer(minLength: 0)
             }
@@ -334,7 +338,7 @@ struct ResizeSheet: View {
                  String(localized: "The growth to \(Formats.size(gib: pending)) is cancelled."))
         } else {
             line("internaldrive", .secondary,
-                 String(localized: "\(Formats.size(bytes: guest.usedBytes)) used of \(Formats.size(gib: guest.capacityGiB))"),
+                 String(localized: "\(MeterWords.dataUsed(guest)) used of \(Formats.size(gib: guest.capacityGiB))"),
                  String(localized: "Storage can only grow. A larger size applies at the next start."))
         }
     }

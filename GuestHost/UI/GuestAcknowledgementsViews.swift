@@ -4,7 +4,7 @@ import GuestHostCore
 import SwiftUI
 
 /// The list of projects, grouped, ending with the line about names and marks.
-struct GuestAcknowledgementsView<Destination: Hashable>: View {
+struct GuestAcknowledgementsView<Destination: Hashable, Sources: View>: View {
     let acknowledgements: Acknowledgements
     var bundle: Bundle = .main
     var rootCarried = false
@@ -13,8 +13,11 @@ struct GuestAcknowledgementsView<Destination: Hashable>: View {
     let heading: (Acknowledgements.Group) -> String
     let destination: (String) -> Destination
 
+    @ViewBuilder let sources: () -> Sources
+
     var body: some View {
         List {
+            sources()
             ForEach(acknowledgements.groups) { group in
                 let projects = acknowledgements.projects(in: group, in: bundle, rootCarried: rootCarried)
                 Section {

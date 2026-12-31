@@ -152,6 +152,7 @@ extension TwoDiskStorage {
             settled = try settle(guest, after: record) ?? guest
         }
         settled.usedBytes = measuredUsedBytes()
+        settled.dataUsedBytes = measuredDataUsedBytes()
         return settled
     }
 

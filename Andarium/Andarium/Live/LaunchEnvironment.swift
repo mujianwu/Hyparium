@@ -283,6 +283,9 @@ extension AppEntry {
     /// or the thermal state or the heat limit or the 120 Hz display or wide colour included, or runs under XCTest is a
     /// harness's.
     static func isPersonsLaunch(overrides: LaunchOverrides, environment: [String: String]) -> Bool {
+        #if ANDARIUM_PRODUCTION
+        overrides.isEmpty
+        #else
         overrides.isEmpty && JitLaunchPolicy.stated(in: environment) == nil
             && ThermalOverride.stated(in: environment) == nil
             && HeatLimitLaunch.stated(in: environment) == nil
@@ -295,6 +298,7 @@ extension AppEntry {
             && environment[OldAppsProbeLaunch.environmentName] == nil
             && environment[AndroidAppsProbeLaunch.environmentName] == nil
             && environment["XCTestConfigurationFilePath"] == nil
+        #endif
     }
 
     /// The settings, besides those `LaunchOverrides` reads, that a harness or a
@@ -330,9 +334,13 @@ extension AppEntry {
     /// launch, and an erase it asks for, acts on the ordinary virtual machine
     /// and leaves the choice as it is.
     static func readsSavedChoice(overrides: LaunchOverrides, environment: [String: String]) -> Bool {
+        #if ANDARIUM_PRODUCTION
+        overrides.isEmpty
+        #else
         isPersonsLaunch(overrides: overrides, environment: environment)
             && harnessSettings.allSatisfy { environment[$0] == nil }
             && LaunchOverrides.Setting.allCases.allSatisfy { environment[LaunchOverrides.environmentName($0)] == nil }
+        #endif
     }
 
     /// How the closed side keys begin for a launch: what the person kept for
@@ -390,5 +398,17 @@ extension AppEntry {
                 try? FileManager.default.removeItem(at: file)
             }
         }
+    }
+}
+
+/// A production build ignores harness settings. Only the JIT debugger
+/// keeps its own launch contract.
+nonisolated enum HostLaunch {
+    static var environment: [String: String] {
+        #if ANDARIUM_PRODUCTION
+        [:]
+        #else
+        ProcessInfo.processInfo.environment
+        #endif
     }
 }

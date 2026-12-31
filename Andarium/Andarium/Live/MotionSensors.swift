@@ -123,7 +123,7 @@ nonisolated final class CompassReadout: @unchecked Sendable {
 
     /// The readout a launch asked for, or nil.
     static func requested(
-        environment: [String: String] = ProcessInfo.processInfo.environment
+        environment: [String: String] = HostLaunch.environment
     ) -> CompassReadout? {
         CompassReadoutLaunch.requested(in: environment) ? CompassReadout() : nil
     }
